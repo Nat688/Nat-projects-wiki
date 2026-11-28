@@ -21,8 +21,9 @@
 }
 .info-item {
 	padding: 14px 18px;
-	font-family: var(--font-display);
-	font-size: 1.1rem;
+	font-family: var(--font-body);
+	font-size: 1.05rem;
+	font-weight: 600;
 	color: var(--text);
 	border-right: 2px solid var(--outline);
 }

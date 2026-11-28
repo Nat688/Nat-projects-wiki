@@ -8,8 +8,6 @@
 	gap: 8px 24px;
 	padding: 12px 4%;
 	background: var(--bg-alt);
-	border-bottom: 4px solid #458429;
-	box-shadow: 0 4px 0 #6b4628;
 }
 .logo {
 	display: flex;
