@@ -1,0 +1,20 @@
+.plugin-empty {
+	padding: 28px;
+}
+.plugin-empty .hotbar {
+	margin: 0 0 20px;
+}
+.plugin-empty .slot {
+	width: 48px;
+	height: 48px;
+}
+.plugin-empty h3 {
+	margin-bottom: 8px;
+}
+.plugin-empty .button {
+	margin-top: 20px;
+}
+.plugin-empty[hidden],
+.cards[hidden] {
+	display: none;
+}

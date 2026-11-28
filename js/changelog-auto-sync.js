@@ -92,10 +92,16 @@
 		return known;
 	}
 	function ensureFilterOption(source) {
-		const optgroups = document.querySelectorAll("#changelog-filter optgroup");
+		const select = document.getElementById("changelog-filter");
+		if (!select) return;
+		const groupLabel = source.group || "Datapacks";
 		let projectGroup = null;
-		optgroups.forEach(g => { if (g.label === "Project") projectGroup = g; });
-		if (!projectGroup) return;
+		select.querySelectorAll("optgroup").forEach(g => { if (g.label === groupLabel) projectGroup = g; });
+		if (!projectGroup) {
+			projectGroup = document.createElement("optgroup");
+			projectGroup.label = groupLabel;
+			select.appendChild(projectGroup);
+		}
 		if (projectGroup.querySelector(`option[value="${source.id}"]`)) return;
 		const opt = document.createElement("option");
 		opt.value = source.id;
@@ -125,7 +131,7 @@
 			<div class="changelog-meta">
 				<time class="changelog-date" datetime="${escapeHtml(version.date_published || "")}"></time>
 				<span class="badge">${escapeHtml(source.badge)}</span>
-				${big ? `<span class="tag-new">Big Update</span>` : ""}
+				${big ? `<span class="tag-new">Big update</span>` : ""}
 			</div>
 			<h3>v${escapeHtml(displayVersion(version.version_number))}</h3>
 			${changelogText ? renderChangelog(changelogText) : ""}
@@ -139,11 +145,12 @@
 			if (!res.ok) throw new Error(`HTTP ${res.status}`);
 			versions = await res.json();
 		} catch (err) {
-			console.warn(`[changelog-auto-sync] échec pour "${source.slug}" :`, err);
+			console.warn(`[changelog-auto-sync] failed for "${source.slug}":`, err);
 			return 0;
 		}
 		if (!Array.isArray(versions) || versions.length === 0) return 0;
-		versions = versions.filter(v => Array.isArray(v.loaders) && v.loaders.some(l => String(l).toLowerCase() === "datapack"));
+		const wanted = (source.loaders || ["datapack"]).map(l => String(l).toLowerCase());
+		versions = versions.filter(v => Array.isArray(v.loaders) && v.loaders.some(l => wanted.includes(String(l).toLowerCase())));
 		if (versions.length === 0) return 0;
 		const known = existingVersionNumbers(list, source.id);
 		let added = 0;

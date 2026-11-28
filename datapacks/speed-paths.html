@@ -3,8 +3,12 @@
 	<head>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Gain a configurable Speed effect while walking on Dirt Paths and the blocks of your choice, making roads faster and more rewarding to build.">
 		<title>Speed Paths | Nat's Projects</title>
 		<link rel="icon" type="image/png" href="../images/speed-paths.png">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=Pixelify+Sans:wght@500;600;700&display=swap">
 		<link rel="stylesheet" href="../styles/base.css">
 		<link rel="stylesheet" href="../styles/theme.css">
 		<link rel="stylesheet" href="../styles/navbar.css">
@@ -13,23 +17,24 @@
 		<link rel="stylesheet" href="../styles/responsive.css">
 		<link rel="stylesheet" href="../styles/wiki.css">
 	</head>
-	<body class="page-load">
+	<body>
 		<header class="navbar">
-			<a class="logo" href="../index.html">Nat's Projects</a>
-			<nav>
+			<a class="logo" href="../index.html"><img src="../images/nat.jpg" alt="">Nat's Projects</a>
+			<nav aria-label="Main">
 				<a href="../index.html">Home</a>
-				<a href="../index.html#projects">Projects</a>
+				<a href="../index.html#datapacks" aria-current="page">Datapacks</a>
+				<a href="../plugins.html">Plugins<span class="tag-new">New</span></a>
 				<a href="../changelog.html">Changelog</a>
-				<a href="https://realisticnode.com/nat68" target="_blank">Server</a>
-				<a href="https://github.com/Nat688/Nat-Projects/issues" target="_blank">Report issues</a>
+				<a href="https://realisticnode.com/nat68" target="_blank" rel="noopener">Server</a>
+				<a href="https://github.com/Nat688/Nat-Projects/issues" target="_blank" rel="noopener">Report issues</a>
 			</nav>
 		</header>
-		<main>
-			<section class="wiki-header fade-up">
+		<main class="wiki-page">
+			<section class="wiki-header">
 				<h1>Speed Paths</h1>
 				<p>Gain a configurable Speed effect while walking on Dirt Paths and the blocks of your choice, making roads faster and more rewarding to build.</p>
 			</section>
-			<section class="info-box fade-up">
+			<section class="info-box">
 				<div class="info-item">
 					<strong>Type</strong>
 					Datapack / Mod
@@ -40,26 +45,26 @@
 				</div>
 				<div class="info-item">
 					<strong>Status</strong>
-					Released
+					Release
 				</div>
 			</section>
 			<div class="wiki-content">
-				<section id="about" class="wiki-section fade-up">
+				<section id="about" class="wiki-section">
 					<h2>About</h2>
 					<p>
-						Speed Paths is a datapack that grants players a configurable Speed effect whenever they walk on Dirt Path blocks, 
+						Speed Paths is a datapack that grants players a configurable Speed effect whenever they walk on Dirt Path blocks,
 						making roads a valuable part of survival gameplay.</p>
 					<p>
-						Whether you're connecting villages, your base or important locations, 
+						Whether you're connecting villages, your base or important locations,
 						Speed Paths rewards players for building proper road networks by making travel significantly faster.
 						Prefer gravel roads, sandstone streets or concrete highways? You can choose exactly which blocks give the boost.
 					</p>
 					<p>
-						Everything is fully configurable through built-in commands, a chat menu and a dialog window, 
+						Everything is fully configurable through built-in commands, a chat menu and a dialog window,
 						allowing you to choose the Speed level and the blocks that best fit your world without editing any files.
 					</p>
 				</section>
-				<section id="features" class="wiki-section fade-up">
+				<section id="features" class="wiki-section">
 					<h2>Features</h2>
 					<div class="feature">
 						<div class="feature-content">
@@ -98,7 +103,7 @@
 						</div>
 					</div>
 				</section>
-				<section id="blocks" class="wiki-section fade-up">
+				<section id="blocks" class="wiki-section">
 					<h2>Blocks</h2>
 					<p>
 						Each option below can be turned on or off at any time. Only <b>Path</b> is enabled by default.
@@ -113,56 +118,56 @@
 						<tr>
 							<td>Path</td>
 							<td>Dirt Path</td>
-							<td>✅ On</td>
+							<td class="ok">On</td>
 						</tr>
 						<tr>
 							<td>Gravel</td>
 							<td>Gravel, Suspicious Gravel</td>
-							<td>❌ Off</td>
+							<td class="no">Off</td>
 						</tr>
 						<tr>
 							<td>Sand + Sandstone</td>
 							<td>Sand, Red Sand, Suspicious Sand, Sandstone, Smooth Sandstone, Cut Sandstone, Chiseled Sandstone and their red variants</td>
-							<td>❌ Off</td>
+							<td class="no">Off</td>
 						</tr>
 						<tr>
 							<td>Stairs (all)</td>
 							<td>Every stairs block</td>
-							<td>❌ Off</td>
+							<td class="no">Off</td>
 						</tr>
 						<tr>
 							<td>Packed Mud</td>
 							<td>Packed Mud, Mud Bricks</td>
-							<td>❌ Off</td>
+							<td class="no">Off</td>
 						</tr>
 						<tr>
 							<td>Slabs (all)</td>
 							<td>Every slab block</td>
-							<td>❌ Off</td>
+							<td class="no">Off</td>
 						</tr>
 						<tr>
 							<td>Planks</td>
 							<td>All planks, Bamboo Mosaic</td>
-							<td>❌ Off</td>
+							<td class="no">Off</td>
 						</tr>
 						<tr>
 							<td>Stone</td>
 							<td>Stone, Cobblestone, Smooth Stone, Stone Bricks, polished Andesite, Diorite and Granite, Deepslate variants, Bricks</td>
-							<td>❌ Off</td>
+							<td class="no">Off</td>
 						</tr>
 						<tr>
 							<td>Concrete</td>
 							<td>All 16 concrete colors</td>
-							<td>❌ Off</td>
+							<td class="no">Off</td>
 						</tr>
 						<tr>
 							<td>Terracotta</td>
 							<td>Terracotta and all 16 colored terracottas</td>
-							<td>❌ Off</td>
+							<td class="no">Off</td>
 						</tr>
 					</table>
 				</section>
-				<section id="showcase" class="wiki-section fade-up">
+				<section id="showcase" class="wiki-section">
 					<h2>Showcase</h2>
 					<details class="recipe-group" open>
 					<summary>Screenshots</summary>
@@ -186,7 +191,7 @@
 					</div>
 					</details>
 				</section>
-	      		<section id="commands" class="wiki-section fade-up">
+				<section id="commands" class="wiki-section">
 					<h2>Commands</h2>
 					<details class="recipe-group">
 						<summary>Speed Settings</summary>
@@ -205,7 +210,7 @@
 							</div>
 							<div class="command-item">
 								<code class="copy-command">/function speed_paths:set_4</code>
-					  			<p>Sets the movement bonus to <b>Speed IV</b>.</p>
+								<p>Sets the movement bonus to <b>Speed IV</b>.</p>
 							</div>
 							<div class="command-item">
 								<code class="copy-command">/function speed_paths:set_5</code>
@@ -308,7 +313,7 @@
 						</div>
 					</details>
 				</section>
-				<section id="compatibility" class="wiki-section fade-up">
+				<section id="compatibility" class="wiki-section">
 					<h2>Compatibility</h2>
 					<table class="wiki-table">
 						<tr>
@@ -317,39 +322,46 @@
 						</tr>
 						<tr>
 							<td>1.16.x - 1.21.1</td>
-							<td>❌ Unsupported</td>
+							<td class="no">Unsupported</td>
 						</tr>
 						<tr>
 							<td>1.21.2 - 1.21.8</td>
-							<td>🟠 Last supported version 3.2.0</td>
+							<td class="warn">Last supported version 3.2.0</td>
 						</tr>
 						<tr>
 							<td>1.21.9 - 26.3</td>
-							<td>✅ Supported</td>
+							<td class="ok">Supported</td>
 						</tr>
 						<tr>
 							<td>26.4 snapshots</td>
-							<td>✅ Supported</td>
+							<td class="ok">Supported</td>
 						</tr>
 					</table>
 				</section>
-				<section id="installation" class="wiki-section fade-up">
+				<section id="installation" class="wiki-section">
 					<h2>Installation</h2>
-					<p>
-						1. Download the datapack.<br/>
-						2. Place it inside your world's <b>datapacks</b> folder.<br/>
-						3. Run <b>/reload</b> or restart the world.<br/>
-						4. Have fun!
-					</p>
-					<br/>
-					<p>
-						1. Download the mod.<br/>
-						2. Place it inside your <b>mods</b> folder of your instance.<br/>
-						3. <b>Restart</b> your game.<br/>
-						4. Have fun!
-					</p>
+					<div class="install">
+						<div class="install-col">
+							<h3>Datapack</h3>
+							<ol>
+								<li>Download the datapack.</li>
+								<li>Place it inside your world's <b>datapacks</b> folder.</li>
+								<li>Run <b>/reload</b> or restart the world.</li>
+								<li>Have fun!</li>
+							</ol>
+						</div>
+						<div class="install-col">
+							<h3>Mod</h3>
+							<ol>
+								<li>Download the mod.</li>
+								<li>Place it inside your <b>mods</b> folder of your instance.</li>
+								<li><b>Restart</b> your game.</li>
+								<li>Have fun!</li>
+							</ol>
+						</div>
+					</div>
 				</section>
-				<section id="faq" class="wiki-section fade-up">
+				<section id="faq" class="wiki-section">
 					<h2>FAQ</h2>
 					<details class="faq">
 						<summary>Can I change the speed level?</summary>
@@ -383,9 +395,11 @@
 			</div>
 		</main>
 		<footer>
-			<p>© 2026 Nat's Projects</p>
+			<div class="footer-inner">
+				<p>© 2026 Nat's Projects</p>
+				<p>Not an official Minecraft website. Not approved by or associated with Mojang or Microsoft.</p>
+			</div>
 		</footer>
-		<script src="../js/animations.js"></script>
 		<script src="../js/wiki.js"></script>
 	</body>
 </html>

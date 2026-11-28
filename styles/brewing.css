@@ -13,26 +13,26 @@
 }
 .bb-toolbar-buttons button {
 	padding: 10px 16px;
-	border-radius: 10px;
-	border: 1px solid var(--border);
-	background: rgba(255,255,255,.05);
+	border-radius: 0;
+	border: 2px solid var(--outline);
+	background: var(--panel-hi);
 	color: var(--text-secondary);
 	cursor: pointer;
 	font-size: .85rem;
 	transition: background var(--transition), color var(--transition), border-color var(--transition);
 }
 .bb-toolbar-buttons button:hover {
-	background: rgba(255,255,255,.09);
+	background: #44464c;
 	color: var(--text);
-	border-color: rgba(27,217,106,.4);
+	border-color: var(--grass-hi);
 }
 .bb-count {
 	margin-left: 10px;
 	font-size: .75rem;
 	font-weight: 600;
 	color: var(--text-secondary);
-	background: rgba(255,255,255,.08);
-	border-radius: 999px;
+	background: var(--panel-hi);
+	border-radius: 0;
 	padding: 3px 10px;
 	vertical-align: middle;
 }
@@ -52,8 +52,8 @@ bb-gap {
 }
 bb-recipe {
 	position: relative;
-	background: rgba(255,255,255,.04);
-	border: 1px solid var(--border);
+	background: var(--panel-lo);
+	border: 2px solid var(--outline);
 	border-radius: var(--radius);
 	padding: 34px 16px 16px;
 	display: flex;
@@ -63,8 +63,7 @@ bb-recipe {
 	transition: transform var(--transition), background var(--transition);
 }
 bb-recipe:hover {
-	transform: translateY(-4px);
-	background: rgba(255,255,255,.08);
+	background: var(--panel-hi);
 }
 bb-recipe[label]::before {
 	content: attr(label);
@@ -73,8 +72,6 @@ bb-recipe[label]::before {
 	left: 14px;
 	font-size: .68rem;
 	font-weight: 700;
-	letter-spacing: .08em;
-	text-transform: uppercase;
 	color: var(--text-secondary);
 }
 bb-recipe[time]::after {
@@ -85,8 +82,8 @@ bb-recipe[time]::after {
 	font-size: .72rem;
 	font-weight: 600;
 	color: var(--text-secondary);
-	background: rgba(255,255,255,.08);
-	border-radius: 999px;
+	background: var(--panel-hi);
+	border-radius: 0;
 	padding: 2px 9px;
 }
 bb-brew {
@@ -124,7 +121,7 @@ bb-brew bb-cycle {
 	width: 34px;
 	height: 34px;
 	background: #373737;
-	border-radius: 4px;
+	border-radius: 0;
 	box-shadow:
 		inset 2px 2px 0 rgba(0,0,0,.35),
 		inset -2px -2px 0 rgba(255,255,255,.12);
@@ -514,7 +511,7 @@ bb-cycle {
 	width: 34px;
 	height: 34px;
 	background: #373737;
-	border-radius: 4px;
+	border-radius: 0;
 	box-shadow:
 		inset 2px 2px 0 rgba(0,0,0,.35),
 		inset -2px -2px 0 rgba(255,255,255,.12);
@@ -560,7 +557,7 @@ bb-cycle > :nth-child(2) {
 	font-size: .6rem;
 	font-weight: 700;
 	padding: 0px 2px;
-	border-radius: 6px;
+	border-radius: 0;
 	border: 1px solid rgba(255,255,255,.2);
 	z-index: 3;
 	box-sizing: content-box;

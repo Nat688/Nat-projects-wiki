@@ -3,8 +3,12 @@
 	<head>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Better Crafts improves Minecraft survival by adding new recipes and useful quality of life improvements, organized into toggleable recipe groups.">
 		<title>Better Crafts | Nat's Projects</title>
 		<link rel="icon" type="image/png" href="../images/better-crafts.png">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=Pixelify+Sans:wght@500;600;700&display=swap">
 		<link rel="stylesheet" href="../styles/base.css">
 		<link rel="stylesheet" href="../styles/theme.css">
 		<link rel="stylesheet" href="../styles/navbar.css">
@@ -14,23 +18,24 @@
 		<link rel="stylesheet" href="../styles/wiki.css">
 		<link rel="stylesheet" href="../styles/crafting.css">
 	</head>
-	<body class="page-load">
+	<body>
 		<header class="navbar">
-			<a class="logo" href="../index.html">Nat's Projects</a>
-			<nav>
+			<a class="logo" href="../index.html"><img src="../images/nat.jpg" alt="">Nat's Projects</a>
+			<nav aria-label="Main">
 				<a href="../index.html">Home</a>
-				<a href="../index.html#projects">Projects</a>
+				<a href="../index.html#datapacks" aria-current="page">Datapacks</a>
+				<a href="../plugins.html">Plugins<span class="tag-new">New</span></a>
 				<a href="../changelog.html">Changelog</a>
-				<a href="https://realisticnode.com/nat68" target="_blank">Server</a>
-				<a href="https://github.com/Nat688/Nat-Projects/issues" target="_blank">Report issues</a>
+				<a href="https://realisticnode.com/nat68" target="_blank" rel="noopener">Server</a>
+				<a href="https://github.com/Nat688/Nat-Projects/issues" target="_blank" rel="noopener">Report issues</a>
 			</nav>
 		</header>
-		<main>
-			<section class="wiki-header fade-up">
+		<main class="wiki-page">
+			<section class="wiki-header">
 				<h1>Better Crafts</h1>
 				<p>Better Crafts improves Minecraft survival by adding new recipes and useful quality of life improvements, organized into toggleable recipe groups.</p>
 			</section>
-			<section class="info-box fade-up">
+			<section class="info-box">
 				<div class="info-item">
 					<strong>Type</strong>
 					Datapack / Mod
@@ -45,12 +50,12 @@
 				</div>
 			</section>
 			<div id="about" class="wiki-content">
-				<section class="wiki-section fade-up">
+				<section class="wiki-section">
 					<h2>About</h2>
 					<p>Better Crafts is a datapack that adds new crafting recipes while keeping the vanilla Minecraft experience.</p>
 					<p>The goal is to improve survival gameplay by making some items easier to obtain. All custom recipes are organized into <b>recipe groups</b> that can be enabled or disabled independently, and the <code>limited_crafting</code> gamerule is turned on so players only get the Better Crafts recipes you actually enable.</p>
 				</section>
-				<section id="features" class="wiki-section fade-up">
+				<section id="features" class="wiki-section">
 					<h2>Features</h2>
 					<div class="feature">
 						<div class="feature-content">
@@ -71,7 +76,7 @@
 						</div>
 					</div>
 				</section>
-				<section id="recipes" class="wiki-section fade-up">
+				<section id="recipes" class="wiki-section">
 					<h2>Recipes</h2>
 					<p>Recipes are grouped the same way as the datapack's <code>enable</code>/<code>disable</code> functions. Click a group to open it. This is a display-only preview &mdash; use the commands below in-game to actually toggle a group.</p>
 					<div class="bc-toolbar">
@@ -141,54 +146,54 @@
 						</div>
 					</details>
 					<details class="recipe-group" data-group="anvil_repair">
-				        <summary>Anvil Repair <span class="bc-count">4 recipes</span></summary>
-				        <div class="bc-cmd-line">
-				            <code>/function better_crafts:enable/anvil_repair</code>
-				            <code>/function better_crafts:disable/anvil_repair</code>
-				        </div>
-				        <div class="bc-recipe-list">
-				            <bc-recipe>
-				              	<bc-craft>
-				                	<img src="../images/item/g-m/iron_ingot.png"><img src="../images/item/g-m/iron_ingot.png"><img src="../images/item/g-m/iron_ingot.png">
-				                	<img><img src="../images/item/a-f/damaged_anvil.png"><img>
-				                	<img><img><img>
-				              	</bc-craft>
-				              	<bc-result count="1">
-				                	<img src="../images/item/a-f/chipped_anvil.png">
-				              	</bc-result>
-				        	</bc-recipe>
-				            <bc-recipe>
-				              	<bc-craft>
-				                	<img src="../images/item/g-m/iron_ingot.png"><img src="../images/item/g-m/iron_ingot.png"><img src="../images/item/g-m/iron_ingot.png">
-				                	<img><img src="../images/item/a-f/chipped_anvil.png"><img>
-				                	<img><img><img>
-				              	</bc-craft>
-				              	<bc-result count="1">
-				                	<img src="../images/item/a-f/anvil.png">
-				              	</bc-result>
-				            </bc-recipe>
-				            <bc-recipe>
-				              	<bc-craft>
-				                	<img src="../images/item/g-m/iron_ingot.png"><img src="../images/item/g-m/iron_ingot.png"><img src="../images/item/g-m/iron_ingot.png">
-				                	<img src="../images/item/g-m/iron_ingot.png"><img src="../images/item/g-m/iron_ingot.png"><img src="../images/item/g-m/iron_ingot.png">
-				                	<img><img src="../images/item/a-f/damaged_anvil.png"><img>
-				              	</bc-craft>
-				              	<bc-result count="1">
-				                	<img src="../images/item/a-f/anvil.png">
-				              	</bc-result>
-				            </bc-recipe>
-				            <bc-recipe>
-				              	<bc-craft>
-				                	<img src="../images/item/a-f/damaged_anvil.png"><img src="../images/item/a-f/damaged_anvil.png"><img>
-				                	<img><img><img>
-				                	<img><img><img>
-				              	</bc-craft>
-				              	<bc-result count="1">
-				               		<img src="../images/item/a-f/anvil.png">
-				              	</bc-result>
-				            </bc-recipe>
-				        </div>
-				    </details>
+						<summary>Anvil Repair <span class="bc-count">4 recipes</span></summary>
+						<div class="bc-cmd-line">
+							<code>/function better_crafts:enable/anvil_repair</code>
+							<code>/function better_crafts:disable/anvil_repair</code>
+						</div>
+						<div class="bc-recipe-list">
+							<bc-recipe>
+								<bc-craft>
+									<img src="../images/item/g-m/iron_ingot.png"><img src="../images/item/g-m/iron_ingot.png"><img src="../images/item/g-m/iron_ingot.png">
+									<img><img src="../images/item/a-f/damaged_anvil.png"><img>
+									<img><img><img>
+								</bc-craft>
+								<bc-result count="1">
+									<img src="../images/item/a-f/chipped_anvil.png">
+								</bc-result>
+							</bc-recipe>
+							<bc-recipe>
+								<bc-craft>
+									<img src="../images/item/g-m/iron_ingot.png"><img src="../images/item/g-m/iron_ingot.png"><img src="../images/item/g-m/iron_ingot.png">
+									<img><img src="../images/item/a-f/chipped_anvil.png"><img>
+									<img><img><img>
+								</bc-craft>
+								<bc-result count="1">
+									<img src="../images/item/a-f/anvil.png">
+								</bc-result>
+							</bc-recipe>
+							<bc-recipe>
+								<bc-craft>
+									<img src="../images/item/g-m/iron_ingot.png"><img src="../images/item/g-m/iron_ingot.png"><img src="../images/item/g-m/iron_ingot.png">
+									<img src="../images/item/g-m/iron_ingot.png"><img src="../images/item/g-m/iron_ingot.png"><img src="../images/item/g-m/iron_ingot.png">
+									<img><img src="../images/item/a-f/damaged_anvil.png"><img>
+								</bc-craft>
+								<bc-result count="1">
+									<img src="../images/item/a-f/anvil.png">
+								</bc-result>
+							</bc-recipe>
+							<bc-recipe>
+								<bc-craft>
+									<img src="../images/item/a-f/damaged_anvil.png"><img src="../images/item/a-f/damaged_anvil.png"><img>
+									<img><img><img>
+									<img><img><img>
+								</bc-craft>
+								<bc-result count="1">
+									<img src="../images/item/a-f/anvil.png">
+								</bc-result>
+							</bc-recipe>
+						</div>
+					</details>
 					<details class="recipe-group" data-group="armor_sets">
 						<summary>Armor Sets <span class="bc-count">12 recipes</span></summary>
 						<div class="bc-cmd-line">
@@ -2859,7 +2864,7 @@
 								<bc-craft>
 									<img><img src="../images/item/a-f/brick.png"><img>
 									<img src="../images/item/a-f/brick.png"><img src="../images/item/a-f/arms_up_pottery_sherd.png"><img src="../images/item/a-f/brick.png">
-									<img><img src="../images/item/a-f/brick.png"><img>	
+									<img><img src="../images/item/a-f/brick.png"><img>
 								</bc-craft>
 								<bc-result count="2">
 									<img src="../images/item/a-f/arms_up_pottery_sherd.png">
@@ -4057,7 +4062,7 @@
 					</details>
 					</div>
 				</section>
-				<section id="commands" class="wiki-section fade-up">
+				<section id="commands" class="wiki-section">
 					<h2>Commands</h2>
 					<details class="recipe-group">
 						<summary>General</summary>
@@ -4093,7 +4098,7 @@
 						</div>
 					</details>
 				</section>
-				<section id="compatibility" class="wiki-section fade-up">
+				<section id="compatibility" class="wiki-section">
 					<h2>Compatibility</h2>
 					<table class="wiki-table">
 						<tr>
@@ -4102,35 +4107,42 @@
 						</tr>
 						<tr>
 							<td>1.16.x - 1.21.10</td>
-							<td>✅ Supported with the Better Crafts - old versions mod</td>
+							<td class="ok">Supported with the Better Crafts - old versions mod</td>
 						</tr>
 						<tr>
 							<td>1.21.11 - 26.3</td>
-							<td>✅ Supported</td>
+							<td class="ok">Supported</td>
 						</tr>
 						<tr>
 							<td>26.4 snapshots</td>
-							<td>✅ Supported</td>
+							<td class="ok">Supported</td>
 						</tr>
 					</table>
 				</section>
-				<section id="installation" class="wiki-section fade-up">
+				<section id="installation" class="wiki-section">
 					<h2>Installation</h2>
-					<p>
-						1. Download the datapack.<br/>
-						2. Place it inside your world's <b>datapacks</b> folder.<br/>
-						3. Run <b>/reload</b> or restart the world.<br/>
-						4. Have fun!
-					</p>
-					<br/>
-					<p>
-						1. Download the mod.<br/>
-						2. Place it inside your <b>mods</b> folder of your instance.<br/>
-						3. <b>Restart</b> your game.<br/>
-						4. Have fun!
-					</p>
+					<div class="install">
+						<div class="install-col">
+							<h3>Datapack</h3>
+							<ol>
+								<li>Download the datapack.</li>
+								<li>Place it inside your world's <b>datapacks</b> folder.</li>
+								<li>Run <b>/reload</b> or restart the world.</li>
+								<li>Have fun!</li>
+							</ol>
+						</div>
+						<div class="install-col">
+							<h3>Mod</h3>
+							<ol>
+								<li>Download the mod.</li>
+								<li>Place it inside your <b>mods</b> folder of your instance.</li>
+								<li><b>Restart</b> your game.</li>
+								<li>Have fun!</li>
+							</ol>
+						</div>
+					</div>
 				</section>
-				<section id="faq" class="wiki-section fade-up">
+				<section id="faq" class="wiki-section">
 					<h2>FAQ</h2>
 					<details class="faq">
 						<summary>Does it work on servers?</summary>
@@ -4144,9 +4156,11 @@
 			</div>
 		</main>
 		<footer>
-			<p>© 2026 Nat's Projects</p>
+			<div class="footer-inner">
+				<p>© 2026 Nat's Projects</p>
+				<p>Not an official Minecraft website. Not approved by or associated with Mojang or Microsoft.</p>
+			</div>
 		</footer>
-		<script src="../js/animations.js"></script>
 		<script src="../js/wiki.js"></script>
 		<script src="../js/crafting.js"></script>
 	</body>

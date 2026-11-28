@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Server plugins by Nat. The Plugins category is starting: pages, commands, permissions and changelog for each release.">
+		<title>Plugins | Nat's Projects</title>
+		<link rel="icon" type="image/jpg" href="images/nat.jpg">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=Pixelify+Sans:wght@500;600;700&display=swap">
+		<link rel="stylesheet" href="styles/base.css">
+		<link rel="stylesheet" href="styles/theme.css">
+		<link rel="stylesheet" href="styles/navbar.css">
+		<link rel="stylesheet" href="styles/cards.css">
+		<link rel="stylesheet" href="styles/animations.css">
+		<link rel="stylesheet" href="styles/responsive.css">
+		<link rel="stylesheet" href="styles/wiki.css">
+		<link rel="stylesheet" href="styles/plugins.css">
+	</head>
+	<body>
+		<header class="navbar">
+			<a class="logo" href="index.html"><img src="images/nat.jpg" alt="">Nat's Projects</a>
+			<nav aria-label="Main">
+				<a href="index.html">Home</a>
+				<a href="index.html#datapacks">Datapacks</a>
+				<a href="plugins.html" aria-current="page">Plugins<span class="tag-new">New</span></a>
+				<a href="changelog.html">Changelog</a>
+				<a href="https://realisticnode.com/nat68" target="_blank" rel="noopener">Server</a>
+				<a href="https://github.com/Nat688/Nat-Projects/issues" target="_blank" rel="noopener">Report issues</a>
+			</nav>
+		</header>
+		<main class="wiki-page">
+			<section class="wiki-header">
+				<h1>Plugins</h1>
+				<p>Server plugins by Nat, documented like every other project on this wiki.</p>
+			</section>
+			<section class="toast" aria-labelledby="toast-title">
+				<div class="toast-icon"><img src="images/item/a-f/command_block.png" alt=""></div>
+				<div>
+					<p class="toast-kicker">Advancement made!</p>
+					<h2 id="toast-title">Plugins start here</h2>
+					<p>Nat's Projects has been datapacks only. From today, server plugins get their own category with the same wiki format: description, commands, permissions, configuration and a changelog. The first releases will appear on the Plugins page.</p>
+				</div>
+			</section>
+			<div class="wiki-content">
+				<section id="released" class="wiki-section">
+					<h2>Released plugins</h2>
+					<div id="plugin-list" class="cards" hidden></div>
+					<div id="plugin-empty" class="plugin-empty panel">
+						<div class="hotbar" aria-hidden="true">
+							<span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span><span class="slot"></span>
+						</div>
+						<h3>No plugin released yet</h3>
+						<p>The first plugin is in development. Released plugins will be listed here with their version, status and a link to their page.</p>
+					</div>
+				</section>
+				<section id="format" class="wiki-section">
+					<h2>What a plugin page covers</h2>
+					<div class="feature">
+						<h3>Commands and permissions</h3>
+						<p>Every command with its usage, and the permission node that controls it.</p>
+					</div>
+					<div class="feature">
+						<h3>Configuration</h3>
+					<p>The config file explained option by option, with default values.</p>
+					</div>
+					<div class="feature">
+						<h3>Compatibility</h3>
+						<p>Supported server software and Minecraft versions, kept up to date for each release.</p>
+					</div>
+					<div class="feature">
+						<h3>Installation and FAQ</h3>
+						<p>Step-by-step setup for server owners, plus answers to the questions that come up most.</p>
+					</div>
+				</section>
+				<section id="follow" class="wiki-section">
+					<h2>Follow the progress</h2>
+					<p>Plugin releases will show up in the <a href="changelog.html">changelog</a> next to the datapacks. Bugs and ideas go on the <a href="https://github.com/Nat688/Nat-Projects/issues" target="_blank" rel="noopener">issue tracker</a>, and you can try the projects on the <a href="https://realisticnode.com/nat68" target="_blank" rel="noopener">server</a>.</p>
+				</section>
+			</div>
+		</main>
+		<footer>
+			<div class="footer-inner">
+				<p>© 2026 Nat's Projects</p>
+				<p>Not an official Minecraft website. Not approved by or associated with Mojang or Microsoft.</p>
+			</div>
+		</footer>
+		<script src="js/wiki.js"></script>
+		<script src="js/plugins-data.js"></script>
+		<script src="js/plugins.js"></script>
+	</body>
+</html>

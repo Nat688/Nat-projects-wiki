@@ -1,57 +1,53 @@
 .navbar {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    padding: 18px 5%;
-    background: rgba(9,9,9,.7);
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid var(--border);
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 24px;
+	padding: 12px 4%;
+	background: var(--bg-alt);
+	border-bottom: 4px solid #458429;
+	box-shadow: 0 4px 0 #6b4628;
 }
 .logo {
-    font-size: 1.4rem;
-    font-weight: 800;
-    color: white;
-    transition: var(--transition);
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-family: var(--font-display);
+	font-size: 1.4rem;
+	font-weight: 700;
+	color: var(--text);
 }
 .logo:hover {
-    color: var(--green);
+	color: var(--text);
+	text-decoration: none;
+}
+.logo img {
+	width: 32px;
+	height: 32px;
+	border: 2px solid var(--outline);
+	image-rendering: pixelated;
 }
 .navbar nav {
-    display: flex;
-    align-items: center;
-    gap: 30px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 22px;
 }
 .navbar nav a {
-    position: relative;
-    color: var(--text-secondary);
-    font-weight: 600;
-}
-.navbar nav a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -6px;
-    width: 0;
-    height: 2px;
-    background: var(--green);
-    transition: width var(--transition);
+	padding: 6px 0;
+	font-weight: 500;
+	color: var(--text-secondary);
+	border-bottom: 3px solid transparent;
 }
 .navbar nav a:hover {
-    color: white;
+	color: var(--text);
+	text-decoration: none;
+	border-bottom-color: var(--border);
 }
-.navbar nav a:hover::after {
-    width: 100%;
-}
-.menu-button {
-    display: none;
-    cursor: pointer;
-    font-size: 1.5rem;
-    color: white;
-}
-.navbar.glass {
-    background: rgba(255,255,255,.05);
+.navbar nav a[aria-current="page"] {
+	color: var(--text);
+	border-bottom-color: var(--grass-hi);
 }

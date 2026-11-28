@@ -1,135 +1,23 @@
-.fade-in {
-    opacity: 0;
-}
-.fade-in.visible {
-    animation:
-        fadeIn .8s ease forwards;
-}
-.fade-up {
-    opacity: 0;
-}
-.fade-up.visible {
-    animation:
-        fadeUp .8s ease forwards;
-}
-.fade-down {
-    opacity: 0;
-}
-.fade-down.visible {
-    animation:
-        fadeDown .8s ease forwards;
-}
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-@keyframes fadeDown {
-    from {
-        opacity: 0;
-        transform: translateY(-30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-.delay-1 {
-    animation-delay: .1s;
-}
-.delay-2 {
-    animation-delay: .2s;
-}
-.delay-3 {
-    animation-delay: .3s;
-}
-.delay-4 {
-    animation-delay: .4s;
-}
-.float {
-    animation:
-        float 5s ease-in-out infinite;
-}
-@keyframes float {
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-10px);
-    }
-}
-.glow {
-    animation:
-        glow 3s ease-in-out infinite;
-}
-@keyframes glow {
-    0%,
-    100% {
-        filter:
-            drop-shadow(
-                0 0 0 rgba(27,217,106,0)
-            );
-    }
-    50% {
-        filter:
-            drop-shadow(
-                0 0 18px rgba(27,217,106,.35)
-            );
-    }
-}
-.hover-up {
-    transition:
-        transform var(--transition);
-}
-.hover-up:hover {
-    transform:
-        translateY(-5px);
-}
-.hover-scale {
-    transition:
-        transform var(--transition);
-}
-.hover-scale:hover {
-    transform:
-        scale(1.03);
-}
-.page-load {
-    animation:
-        pageLoad .6s ease;
-}
-@keyframes pageLoad {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+@keyframes toast-in {
+	from {
+		opacity: 0;
+		transform: translateX(40px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
 }
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration:
-            .01ms !important;
-        animation-iteration-count:
-            1 !important;
-        scroll-behavior:
-            auto !important;
-    }
+	html {
+		scroll-behavior: auto;
+	}
+	.toast {
+		animation: none;
+	}
+	bb-cycle > *,
+	.bb-tier-a,
+	.bb-tier-b {
+		animation-play-state: paused;
+	}
 }

@@ -1,0 +1,68 @@
+# Nat's Projects wiki
+Static site, no build step. Open `index.html` or host the folder as-is (GitHub Pages works).
+## Run it locally
+Some features use `fetch`, so serve the folder instead of double-clicking the files.
+```
+python -m http.server 8000
+```
+Then open `http://localhost:8000`.
+## Folder layout
+- `index.html`: home page (hero, hotbar links, Plugins announcement, datapack cards)
+- `plugins.html`: Plugins category page
+- `changelog.html`: combined changelog
+- `datapacks/`: one page per datapack
+- `plugins/template.html`: starting point for every plugin page
+- `styles/`: `base` (tokens, type, buttons), `theme` (Minecraft panels, hotbar, announcement), `navbar`, `cards`, `wiki`, `changelog`, `plugins`, `home`, `responsive`, `animations`, plus `smelting`, `crafting`, `brewing` for recipe grids
+- `js/`: `wiki.js` (copy-to-clipboard, "On this page" menu), `plugins.js` + `plugins-data.js` (plugin cards), `changelog*.js` (changelog), `smelting.js`, `crafting.js`, `brewing.js` (expand and collapse buttons)
+- `images/`: project images, `images/item/` holds the item icons used in recipes
+## House rules
+- All text is in English.
+- No comments and no blank lines in any delivered file (HTML, CSS, JS, JSON, Markdown).
+- Indent with tabs.
+- Headings use the Pixelify Sans font and body text uses IBM Plex Sans, both loaded from Google Fonts in each page head. Without internet the pages fall back to system fonts.
+## Add a new datapack
+1. Copy the closest existing page in `datapacks/` and rename it. Use `coals-to-gunpowder.html` or `better-furnaces.html` for smelting recipes, `better-crafts.html` for crafting and `better-brewings.html` for brewing. Use `speed-paths.html` for a page without recipes.
+2. Replace the title, favicon, description, info box, sections and images.
+3. Add a card in `index.html` inside the right group (Recipes and items, Villagers or World) and update the project count in the Datapacks heading.
+4. Add a hotbar slot in `index.html` only if you want a quick link (the hotbar holds 9 slots).
+5. Add the project to `js/changelog-sources.js` and to `js/changelog-big.js` (see Changelog).
+## Recipe markup
+- Smelting: `<bf-recipe><bf-smelt><img src="input.png"><img></bf-smelt><bf-result><img src="output.png"></bf-result></bf-recipe>`
+- Crafting: `<bc-recipe><bc-craft>` with 9 `<img>` cells, then `<bc-result>`
+- Brewing: `<bb-recipe label="..." time="...">` with one `<bb-brew>` holding the ingredient `<img>` and three `<bb-cycle>` bottles, see `better-brewings.html`
+- Add a `count="2"` attribute on `<bf-result>` or `<bc-result>` to show a stack size.
+- Wrap each group in `<details class="recipe-group">` with a `<summary>`.
+## Add a plugin
+1. Copy `plugins/template.html` to `plugins/<id>.html`, for example `plugins/my-plugin.html`. Edit every section. Delete the sections you do not need. Remove the `noindex` meta tag.
+2. Optional: put an image in `images/plugins/<id>.png`.
+3. Register the plugin in `js/plugins-data.js`:
+```
+window.PLUGINS = [
+	{ id: "my-plugin", name: "My Plugin", description: "One sentence.", platform: "Paper", version: "1.21.x", status: "Release", image: "images/plugins/my-plugin.png" }
+];
+```
+4. The card appears on `plugins.html` and in the Plugins section of `index.html`. The empty message hides itself as soon as the list has one entry.
+5. `id` must match the page file name. `image`, `platform`, `version` and `status` are optional. A status other than `Release` shows an orange badge. Without `image`, a command block icon is used.
+6. Optional: the "New" tag next to Plugins in the navigation bar is in every page header. Remove it from all pages once the category is established.
+## Announcement banner
+The "Plugins start here" banner is the `.toast` section on `index.html` and `plugins.html`. Edit its text there, or delete the section to remove it. It plays one slide-in animation on load and respects reduced-motion settings.
+## Changelog
+- `js/changelog-sources.js` lists the Modrinth projects to read. Each entry needs `slug` (Modrinth slug), `id` (filter value, same as the page name) and `badge` (display name).
+- Datapacks only read versions that use the `datapack` loader.
+- For a plugin add `group: "Plugins"` and the loaders to read, for example:
+```
+{ slug: "my-plugin", id: "my-plugin", badge: "My Plugin", group: "Plugins", loaders: ["paper", "spigot", "bukkit"] }
+```
+- The filter menu creates the Plugins group by itself the first time a plugin version is found.
+- `js/changelog-big.js` lists the version numbers shown with the "Big update" tag, per project id.
+## Status values
+- Info box and compatibility tables use plain text.
+- In compatibility tables set the cell class to `ok` (green square), `warn` (orange) or `no` (red) to get the status marker, for example `<td class="ok">Supported</td>`.
+- Cards use `<span class="badge soon">Beta</span>` for pre-release projects.
+## Adding commands
+Wrap the command in `<code class="copy-command">`. Visitors click it to copy.
+## Images
+- Project images are shown at 200 px high on a dark background, use PNG with a transparent or dark background.
+- Item icons are 32 px PNG files in `images/item/<letters>/`. They are rendered with `image-rendering: pixelated`.
+## Legal
+The footer states that the site is not an official Minecraft website and not approved by or associated with Mojang or Microsoft. Keep it.
