@@ -19,7 +19,7 @@ Then open `http://localhost:8000`.
 - All text is in English.
 - No comments and no blank lines in any delivered file (HTML, CSS, JS, JSON, Markdown).
 - Indent with tabs.
-- All text uses VT323. Version names (changelog entries and the info box) use IBM Plex Sans so they are not pixel text. All fonts are loaded from Google Fonts in each page head. Without internet the pages fall back to system fonts.
+- All text uses IBM Plex Sans, with IBM Plex Mono for code. Fonts are loaded from Google Fonts in each page head. Without internet the pages fall back to system fonts.
 - The navigation bar only holds Datapacks, Plugins and In development. Changelog, Server and Report issues are in the footer.
 ## Add a new datapack
 1. Copy the closest existing page in `datapacks/` and rename it. Use `coals-to-gunpowder.html` or `better-furnaces.html` for smelting recipes, `better-crafts.html` for crafting and `better-brewings.html` for brewing. Use `speed-paths.html` for a page without recipes.
@@ -34,7 +34,7 @@ Then open `http://localhost:8000`.
 - Add a `count="2"` attribute on `<bf-result>` or `<bc-result>` to show a stack size.
 - Wrap each group in `<details class="recipe-group">` with a `<summary>`.
 ## Add a plugin
-1. Copy `plugins/template.html` to `plugins/<id>.html`, for example `plugins/my-plugin.html`. Edit every section. Delete the sections you do not need. Remove the `noindex` meta tag.
+1. Copy `plugins/template.html` to `plugins/<id>.html`, for example `plugins/my-plugin.html`. Replace `data-project="my-plugin"` with the plugin id. Edit every section. Delete the sections you do not need. Remove the `noindex` meta tag.
 2. Optional: put an image in `images/plugins/<id>.png`.
 3. Register the plugin in `js/plugins-data.js`:
 ```
@@ -45,6 +45,21 @@ window.PLUGINS = [
 4. The card appears on `plugins.html` and in the Plugins section of `index.html`. The empty message hides itself as soon as the list has one entry.
 5. `id` must match the page file name. `image`, `platform`, `version` and `status` are optional. A status other than `Release` shows an orange badge. Without `image`, a command block icon is used. An `image` inside `images/item/` is drawn as a pixel icon.
 6. Optional: the "New" tag next to Plugins in the navigation bar is in every page header. Remove it from all pages once the category is established.
+## Automatic info
+Versions and status update by themselves from Modrinth, no edit needed when you publish a new version.
+- `js/live-info.js` runs on the home page, the Plugins page and every project page. It reads the latest version of each project from the Modrinth API and rewrites the matching text. The values written in the HTML stay as the fallback if Modrinth cannot be reached.
+- A project is found through its `id` in `js/changelog-sources.js`, so adding a project there also enables live info for it.
+- The result is cached in the visitor's browser for 6 hours (`CACHE_HOURS` at the top of `js/live-info.js`).
+- Elements are marked with `data-project="<id>"` (a card or the `<main>` of a page) and children carry `data-live`:
+- `data-live="mc-range"`: supported Minecraft versions as `1.21.9 - 26.3` (info box of datapack pages)
+- `data-live="mc-min"`: first supported Minecraft version as `1.21.9+` (home page cards)
+- `data-live="version"`: latest version number, for example `1.3.2` (plugins)
+- `data-live="status"`: `Release`, `Beta` or `Alpha` from the latest version type
+- A card also gets or loses its orange status badge by itself when the latest version type changes.
+- The number next to "Datapacks" on the home page is counted from the cards (`data-count-of`).
+- Plugin cards from `js/plugins-data.js` are marked automatically. For a plugin page copy the markup of `plugins/nyxglow.html`: `data-project` on `<main>` and `data-live` on the Version and Status values.
+- To keep a value fixed, remove its `data-live` attribute.
+- Add `<script src="../js/changelog-sources.js"></script>` then `<script src="../js/live-info.js"></script>` at the end of every new page that uses it. `plugins/template.html` and the datapack pages already include the right attributes and scripts.
 ## Announcement banner
 The "Plugins start here" banner is the `.toast` section on `index.html` and `plugins.html`. Edit its text there, or delete the section to remove it. It plays one slide-in animation on load and respects reduced-motion settings.
 ## Changelog
@@ -63,7 +78,7 @@ The "Plugins start here" banner is the `.toast` section on `index.html` and `plu
 ## Adding commands
 Wrap the command in `<code class="copy-command">`. Visitors click it to copy.
 ## Images
-- Project images are shown at 200 px high on a dark background, use PNG with a transparent or dark background.
+- Project images are shown at 200 px high on a dark background, use PNG or SVG with a transparent or dark background. The NyxGlow icon is `images/plugins/nyxglow.svg`.
 - Item icons are 32 px PNG files in `images/item/<letters>/`. They are rendered with `image-rendering: pixelated`.
 ## Legal
 The footer states that the site is not an official Minecraft website and not approved by or associated with Mojang or Microsoft. Keep it.

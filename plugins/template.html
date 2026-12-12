@@ -8,7 +8,7 @@
 		<link rel="icon" type="image/jpg" href="../images/nat.jpg">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@500;600&family=VT323&display=swap">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 		<link rel="stylesheet" href="../styles/base.css">
 		<link rel="stylesheet" href="../styles/theme.css">
 		<link rel="stylesheet" href="../styles/navbar.css">
@@ -26,7 +26,7 @@
 				<a href="../index.html#in-development">In development</a>
 			</nav>
 		</header>
-		<main class="wiki-page">
+		<main class="wiki-page" data-project="my-plugin">
 			<section class="wiki-header">
 				<h1>Plugin Name</h1>
 				<p>One sentence that explains what the plugin does for server owners and players.</p>
@@ -42,11 +42,11 @@
 				</div>
 				<div class="info-item">
 					<strong>Version</strong>
-					1.21.x
+					<span data-live="version">1.21.x</span>
 				</div>
 				<div class="info-item">
 					<strong>Status</strong>
-					Beta
+					<span data-live="status">Beta</span>
 				</div>
 			</section>
 			<div class="wiki-content">
@@ -132,5 +132,7 @@
 			</div>
 		</footer>
 		<script src="../js/wiki.js"></script>
+		<script src="../js/changelog-sources.js"></script>
+		<script src="../js/live-info.js"></script>
 	</body>
 </html>

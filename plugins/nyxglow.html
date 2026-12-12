@@ -5,10 +5,10 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<meta name="description" content="Give players a colored glow with a clean multi-page menu, one permission per color, animated colors, an optional shop and PlaceholderAPI support.">
 		<title>NyxGlow | Nat's Projects</title>
-		<link rel="icon" type="image/jpg" href="../images/nat.jpg">
+		<link rel="icon" type="image/svg+xml" href="../images/plugins/nyxglow.svg">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@500;600&family=VT323&display=swap">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 		<link rel="stylesheet" href="../styles/base.css">
 		<link rel="stylesheet" href="../styles/theme.css">
 		<link rel="stylesheet" href="../styles/navbar.css">
@@ -26,8 +26,9 @@
 				<a href="../index.html#in-development">In development</a>
 			</nav>
 		</header>
-		<main class="wiki-page">
+		<main class="wiki-page" data-project="nyxglow">
 			<section class="wiki-header">
+				<img class="plugin-icon" src="../images/plugins/nyxglow.svg" alt="">
 				<h1>NyxGlow</h1>
 				<p>Give players a colored glow with a clean multi-page menu, one permission per color, animated colors, an optional shop and PlaceholderAPI support.</p>
 				<div class="header-buttons">
@@ -45,7 +46,7 @@
 				</div>
 				<div class="info-item">
 					<strong>Version</strong>
-					1.3.2
+					<span data-live="version">1.3.2</span>
 				</div>
 				<div class="info-item">
 					<strong>Minecraft</strong>
@@ -53,7 +54,7 @@
 				</div>
 				<div class="info-item">
 					<strong>Status</strong>
-					Release
+					<span data-live="status">Release</span>
 				</div>
 			</section>
 			<div class="wiki-content">
@@ -941,5 +942,7 @@ prefix: "&lt;dark_gray&gt;[&lt;aqua&gt;Glow&lt;dark_gray&gt;] &lt;reset&gt;"</co
 			</div>
 		</footer>
 		<script src="../js/wiki.js"></script>
+		<script src="../js/changelog-sources.js"></script>
+		<script src="../js/live-info.js"></script>
 	</body>
 </html>

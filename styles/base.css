@@ -24,8 +24,8 @@
 	--radius: 0;
 	--shadow: none;
 	--transition: .1s linear;
-	--font-display: "VT323", ui-monospace, "Courier New", monospace;
-	--font-body: "VT323", ui-monospace, "Courier New", monospace;
+	--font-display: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+	--font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
 	--font-plain: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
 	--font-mono: "IBM Plex Mono", Consolas, ui-monospace, monospace;
 }
@@ -35,15 +35,14 @@
 	box-sizing: border-box;
 }
 html {
-	font-synthesis: none;
 	scroll-behavior: smooth;
 	scroll-padding-top: 96px;
 }
 body {
 	min-height: 100vh;
 	font-family: var(--font-body);
-	font-size: 1.4rem;
-	line-height: 1.3;
+	font-size: 1.05rem;
+	line-height: 1.6;
 	color: var(--text);
 	background-color: var(--bg);
 	overflow-x: hidden;
@@ -59,23 +58,24 @@ h1, h2, h3, h4 {
 }
 h1, h2 {
 	font-family: var(--font-display);
-	font-weight: 400;
+	font-weight: 600;
+	letter-spacing: -.01em;
 	overflow-wrap: anywhere;
 }
 h3, h4 {
 	font-family: var(--font-body);
 }
 h1 {
-	font-size: clamp(3.6rem, 9vw, 7rem);
+	font-size: clamp(2.5rem, 5.5vw, 4rem);
 }
 h2 {
-	font-size: clamp(2.8rem, 4.6vw, 3.6rem);
+	font-size: clamp(1.7rem, 3vw, 2.2rem);
 }
 h3 {
-	font-size: 1.862rem;
+	font-size: 1.4rem;
 }
 h4 {
-	font-size: 1.529rem;
+	font-size: 1.15rem;
 }
 p {
 	color: var(--text-secondary);
@@ -132,7 +132,7 @@ main {
 }
 .group-title {
 	margin: 40px 0 18px;
-	font-size: 1.529rem;
+	font-size: 1.15rem;
 	color: var(--text-secondary);
 }
 .group-title:first-of-type {
@@ -145,7 +145,7 @@ main {
 	min-height: 44px;
 	padding: 10px 24px;
 	font-family: var(--font-body);
-	font-size: 1.33rem;
+	font-size: 1rem;
 	font-weight: 600;
 	color: #fff;
 	text-shadow: 2px 2px 0 rgba(0,0,0,.45);
@@ -227,6 +227,6 @@ footer {
 	color: var(--text);
 }
 footer p {
-	font-size: 1.131rem;
+	font-size: 0.85rem;
 	max-width: none;
 }

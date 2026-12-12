@@ -8,7 +8,7 @@
 		<link rel="icon" type="image/png" href="../images/recycling.png">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@500;600&family=VT323&display=swap">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 		<link rel="stylesheet" href="../styles/base.css">
 		<link rel="stylesheet" href="../styles/theme.css">
 		<link rel="stylesheet" href="../styles/navbar.css">
@@ -27,7 +27,7 @@
 				<a href="../index.html#in-development">In development</a>
 			</nav>
 		</header>
-		<main class="wiki-page">
+		<main class="wiki-page" data-project="recycling">
 			<section class="wiki-header">
 				<h1>Recycling</h1>
 				<p>Recycled your armor and your tools.</p>
@@ -39,11 +39,11 @@
 				</div>
 				<div class="info-item">
 					<strong>Version</strong>
-					1.16.x - 26.3
+					<span data-live="mc-range">1.16.x - 26.3</span>
 				</div>
 				<div class="info-item">
 					<strong>Status</strong>
-					Release
+					<span data-live="status">Release</span>
 				</div>
 			</section>
 			<div class="wiki-content">
@@ -392,5 +392,7 @@
 		</footer>
 		<script src="../js/wiki.js"></script>
 		<script src="../js/smelting.js"></script>
+		<script src="../js/changelog-sources.js"></script>
+		<script src="../js/live-info.js"></script>
 	</body>
 </html>

@@ -11,14 +11,15 @@
 	function buildCard(plugin) {
 		const image = plugin.image || DEFAULT_IMAGE;
 		const imageClass = !plugin.image || plugin.image.indexOf("images/item/") === 0 ? " class=\"pixel\"" : "";
-		const badges = ["Plugin"].concat(plugin.platform ? [plugin.platform] : [], plugin.version ? [plugin.version] : []);
+		const badges = ["Plugin"].concat(plugin.platform ? [plugin.platform] : []);
+		const versionBadge = plugin.version ? `<span class="badge" data-live="version">${escapeHtml(plugin.version)}</span>` : "";
 		const soon = plugin.status && plugin.status.toLowerCase() !== "release" ? `<span class="badge soon">${escapeHtml(plugin.status)}</span>` : "";
-		return `<article class="card">
+		return `<article class="card" data-project="${escapeHtml(plugin.id)}">
 			<img src="${escapeHtml(image)}"${imageClass} alt="${escapeHtml(plugin.name)}">
 			<div class="card-content">
 				<h3>${escapeHtml(plugin.name)}${soon}</h3>
 				<p>${escapeHtml(plugin.description || "")}</p>
-				<div class="badges">${badges.map(label => `<span class="badge">${escapeHtml(label)}</span>`).join("")}</div>
+				<div class="badges">${badges.map(label => `<span class="badge">${escapeHtml(label)}</span>`).join("")}${versionBadge}</div>
 				<a class="card-button" href="plugins/${encodeURIComponent(plugin.id)}.html">View project</a>
 			</div>
 		</article>`;
