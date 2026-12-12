@@ -24,9 +24,9 @@
 	--radius: 0;
 	--shadow: none;
 	--transition: .1s linear;
-	--font-display: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-	--font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-	--font-plain: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+	--font-display: "Rubik", "Segoe UI", system-ui, -apple-system, sans-serif;
+	--font-body: "Rubik", "Segoe UI", system-ui, -apple-system, sans-serif;
+	--font-plain: "Rubik", "Segoe UI", system-ui, -apple-system, sans-serif;
 	--font-mono: "IBM Plex Mono", Consolas, ui-monospace, monospace;
 }
 * {

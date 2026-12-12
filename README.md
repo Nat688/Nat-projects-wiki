@@ -7,7 +7,7 @@ python -m http.server 8000
 ```
 Then open `http://localhost:8000`.
 ## Folder layout
-- `index.html`: home page with three categories: Datapack / Mod, Plugins and In Dev
+- `index.html`: home page with three categories: Datapacks / Mods, Plugins and In development
 - `changelog.html`: combined changelog
 - `datapacks/`: one page per datapack
 - `plugins/template.html`: starting point for every plugin page
@@ -18,12 +18,12 @@ Then open `http://localhost:8000`.
 - All text is in English.
 - No comments and no blank lines in any delivered file (HTML, CSS, JS, JSON, Markdown).
 - Indent with tabs.
-- All text uses IBM Plex Sans, with IBM Plex Mono for code. Fonts are loaded from Google Fonts in each page head. Without internet the pages fall back to system fonts.
+- All text uses Rubik, with IBM Plex Mono for code. Fonts are loaded from Google Fonts in each page head. Without internet the pages fall back to system fonts.
 - The navigation bar only holds Datapacks, Plugins and In development. Changelog, Server and Report issues are in the footer.
 ## Add a new datapack
 1. Copy the closest existing page in `datapacks/` and rename it. Use `coals-to-gunpowder.html` or `better-furnaces.html` for smelting recipes, `better-crafts.html` for crafting and `better-brewings.html` for brewing. Use `speed-paths.html` for a page without recipes.
 2. Replace the title, favicon, description, info box, sections and images.
-3. Add a card in the Datapack / Mod section of `index.html`. The project count updates by itself.
+3. Add a card in the Datapacks / Mods section of `index.html`. The project count updates by itself.
 4. Add the project to `js/changelog-sources.js` and to `js/changelog-big.js` (see Changelog).
 ## Recipe markup
 - Smelting: `<bf-recipe><bf-smelt><img src="input.png"><img></bf-smelt><bf-result><img src="output.png"></bf-result></bf-recipe>`
