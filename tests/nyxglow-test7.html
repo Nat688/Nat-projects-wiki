@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Give players a colored glow with a clean multi-page menu, one permission per color, animated colors, an optional shop and PlaceholderAPI support.">
+		<title>NyxGlow test 7 | Nat's Projects</title>
+		<link rel="icon" type="image/svg+xml" href="../images/plugins/nyxglow.svg">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+		<link rel="stylesheet" href="../styles/base.css">
+		<link rel="stylesheet" href="../styles/theme.css">
+		<link rel="stylesheet" href="../styles/navbar.css">
+		<link rel="stylesheet" href="../styles/cards.css">
+		<link rel="stylesheet" href="../styles/animations.css">
+		<link rel="stylesheet" href="../styles/responsive.css">
+		<link rel="stylesheet" href="../styles/wiki.css">
+		<style>
+			html {
+				font-size: 100%;
+				font-synthesis: none;
+			}
+			:root {
+				--font-display: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+				--font-body: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+				--font-plain: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+			}
+			.font-label {
+				position: fixed;
+				left: 12px;
+				bottom: 12px;
+				z-index: 2000;
+				padding: 6px 12px;
+				font-family: "IBM Plex Mono", monospace;
+				font-size: 13px;
+				color: #fff;
+				background: #000c;
+				border: 1px solid #fff4;
+			}
+		</style>
+	</head>
+	<body>
+		<header class="navbar">
+			<a class="logo" href="../index.html"><img src="../images/nat.jpg" alt="">Nat's Projects</a>
+			<nav aria-label="Main">
+				<a href="../index.html#datapacks">Datapack / Mod</a>
+				<a href="../index.html#plugins" aria-current="page">Plugins<span class="tag-new">New</span></a>
+				<a href="../index.html#in-development">In Dev</a>
+			</nav>
+		</header>
+		<main class="wiki-page" data-project="nyxglow">
+			<section class="wiki-header">
+				<img class="plugin-icon" src="../images/plugins/nyxglow.svg" alt="">
+				<h1>NyxGlow</h1>
+				<p>Give players a colored glow with a clean multi-page menu, one permission per color, animated colors, an optional shop and PlaceholderAPI support.</p>
+				<div class="header-buttons">
+					<a class="button" href="https://modrinth.com/plugin/UjhdYGNg" target="_blank" rel="noopener">Download on Modrinth</a>
+				</div>
+			</section>
+			<section class="info-box">
+				<div class="info-item">
+					<strong>Type</strong>
+					Plugin
+				</div>
+				<div class="info-item">
+					<strong>Platform</strong>
+					Spigot, Paper
+				</div>
+				<div class="info-item">
+					<strong>Version</strong>
+					<span data-live="version">1.3.2</span>
+				</div>
+				<div class="info-item">
+					<strong>Minecraft</strong>
+					1.21+ and 26.x
+				</div>
+				<div class="info-item">
+					<strong>Status</strong>
+					<span data-live="status">Release</span>
+				</div>
+			</section>
+			<div class="wiki-content">
+				<section id="about" class="wiki-section">
+					<h2>About</h2>
+					<p>NyxGlow gives players a colored glowing outline from a clean multi-page menu. Every color has its own permission, colors can be animated, and every text is written in MiniMessage.</p>
+					<p>One jar works on Spigot and Paper. Glows are plain files: one file in the <code>glows/</code> folder is one color, so you can add, edit or remove colors with a simple <code>/nyxglow reload</code>.</p>
+				</section>
+				<section id="features" class="wiki-section">
+					<h2>Features</h2>
+					<div class="feature">
+						<h3>Multi-page menu</h3>
+						<p>Favorites, Base colors and Custom colors, with a box showing your current color and a random color button.</p>
+					</div>
+					<div class="feature">
+						<h3>Animated colors</h3>
+						<p>Rainbow and your own animations: cycle several colors at a chosen speed, in order or at random.</p>
+					</div>
+					<div class="feature">
+						<h3>One permission per color</h3>
+						<p>Rank-based access with <code>glow.color.basic.&lt;id&gt;</code>, <code>glow.color.custom.&lt;id&gt;</code> or wildcards.</p>
+					</div>
+					<div class="feature">
+						<h3>Shop and temporary colors</h3>
+						<p>Sell colors for money, experience levels or an item, with rank discounts, limited durations and voucher items.</p>
+					</div>
+					<div class="feature">
+						<h3>Limited-time glows</h3>
+						<p>Event glows that only work between two dates, like the Halloween glow.</p>
+					</div>
+					<div class="feature">
+						<h3>Restrictions</h3>
+						<p>Block glow per world, per game mode and per WorldGuard region, with a cooldown between changes.</p>
+					</div>
+					<div class="feature">
+						<h3>MiniMessage and PlaceholderAPI</h3>
+						<p>Gradients, hex colors, clickable links and 13 placeholders. Old <code>&amp;c</code> codes still work.</p>
+					</div>
+					<div class="feature">
+						<h3>Safe updates</h3>
+						<p>Config files update themselves between versions with a backup of your old file. The update checker never downloads anything.</p>
+					</div>
+				</section>
+				<section id="installation" class="wiki-section">
+					<h2>Installation</h2>
+					<div class="install">
+						<div class="install-col">
+							<h3>Plugin</h3>
+							<ol>
+								<li>Download the plugin.</li>
+								<li>Place <b>NyxGlow-&lt;version&gt;.jar</b> inside your server's <b>plugins</b> folder.</li>
+								<li><b>Restart</b> the server.</li>
+								<li>Edit the files in <b>plugins/NyxGlow</b> and run <b>/nyxglow reload</b>.</li>
+							</ol>
+						</div>
+					</div>
+					<p>The same jar works on every supported server. MiniMessage is bundled, so there is nothing else to install.</p>
+				</section>
+				<section id="commands" class="wiki-section">
+					<h2>Commands</h2>
+					<h3>Player command: /glow</h3>
+					<table class="wiki-table">
+						<tr>
+							<th>Command</th>
+							<th>Description</th>
+							<th>Permission</th>
+						</tr>
+						<tr>
+							<td><code class="copy-command">/glow</code></td>
+							<td>Opens the menu.</td>
+							<td><code>glow.use.menu</code></td>
+						</tr>
+						<tr>
+							<td><code class="copy-command">/glow on</code></td>
+							<td>Enables your last color again.</td>
+							<td><code>glow.use.toggle</code></td>
+						</tr>
+						<tr>
+							<td><code class="copy-command">/glow off</code></td>
+							<td>Disables your glow.</td>
+							<td><code>glow.use.toggle</code></td>
+						</tr>
+						<tr>
+							<td><code class="copy-command">/glow toggle</code></td>
+							<td>Switches your glow on or off.</td>
+							<td><code>glow.use.toggle</code></td>
+						</tr>
+						<tr>
+							<td><code class="copy-command">/glow list</code></td>
+							<td>Lists the colors you can use.</td>
+							<td><code>glow.use.list</code></td>
+						</tr>
+						<tr>
+							<td><code class="copy-command">/glow random</code></td>
+							<td>Picks a random color among the ones you can use.</td>
+							<td><code>glow.use.random</code></td>
+						</tr>
+						<tr>
+							<td><code class="copy-command">/glow &lt;color&gt;</code></td>
+							<td>Picks that color. Only works if <code>commands.color-argument</code> is <code>true</code>.</td>
+							<td><code>glow.use.color</code></td>
+						</tr>
+						<tr>
+							<td><code class="copy-command">/glow shop</code></td>
+							<td>Opens the shop, if enabled in <code>shop.yml</code>.</td>
+							<td><code>glow.use.shop</code></td>
+						</tr>
+					</table>
+					<h3>Admin command: /nyxglow</h3>
+					<p>Alias: <code>/nglow</code>.</p>
+					<table class="wiki-table">
+						<tr>
+							<th>Command</th>
+							<th>Description</th>
+							<th>Permission</th>
+						</tr>
+						<tr>
+							<td><code class="copy-command">/nyxglow reload</code></td>
+							<td>Reloads <code>config.yml</code>, <code>messages.yml</code>, <code>gui.yml</code>, <code>shop.yml</code> and the glows.</td>
+							<td><code>glow.admin.reload</code></td>
+						</tr>
+						<tr>
+							<td><code class="copy-command">/nyxglow set &lt;player&gt; &lt;color|off&gt;</code></td>
+							<td>Forces a color, or turns the glow off, for a player. Ignores permissions, cooldown and restrictions.</td>
+							<td><code>glow.admin.forceplayer</code></td>
+						</tr>
+						<tr>
+							<td><code class="copy-command">/nyxglow unlock &lt;player&gt; &lt;color&gt; [duration]</code></td>
+							<td>Unlocks a color for a player, forever or for a time. Time is added if the color is already unlocked.</td>
+							<td><code>glow.admin.unlock</code></td>
+						</tr>
+						<tr>
+							<td><code class="copy-command">/nyxglow lock &lt;player&gt; &lt;color&gt;</code></td>
+							<td>Takes back a color given by the shop, a voucher or <code>unlock</code>. Permissions are not touched.</td>
+							<td><code>glow.admin.unlock</code></td>
+						</tr>
+						<tr>
+							<td><code class="copy-command">/nyxglow voucher &lt;player&gt; &lt;color&gt; [duration] [amount]</code></td>
+							<td>Gives voucher items. Right-click one to unlock the color.</td>
+							<td><code>glow.admin.voucher</code></td>
+						</tr>
+						<tr>
+							<td><code class="copy-command">/nyxglow debug [player]</code></td>
+							<td>Shows the state, scoreboard team, TAB handling, restrictions, cooldown, access and unlocks of a player. Useful for support.</td>
+							<td><code>glow.admin.debug</code></td>
+						</tr>
+						<tr>
+							<td><code class="copy-command">/nyxglow update</code></td>
+							<td>Checks Modrinth for a new version right now. Alias: <code>updater</code>.</td>
+							<td><code>glow.admin.update</code></td>
+						</tr>
+						<tr>
+							<td><code class="copy-command">/nyxglow info</code></td>
+							<td>Shows the version, server, text backend, Java version, loaded glows and detected plugins.</td>
+							<td><code>glow.admin.info</code></td>
+						</tr>
+					</table>
+					<p>Durations use <code>30m</code>, <code>12h</code>, <code>7d</code>, <code>2w</code>, <code>1d12h</code> or <code>perm</code>. Command names and aliases can be changed in <code>config.yml</code> and apply at the next server start. If another plugin already owns a name, NyxGlow logs a warning and the command stays available as <code>/nyxglow:&lt;name&gt;</code>.</p>
+				</section>
+				<section id="permissions" class="wiki-section">
+					<h2>Permissions</h2>
+					<h3>Players</h3>
+					<p>Given to everyone by default.</p>
+					<table class="wiki-table">
+						<tr>
+							<th>Permission</th>
+							<th>Description</th>
+						</tr>
+						<tr>
+							<td><code>glow.use.*</code></td>
+							<td>All the player permissions below.</td>
+						</tr>
+						<tr>
+							<td><code>glow.use.menu</code></td>
+							<td>Open the menu with <code>/glow</code> and pick colors in it.</td>
+						</tr>
+						<tr>
+							<td><code>glow.use.toggle</code></td>
+							<td><code>/glow on</code>, <code>off</code> and <code>toggle</code>.</td>
+						</tr>
+						<tr>
+							<td><code>glow.use.list</code></td>
+							<td><code>/glow list</code>.</td>
+						</tr>
+						<tr>
+							<td><code>glow.use.shop</code></td>
+							<td><code>/glow shop</code>.</td>
+						</tr>
+						<tr>
+							<td><code>glow.use.favorites</code></td>
+							<td>Favorites (right-click) and the Favorites page.</td>
+						</tr>
+						<tr>
+							<td><code>glow.use.hide</code></td>
+							<td>Hide colors from your own menu (shift-click).</td>
+						</tr>
+						<tr>
+							<td><code>glow.use.random</code></td>
+							<td>The random color button and <code>/glow random</code>.</td>
+						</tr>
+						<tr>
+							<td><code>glow.use.color</code></td>
+							<td><code>/glow &lt;color&gt;</code>.</td>
+						</tr>
+						<tr>
+							<td><code>glow.use.voucher</code></td>
+							<td>Use a glow voucher.</td>
+						</tr>
+					</table>
+					<h3>Colors</h3>
+					<p>Nobody has them by default, only operators have the wildcards.</p>
+					<table class="wiki-table">
+						<tr>
+							<th>Permission</th>
+							<th>Description</th>
+						</tr>
+						<tr>
+							<td><code>glow.color.basic.&lt;id&gt;</code></td>
+							<td>One basic color, for example <code>glow.color.basic.red</code> or <code>glow.color.basic.rainbow</code>.</td>
+						</tr>
+						<tr>
+							<td><code>glow.color.custom.&lt;id&gt;</code></td>
+							<td>One custom color, for example <code>glow.color.custom.ocean</code>.</td>
+						</tr>
+						<tr>
+							<td><code>glow.color.basic.*</code></td>
+							<td>Every basic color.</td>
+						</tr>
+						<tr>
+							<td><code>glow.color.custom.*</code></td>
+							<td>Every custom color, including the ones you create.</td>
+						</tr>
+						<tr>
+							<td><code>glow.color.*</code></td>
+							<td>Every color.</td>
+						</tr>
+					</table>
+					<p>Every color of the <code>glows</code> folder is registered as a permission when the server starts and on <code>/nyxglow reload</code>, so permission plugins such as LuckPerms can suggest them. A glow file can replace its permission with the <code>permission</code> option.</p>
+					<h3>Admins</h3>
+					<p>Operators by default.</p>
+					<table class="wiki-table">
+						<tr>
+							<th>Permission</th>
+							<th>Description</th>
+						</tr>
+						<tr>
+							<td><code>glow.admin.*</code></td>
+							<td>All the admin permissions below.</td>
+						</tr>
+						<tr>
+							<td><code>glow.admin.reload</code></td>
+							<td><code>/nyxglow reload</code>.</td>
+						</tr>
+						<tr>
+							<td><code>glow.admin.forceplayer</code></td>
+							<td><code>/nyxglow set</code>.</td>
+						</tr>
+						<tr>
+							<td><code>glow.admin.update</code></td>
+							<td><code>/nyxglow update</code>, and the new version notice when you join.</td>
+						</tr>
+						<tr>
+							<td><code>glow.admin.info</code></td>
+							<td><code>/nyxglow info</code>.</td>
+						</tr>
+						<tr>
+							<td><code>glow.admin.unlock</code></td>
+							<td><code>/nyxglow unlock</code> and <code>lock</code>.</td>
+						</tr>
+						<tr>
+							<td><code>glow.admin.voucher</code></td>
+							<td><code>/nyxglow voucher</code>.</td>
+						</tr>
+						<tr>
+							<td><code>glow.admin.debug</code></td>
+							<td><code>/nyxglow debug</code>.</td>
+						</tr>
+					</table>
+					<h3>Bypass</h3>
+					<p>Operators by default, except the game mode permission which nobody has by default.</p>
+					<table class="wiki-table">
+						<tr>
+							<th>Permission</th>
+							<th>Description</th>
+						</tr>
+						<tr>
+							<td><code>glow.bypass.*</code></td>
+							<td>Ignore the cooldown, world and region restrictions.</td>
+						</tr>
+						<tr>
+							<td><code>glow.bypass.cooldown</code></td>
+							<td>Ignore the delay between changes.</td>
+						</tr>
+						<tr>
+							<td><code>glow.bypass.world</code></td>
+							<td>Glow in restricted worlds.</td>
+						</tr>
+						<tr>
+							<td><code>glow.bypass.region</code></td>
+							<td>Glow in regions where the <code>glow</code> flag is denied.</td>
+						</tr>
+						<tr>
+							<td><code>glow.bypass.gamemode</code></td>
+							<td>Glow in the disabled game modes. Not part of <code>glow.bypass.*</code>.</td>
+						</tr>
+					</table>
+				</section>
+				<section id="menu" class="wiki-section">
+					<h2>Menu</h2>
+					<ul class="wiki-list">
+						<li><b>Left-click</b> a color to enable it. Click the active color to disable it.</li>
+						<li><b>Right-click</b> adds or removes a color from your favorites.</li>
+						<li><b>Shift-click</b> hides or shows a color in your own menu. The button at the bottom right shows or hides the colors you hid.</li>
+						<li>The tabs at the bottom switch between the <b>Favorites</b>, <b>Base colors</b> and <b>Custom colors</b> pages.</li>
+						<li>The <b>random color</b> button picks one of the colors you can use.</li>
+						<li>Colors you only have for a limited time show the time left. Limited-time event glows show their end date.</li>
+					</ul>
+					<p>A glow with <code>item.slot: auto</code> is placed in the free slots of its page (set in <code>pages.&lt;page&gt;.slots</code> of <code>gui.yml</code>). If they do not all fit, previous and next page buttons appear. Glows with a fixed slot stay on the first sub-page. <code>gui.yml</code> also sets the title, rows (1 to 6), default page, filler, lore, tabs, sounds and the on/off switch.</p>
+				</section>
+				<section id="glows" class="wiki-section">
+					<h2>Glows</h2>
+					<p>NyxGlow ships with 28 glows. The 14 base colors, Rainbow and the Halloween event glow are enabled. The 12 animated custom glows below are disabled until you set <code>enabled: true</code> in their file.</p>
+					<h3>Enabled by default</h3>
+					<p>Base colors: Red, Gold, Yellow, Green, Dark Green, Aqua, Dark Aqua, Dark Blue, Light Purple, Dark Purple, White, Gray, Dark Gray and Black.</p>
+					<p>Rainbow: animated, 7 colors, 500 ms between colors. Halloween: Gold and Dark Purple, only from October 20 to November 2.</p>
+					<h3>Disabled by default</h3>
+					<table class="wiki-table">
+						<tr>
+							<th>Glow</th>
+							<th>Colors</th>
+							<th>Speed</th>
+						</tr>
+						<tr>
+							<td>Amethyst</td>
+							<td>Dark Purple, Light Purple, White, Light Purple</td>
+							<td>400 ms</td>
+						</tr>
+						<tr>
+							<td>Arctic</td>
+							<td>White, Aqua, Blue, White</td>
+							<td>400 ms</td>
+						</tr>
+						<tr>
+							<td>Aurora</td>
+							<td>Green, Aqua, Blue, Light Purple</td>
+							<td>400 ms</td>
+						</tr>
+						<tr>
+							<td>Candy</td>
+							<td>Light Purple, Red, White, Light Purple</td>
+							<td>400 ms</td>
+						</tr>
+						<tr>
+							<td>Emerald</td>
+							<td>Dark Green, Green, Aqua, Green</td>
+							<td>400 ms</td>
+						</tr>
+						<tr>
+							<td>Fire</td>
+							<td>Red, Gold, Yellow</td>
+							<td>300 ms</td>
+						</tr>
+						<tr>
+							<td>Galaxy</td>
+							<td>Dark Purple, Light Purple, Blue, Dark Blue</td>
+							<td>400 ms</td>
+						</tr>
+						<tr>
+							<td>Inferno</td>
+							<td>Dark Red, Red, Gold, Yellow</td>
+							<td>200 ms</td>
+						</tr>
+						<tr>
+							<td>Ocean</td>
+							<td>Aqua, Blue, Dark Aqua, Blue</td>
+							<td>400 ms</td>
+						</tr>
+						<tr>
+							<td>Royal</td>
+							<td>Gold, Yellow, White, Gold</td>
+							<td>400 ms</td>
+						</tr>
+						<tr>
+							<td>Sunset</td>
+							<td>Red, Gold, Yellow, Gold</td>
+							<td>300 ms</td>
+						</tr>
+						<tr>
+							<td>Toxic</td>
+							<td>Green, Dark Green, Yellow, Green</td>
+							<td>300 ms</td>
+						</tr>
+					</table>
+					<h3>Create your own glow</h3>
+					<ul class="wiki-list">
+						<li>Copy a file of <code>glows/</code> and rename it. <code>my_glow.yml</code> is the id <code>my_glow</code>.</li>
+						<li>Edit it and pick a free <code>item.slot</code> on its page.</li>
+						<li>Add a price in <code>shop.yml</code> if you use the shop.</li>
+						<li>Run <code>/nyxglow reload</code>.</li>
+						<li>Give players <code>glow.color.&lt;category&gt;.&lt;id&gt;</code> or a wildcard.</li>
+					</ul>
+					<pre><code>enabled: true
+name: "&lt;#FFB703&gt;Honey"
+category: custom
+item:
+&#32;&#32;page: custom
+&#32;&#32;slot: auto
+&#32;&#32;material: HONEYCOMB
+randomize: false
+switch-milliseconds: 400
+colors:
+&#32;&#32;- GOLD
+&#32;&#32;- YELLOW
+&#32;&#32;- WHITE</code></pre>
+					<table class="wiki-table">
+						<tr>
+							<th>Option</th>
+							<th>Description</th>
+						</tr>
+						<tr>
+							<td><code>enabled</code></td>
+							<td>Turns the glow on or off. A disabled glow does not appear in the menu.</td>
+						</tr>
+						<tr>
+							<td><code>name</code></td>
+							<td>Display name in MiniMessage. Hex colors and gradients only change the name, the outline itself uses the 16 vanilla colors.</td>
+						</tr>
+						<tr>
+							<td><code>category</code></td>
+							<td><code>basic</code> or <code>custom</code>. Decides the default permission.</td>
+						</tr>
+						<tr>
+							<td><code>permission</code></td>
+							<td>Optional. Replaces the default permission.</td>
+						</tr>
+						<tr>
+							<td><code>availability.from, availability.to</code></td>
+							<td>Optional. Makes the glow a limited-time event glow, see Events and vouchers.</td>
+						</tr>
+						<tr>
+							<td><code>item.page</code></td>
+							<td><code>main</code> for Base colors, <code>custom</code> for Custom colors.</td>
+						</tr>
+						<tr>
+							<td><code>item.slot</code></td>
+							<td>Slot in the menu (9 per row, starting at 0), <code>auto</code> for the first free slot, or <code>-1</code> to hide the glow from the menu.</td>
+						</tr>
+						<tr>
+							<td><code>item.material</code></td>
+							<td>Item shown in the menu.</td>
+						</tr>
+						<tr>
+							<td><code>item.texture</code></td>
+							<td>Optional player head, the <b>Value</b> of a head from minecraft-heads.com. A texture URL or hash also works.</td>
+						</tr>
+						<tr>
+							<td><code>randomize</code></td>
+							<td><code>true</code> picks the next color at random instead of in order.</td>
+						</tr>
+						<tr>
+							<td><code>switch-milliseconds</code></td>
+							<td>Time between two colors, rounded to ticks (50 ms is 1 tick).</td>
+						</tr>
+						<tr>
+							<td><code>colors</code></td>
+							<td>Outline colors. One color is a fixed glow, several colors are an animated glow.</td>
+						</tr>
+					</table>
+					<p>Available outline colors: BLACK, DARK_BLUE, DARK_GREEN, DARK_AQUA, DARK_RED, DARK_PURPLE, GOLD, GRAY, DARK_GRAY, BLUE, GREEN, AQUA, RED, LIGHT_PURPLE, YELLOW and WHITE. The id <code>random</code> is reserved.</p>
+					<h3>Player heads</h3>
+					<p>Set <code>use-heads: true</code> in <code>gui.yml</code> and add an <code>item.texture</code> to the glows. Heads are all or none per category: the basic glows use heads only if every enabled basic glow has a texture, and the same goes for custom. Otherwise the category keeps its normal items and a warning is logged.</p>
+				</section>
+				<section id="events" class="wiki-section">
+					<h2>Events and vouchers</h2>
+					<h3>Limited-time glows</h3>
+					<p>Add <code>availability</code> to a glow file. Use quotes. <code>MM-dd</code> repeats every year and may cross the new year, <code>yyyy-MM-dd</code> is a one-time date.</p>
+					<pre><code>availability:
+&#32;&#32;from: "10-20"
+&#32;&#32;to: "11-02"</code></pre>
+					<p>Outside these dates the glow is hidden from the menu and the shop and cannot be used. Players still wearing it when the event ends get it switched off, checked every 10 seconds. The time zone is set in <code>events.timezone</code> of <code>config.yml</code>.</p>
+					<h3>Temporary unlocks</h3>
+					<p><code>/nyxglow unlock</code> and <code>lock</code> also work on offline players: the change is kept in <code>pending.yml</code> by player name and applied the next time they join.</p>
+					<h3>Vouchers</h3>
+					<p><code>/nyxglow voucher &lt;player&gt; &lt;color&gt; [duration] [amount]</code> gives an item that players right-click to unlock the color for the given duration. The player needs to be online. A player who already has the color forever keeps the voucher. The item is set in the <code>vouchers</code> section of <code>config.yml</code> (<code>NAME_TAG</code> by default).</p>
+				</section>
+				<section id="shop" class="wiki-section">
+					<h2>Shop</h2>
+					<p>Set <code>enabled: true</code> in <code>shop.yml</code>. Players open it with <code>/glow shop</code>. It shows the same colors and layout as the menu, with the price under each one. By default a bought color is unlocked forever.</p>
+					<table class="wiki-table">
+						<tr>
+							<th>Option</th>
+							<th>Description</th>
+						</tr>
+						<tr>
+							<td><code>currency</code></td>
+							<td><code>vault</code> (money, needs Vault and an economy plugin), <code>xp</code> (experience levels) or <code>item</code> (a material set in <code>item.material</code>, only plain items of that material count). Levels and items are rounded up.</td>
+						</tr>
+						<tr>
+							<td><code>default-price</code></td>
+							<td>Price of every color not listed in <code>prices</code>. 1000 by default.</td>
+						</tr>
+						<tr>
+							<td><code>prices</code></td>
+							<td>Price per color id. <code>-1</code> means not for sale.</td>
+						</tr>
+						<tr>
+							<td><code>default-duration</code></td>
+							<td>Duration of bought colors. 0 means forever.</td>
+						</tr>
+						<tr>
+							<td><code>durations.&lt;color&gt;</code></td>
+							<td>Duration for one color, for example <code>7d</code>. Buying again before the end adds the time.</td>
+						</tr>
+						<tr>
+							<td><code>ranks</code></td>
+							<td>Rank prices and discounts, see below.</td>
+						</tr>
+					</table>
+					<table class="wiki-table">
+						<tr>
+							<th>Color</th>
+							<th>Default price</th>
+						</tr>
+						<tr>
+							<td>Base colors</td>
+							<td>500</td>
+						</tr>
+						<tr>
+							<td>Rainbow</td>
+							<td>5000</td>
+						</tr>
+						<tr>
+							<td>Custom colors, Halloween included</td>
+							<td>2500</td>
+						</tr>
+					</table>
+					<h3>Rank prices and discounts</h3>
+					<p>Each rank has a permission, an optional <code>discount</code> in percent (the best one applies) and optional fixed <code>prices</code> for some colors, applied before the discount.</p>
+					<pre><code>ranks:
+&#32;&#32;vip:
+&#32;&#32;&#32;&#32;permission: glow.shop.vip
+&#32;&#32;&#32;&#32;discount: 10
+&#32;&#32;mvp:
+&#32;&#32;&#32;&#32;permission: glow.shop.mvp
+&#32;&#32;&#32;&#32;discount: 25
+&#32;&#32;&#32;&#32;prices:
+&#32;&#32;&#32;&#32;&#32;&#32;rainbow: 2500</code></pre>
+				</section>
+				<section id="restrictions" class="wiki-section">
+					<h2>Restrictions</h2>
+					<p>Set in <code>config.yml</code> under <code>restrictions</code>.</p>
+					<table class="wiki-table">
+						<tr>
+							<th>Option</th>
+							<th>Description</th>
+						</tr>
+						<tr>
+							<td><code>worlds</code></td>
+							<td><code>mode: blacklist</code> disables glow in the listed worlds. <code>mode: whitelist</code> makes glow work only in the listed worlds.</td>
+						</tr>
+						<tr>
+							<td><code>disabled-gamemodes</code></td>
+							<td><code>[CREATIVE, SPECTATOR]</code> by default. Use <code>[]</code> to allow every game mode.</td>
+						</tr>
+						<tr>
+							<td><code>worldguard-flag</code></td>
+							<td>With WorldGuard installed, adds the region flag <code>glow</code>.</td>
+						</tr>
+					</table>
+					<pre><code>/rg flag spawn glow deny</code></pre>
+					<p>While a player is in a restricted place their glow is paused and it comes back when they leave. They cannot enable a color there. The bypass permissions skip these checks.</p>
+				</section>
+				<section id="placeholders" class="wiki-section">
+					<h2>Placeholders</h2>
+					<p>Needs PlaceholderAPI. The placeholders are also listed in game by <code>/papi info glow</code>.</p>
+					<table class="wiki-table">
+						<tr>
+							<th>Placeholder</th>
+							<th>Returns</th>
+						</tr>
+						<tr>
+							<td><code>%glow_active%</code></td>
+							<td><code>true</code> while the player is really glowing, otherwise <code>false</code>.</td>
+						</tr>
+						<tr>
+							<td><code>%glow_color%</code></td>
+							<td>The chosen color id, for example <code>red</code> or <code>rainbow</code>, or <code>none</code>.</td>
+						</tr>
+						<tr>
+							<td><code>%glow_current%</code></td>
+							<td>The outline color shown right now, which changes during animations, or <code>none</code>.</td>
+						</tr>
+						<tr>
+							<td><code>%glow_name%</code></td>
+							<td>The colored display name of the chosen color, or the none text from <code>messages.yml</code>.</td>
+						</tr>
+						<tr>
+							<td><code>%glow_name_plain%</code></td>
+							<td>The display name without colors.</td>
+						</tr>
+						<tr>
+							<td><code>%glow_code%</code></td>
+							<td>The Minecraft color code of the current color, for example <code>§c</code>. Empty when there is no glow.</td>
+						</tr>
+						<tr>
+							<td><code>%glow_formatted%</code></td>
+							<td>The color code and name of the current color.</td>
+						</tr>
+						<tr>
+							<td><code>%glow_rainbow%</code></td>
+							<td><code>true</code> if the rainbow color is active.</td>
+						</tr>
+						<tr>
+							<td><code>%glow_animated%</code></td>
+							<td><code>true</code> if the chosen color is an animation.</td>
+						</tr>
+						<tr>
+							<td><code>%glow_has_&lt;id&gt;%</code></td>
+							<td><code>true</code> if the player can use that color, for example <code>%glow_has_rainbow%</code>.</td>
+						</tr>
+						<tr>
+							<td><code>%glow_remaining_&lt;id&gt;%</code></td>
+							<td>Time left on a temporary color such as <code>6d 23h</code>, <code>Permanent</code> if it never ends, or <code>none</code> if the player cannot use it.</td>
+						</tr>
+						<tr>
+							<td><code>%glow_count%</code></td>
+							<td>Number of colors the player can use.</td>
+						</tr>
+						<tr>
+							<td><code>%glow_favorites%</code></td>
+							<td>Number of favorite colors of the player.</td>
+						</tr>
+					</table>
+				</section>
+				<section id="configuration" class="wiki-section">
+					<h2>Configuration</h2>
+					<p>NyxGlow creates these files in <code>plugins/NyxGlow</code>: <code>config.yml</code> for general options, <code>glows/</code> with one file per glow, <code>gui.yml</code> for the menu, <code>shop.yml</code> for the shop and <code>messages.yml</code> for every text.</p>
+					<h3>config.yml</h3>
+					<table class="wiki-table">
+						<tr>
+							<th>Option</th>
+							<th>Default</th>
+							<th>Description</th>
+						</tr>
+						<tr>
+							<td><code>commands.player.name</code></td>
+							<td><code>glow</code></td>
+							<td>Name of the player command.</td>
+						</tr>
+						<tr>
+							<td><code>commands.player.aliases</code></td>
+							<td><code>[]</code></td>
+							<td>Aliases of the player command.</td>
+						</tr>
+						<tr>
+							<td><code>commands.admin.name</code></td>
+							<td><code>nyxglow</code></td>
+							<td>Name of the admin command.</td>
+						</tr>
+						<tr>
+							<td><code>commands.admin.aliases</code></td>
+							<td><code>[nglow]</code></td>
+							<td>Aliases of the admin command.</td>
+						</tr>
+						<tr>
+							<td><code>commands.color-argument</code></td>
+							<td><code>false</code></td>
+							<td>Allows <code>/glow &lt;color&gt;</code>.</td>
+						</tr>
+						<tr>
+							<td><code>text.legacy-codes</code></td>
+							<td><code>true</code></td>
+							<td>Keep understanding old color codes (<code>&amp;c</code>, <code>&amp;#RRGGBB</code>) next to MiniMessage.</td>
+						</tr>
+						<tr>
+							<td><code>updater.enabled</code></td>
+							<td><code>true</code></td>
+							<td>Turns the update checker on or off.</td>
+						</tr>
+						<tr>
+							<td><code>updater.check-interval-hours</code></td>
+							<td><code>12</code></td>
+							<td>Hours between two checks.</td>
+						</tr>
+						<tr>
+							<td><code>updater.notify-on-join</code></td>
+							<td><code>true</code></td>
+							<td>Tells admins with <code>glow.admin.update</code> when they join.</td>
+						</tr>
+						<tr>
+							<td><code>updater.channel</code></td>
+							<td><code>all</code></td>
+							<td><code>all</code> is release, beta and alpha. <code>beta</code> is release and beta. <code>release</code> is releases only.</td>
+						</tr>
+						<tr>
+							<td><code>updater.changelog-lines</code></td>
+							<td><code>3</code></td>
+							<td>Lines of changelog shown by <code>/nyxglow update</code>. 0 shows none.</td>
+						</tr>
+						<tr>
+							<td><code>compat.tab-pause-team-handling</code></td>
+							<td><code>true</code></td>
+							<td>Pauses TAB's team handling for a player while they glow.</td>
+						</tr>
+						<tr>
+							<td><code>compat.reapply-team</code></td>
+							<td><code>true</code></td>
+							<td>Puts a glowing player back in the glow team if a plugin moved them.</td>
+						</tr>
+						<tr>
+							<td><code>compat.mirror-scoreboards</code></td>
+							<td><code>true</code></td>
+							<td>Copies the glow teams onto custom player scoreboards.</td>
+						</tr>
+						<tr>
+							<td><code>events.timezone</code></td>
+							<td><code>""</code></td>
+							<td>Time zone used by limited-time glows.</td>
+						</tr>
+						<tr>
+							<td><code>vouchers.enabled</code></td>
+							<td><code>true</code></td>
+							<td>Turns vouchers on or off. The item, name and lore are set in the same section.</td>
+						</tr>
+						<tr>
+							<td><code>restore-on-join</code></td>
+							<td><code>true</code></td>
+							<td>Re-applies the chosen glow when the player rejoins.</td>
+						</tr>
+						<tr>
+							<td><code>forget-selection-without-permission</code></td>
+							<td><code>true</code></td>
+							<td>If a player no longer has permission for their color on rejoin, forget their choice. Otherwise it is simply ignored.</td>
+						</tr>
+						<tr>
+							<td><code>cooldown-seconds</code></td>
+							<td><code>3</code></td>
+							<td>Delay between two glow changes. 0 means no delay.</td>
+						</tr>
+						<tr>
+							<td><code>restrictions.*</code></td>
+							<td></td>
+							<td>See Restrictions.</td>
+						</tr>
+					</table>
+					<h3>Texts with MiniMessage</h3>
+					<p>All texts, including glow names, the menu and messages, use MiniMessage: gradients, hex colors, clickable links and hover texts. Old <code>&amp;c</code>, <code>&amp;l</code> and <code>&amp;#RRGGBB</code> codes are converted automatically. Set <code>text.legacy-codes: false</code> if a text must contain a real <code>&amp;</code>.</p>
+					<pre><code>name: "&lt;gradient:#FF9500:#FFD000&gt;Sunset&lt;/gradient&gt;"
+name: "&lt;rainbow&gt;Rainbow"
+prefix: "&lt;dark_gray&gt;[&lt;aqua&gt;Glow&lt;dark_gray&gt;] &lt;reset&gt;"</code></pre>
+					<p>A MiniMessage color tag does not reset bold or italic by itself, use <code>&lt;reset&gt;</code>. Item names and lore are not italic unless you add <code>&lt;italic&gt;</code>. Text typed by players is escaped, so nobody can inject tags. Hover and click events work in chat only.</p>
+					<h3>Updating the plugin</h3>
+					<p>Replace the jar and restart. Each config file ends with a <code>config-version</code> line, do not change it. When it is older than the one in the new jar, your file is saved as <code>&lt;file&gt;.bak-v&lt;old&gt;</code> and missing options are added. Your existing values are never overwritten.</p>
+					<h3>Update checker</h3>
+					<p>NyxGlow asks Modrinth for the newest version published for Paper, Purpur, Spigot or Bukkit. A line is written in the console once per version, and admins with <code>glow.admin.update</code> get a short clickable message when they join. <code>/nyxglow update</code> shows the version, its channel, the first lines of its changelog and the download link. Nothing is downloaded or installed automatically.</p>
+				</section>
+				<section id="compatibility" class="wiki-section">
+					<h2>Compatibility</h2>
+					<table class="wiki-table">
+						<tr>
+							<th></th>
+							<th>Supported</th>
+						</tr>
+						<tr>
+							<td>Servers</td>
+							<td>Paper, Spigot, Bukkit (CraftBukkit) and Purpur</td>
+						</tr>
+						<tr>
+							<td>Minecraft</td>
+							<td>1.21.x and 26.x</td>
+						</tr>
+						<tr>
+							<td>Java</td>
+							<td>21 or newer</td>
+						</tr>
+					</table>
+					<h3>Optional plugins</h3>
+					<table class="wiki-table">
+						<tr>
+							<th>Plugin</th>
+							<th>Used for</th>
+						</tr>
+						<tr>
+							<td>PlaceholderAPI</td>
+							<td>Placeholders</td>
+						</tr>
+						<tr>
+							<td>WorldGuard</td>
+							<td>The <code>glow</code> region flag</td>
+						</tr>
+						<tr>
+							<td>Vault</td>
+							<td>The shop with money, together with an economy plugin</td>
+						</tr>
+						<tr>
+							<td>TAB</td>
+							<td>Its team handling is paused while a player glows so the color shows</td>
+						</tr>
+						<tr>
+							<td>NametagEdit</td>
+							<td>Detected, a warning is logged and there is no automatic fix</td>
+						</tr>
+					</table>
+					<h3>Good to know</h3>
+					<ul class="wiki-list">
+						<li>The glow color works through scoreboard teams. While a player glows, they are moved to a team of that color and put back in their previous team when the glow stops. Plugins that rely heavily on teams can interfere with each other.</li>
+						<li>With its nametag feature, TAB blocks other plugins' teams. NyxGlow pauses TAB's team handling for a player while they glow, so their TAB prefix and suffix above the head are off during that time. Turn this off with <code>compat.tab-pause-team-handling: false</code>.</li>
+						<li>Plugins that give each player their own scoreboard would show the glow as white. NyxGlow copies the glow teams onto those scoreboards with <code>compat.mirror-scoreboards</code>.</li>
+						<li>A glowing player moved into another team by a plugin is put back in the glow team with <code>compat.reapply-team</code>.</li>
+						<li><code>/nyxglow debug</code> tells if a player uses a custom scoreboard.</li>
+					</ul>
+				</section>
+				<section id="developers" class="wiki-section">
+					<h2>Developers</h2>
+					<p><code>NyxGlowAPI.get()</code>, or the Bukkit services manager, gives access to a player's glow, unlocks and forced changes.</p>
+					<table class="wiki-table">
+						<tr>
+							<th>Event</th>
+							<th>Description</th>
+						</tr>
+						<tr>
+							<td><code>GlowChangeEvent</code></td>
+							<td>Cancellable, with a <code>Cause</code>.</td>
+						</tr>
+						<tr>
+							<td><code>GlowPurchaseEvent</code></td>
+							<td>Cancellable, called before the payment.</td>
+						</tr>
+					</table>
+				</section>
+				<section id="faq" class="wiki-section">
+					<h2>FAQ</h2>
+					<details class="faq">
+						<summary>Can the outline use any color?</summary>
+						<p>No. Minecraft limits the glowing outline to its 16 team colors. Hex colors and gradients only change the displayed name. Animated colors let you mix the 16 to get different looks.</p>
+					</details>
+					<details class="faq">
+						<summary>How do I give a color to a rank?</summary>
+						<p>Give the rank the color permission in your permissions plugin, for example <code>glow.color.basic.red</code>, or <code>glow.color.*</code> for every color.</p>
+					</details>
+					<details class="faq">
+						<summary><code>/glow red</code> does nothing.</summary>
+						<p>Colors are picked in the menu. Set <code>commands.color-argument: true</code> in <code>config.yml</code> to allow <code>/glow &lt;color&gt;</code>.</p>
+					</details>
+					<details class="faq">
+						<summary>Why does my glow disappear in Creative mode?</summary>
+						<p>Creative and Spectator are disabled in <code>restrictions.disabled-gamemodes</code>. Change that list or give the player <code>glow.bypass.gamemode</code>.</p>
+					</details>
+					<details class="faq">
+						<summary>The glow is white instead of colored.</summary>
+						<p>Another plugin probably moved the player to its own team or gave them its own scoreboard. Keep <code>compat.reapply-team</code> and <code>compat.mirror-scoreboards</code> on, and run <code>/nyxglow debug &lt;player&gt;</code> to see what happens.</p>
+					</details>
+					<details class="faq">
+						<summary>Do players keep their glow after rejoining?</summary>
+						<p>Yes, while <code>restore-on-join</code> is <code>true</code>. If they lost the permission meanwhile, <code>forget-selection-without-permission</code> decides whether the choice is forgotten.</p>
+					</details>
+					<details class="faq">
+						<summary>The animated colors are not in my menu.</summary>
+						<p>The 12 custom glows are disabled by default. Set <code>enabled: true</code> in the glow file, then run <code>/nyxglow reload</code>.</p>
+					</details>
+					<details class="faq">
+						<summary>My command name did not change.</summary>
+						<p>Command names and aliases are applied at server start. Restart the server after editing <code>commands</code> in <code>config.yml</code>.</p>
+					</details>
+					<details class="faq">
+						<summary><code>/glow reload</code> and <code>/glow set</code> stopped working.</summary>
+						<p>Since 1.2.0 they are admin commands: <code>/nyxglow reload</code> and <code>/nyxglow set</code>.</p>
+					</details>
+					<details class="faq">
+						<summary>Does NyxGlow collect data?</summary>
+						<p>It uses bStats for anonymous usage statistics: server and player counts, Minecraft and Java versions, and three plugin charts (most used color, shop enabled or not, number of glows loaded). Opt out for all plugins in <code>plugins/bStats/config.yml</code>.</p>
+					</details>
+				</section>
+			</div>
+		</main>
+		<footer>
+			<div class="footer-inner">
+			<nav class="footer-links" aria-label="Footer">
+				<a href="../changelog.html">Changelog</a>
+				<a href="https://realisticnode.com/nat68" target="_blank" rel="noopener">Server</a>
+				<a href="https://github.com/Nat688/Nat-Projects/issues" target="_blank" rel="noopener">Report issues</a>
+			</nav>
+				<p>© 2026 Nat's Projects</p>
+				<p>Not an official Minecraft website. Not approved by or associated with Mojang or Microsoft.</p>
+			</div>
+		</footer>
+		<script src="../js/wiki.js"></script>
+		<script src="../js/changelog-sources.js"></script>
+		<script src="../js/live-info.js"></script>
+		<div class="font-label">Test 7: Rubik</div>
+	</body>
+</html>

@@ -7,12 +7,11 @@ python -m http.server 8000
 ```
 Then open `http://localhost:8000`.
 ## Folder layout
-- `index.html`: home page (hero, hotbar links, Plugins announcement, datapack cards)
-- `plugins.html`: Plugins category page
+- `index.html`: home page with three categories: Datapack / Mod, Plugins and In Dev
 - `changelog.html`: combined changelog
 - `datapacks/`: one page per datapack
 - `plugins/template.html`: starting point for every plugin page
-- `styles/`: `base` (tokens, type, buttons), `theme` (Minecraft panels, hotbar, announcement), `navbar`, `cards`, `wiki`, `changelog`, `plugins`, `home`, `responsive`, `animations`, plus `smelting`, `crafting`, `brewing` for recipe grids
+- `styles/`: `base` (tokens, type, buttons), `theme` (panels), `navbar`, `cards`, `wiki`, `changelog`, `plugins`, `home`, `responsive`, `animations`, plus `smelting`, `crafting`, `brewing` for recipe grids
 - `js/`: `wiki.js` (copy-to-clipboard, "On this page" menu), `plugins.js` + `plugins-data.js` (plugin cards), `changelog*.js` (changelog), `smelting.js`, `crafting.js`, `brewing.js` (expand and collapse buttons)
 - `images/`: project images, `images/item/` holds the item icons used in recipes
 ## House rules
@@ -24,9 +23,8 @@ Then open `http://localhost:8000`.
 ## Add a new datapack
 1. Copy the closest existing page in `datapacks/` and rename it. Use `coals-to-gunpowder.html` or `better-furnaces.html` for smelting recipes, `better-crafts.html` for crafting and `better-brewings.html` for brewing. Use `speed-paths.html` for a page without recipes.
 2. Replace the title, favicon, description, info box, sections and images.
-3. Add a card in `index.html` inside the right group (Recipes and items, Villagers or World) and update the project count in the Datapacks heading.
-4. Add a hotbar slot in `index.html` only if you want a quick link (the hotbar holds 9 slots).
-5. Add the project to `js/changelog-sources.js` and to `js/changelog-big.js` (see Changelog).
+3. Add a card in the Datapack / Mod section of `index.html`. The project count updates by itself.
+4. Add the project to `js/changelog-sources.js` and to `js/changelog-big.js` (see Changelog).
 ## Recipe markup
 - Smelting: `<bf-recipe><bf-smelt><img src="input.png"><img></bf-smelt><bf-result><img src="output.png"></bf-result></bf-recipe>`
 - Crafting: `<bc-recipe><bc-craft>` with 9 `<img>` cells, then `<bc-result>`
@@ -42,7 +40,7 @@ window.PLUGINS = [
 	{ id: "my-plugin", name: "My Plugin", description: "One sentence.", platform: "Paper", version: "1.21.x", status: "Release", image: "images/plugins/my-plugin.png" }
 ];
 ```
-4. The card appears on `plugins.html` and in the Plugins section of `index.html`. The empty message hides itself as soon as the list has one entry.
+4. The card appears in the Plugins section of `index.html`. The empty message hides itself as soon as the list has one entry.
 5. `id` must match the page file name. `image`, `platform`, `version` and `status` are optional. A status other than `Release` shows an orange badge. Without `image`, a command block icon is used. An `image` inside `images/item/` is drawn as a pixel icon.
 6. Optional: the "New" tag next to Plugins in the navigation bar is in every page header. Remove it from all pages once the category is established.
 ## Automatic info
@@ -60,8 +58,6 @@ Versions and status update by themselves from Modrinth, no edit needed when you 
 - Plugin cards from `js/plugins-data.js` are marked automatically. For a plugin page copy the markup of `plugins/nyxglow.html`: `data-project` on `<main>` and `data-live` on the Version and Status values.
 - To keep a value fixed, remove its `data-live` attribute.
 - Add `<script src="../js/changelog-sources.js"></script>` then `<script src="../js/live-info.js"></script>` at the end of every new page that uses it. `plugins/template.html` and the datapack pages already include the right attributes and scripts.
-## Announcement banner
-The "Plugins start here" banner is the `.toast` section on `index.html` and `plugins.html`. Edit its text there, or delete the section to remove it. It plays one slide-in animation on load and respects reduced-motion settings.
 ## Changelog
 - `js/changelog-sources.js` lists the Modrinth projects to read. Each entry needs `slug` (Modrinth slug), `id` (filter value, same as the page name) and `badge` (display name).
 - Datapacks only read versions that use the `datapack` loader.
