@@ -10,7 +10,7 @@
 	}
 	function buildCard(plugin) {
 		const image = plugin.image || DEFAULT_IMAGE;
-		const imageClass = plugin.image ? "" : " class=\"pixel\"";
+		const imageClass = !plugin.image || plugin.image.indexOf("images/item/") === 0 ? " class=\"pixel\"" : "";
 		const badges = ["Plugin"].concat(plugin.platform ? [plugin.platform] : [], plugin.version ? [plugin.version] : []);
 		const soon = plugin.status && plugin.status.toLowerCase() !== "release" ? `<span class="badge soon">${escapeHtml(plugin.status)}</span>` : "";
 		return `<article class="card">

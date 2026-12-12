@@ -19,7 +19,8 @@ Then open `http://localhost:8000`.
 - All text is in English.
 - No comments and no blank lines in any delivered file (HTML, CSS, JS, JSON, Markdown).
 - Indent with tabs.
-- Headings use the Pixelify Sans font and body text uses IBM Plex Sans, both loaded from Google Fonts in each page head. Without internet the pages fall back to system fonts.
+- Titles use Jersey 10 and all other text uses Pixelify Sans. Version names (changelog entries and the info box) use IBM Plex Sans so they are not pixel text. All fonts are loaded from Google Fonts in each page head. Without internet the pages fall back to system fonts.
+- The navigation bar only holds Datapacks, Plugins and In development. Changelog, Server and Report issues are in the footer.
 ## Add a new datapack
 1. Copy the closest existing page in `datapacks/` and rename it. Use `coals-to-gunpowder.html` or `better-furnaces.html` for smelting recipes, `better-crafts.html` for crafting and `better-brewings.html` for brewing. Use `speed-paths.html` for a page without recipes.
 2. Replace the title, favicon, description, info box, sections and images.
@@ -42,7 +43,7 @@ window.PLUGINS = [
 ];
 ```
 4. The card appears on `plugins.html` and in the Plugins section of `index.html`. The empty message hides itself as soon as the list has one entry.
-5. `id` must match the page file name. `image`, `platform`, `version` and `status` are optional. A status other than `Release` shows an orange badge. Without `image`, a command block icon is used.
+5. `id` must match the page file name. `image`, `platform`, `version` and `status` are optional. A status other than `Release` shows an orange badge. Without `image`, a command block icon is used. An `image` inside `images/item/` is drawn as a pixel icon.
 6. Optional: the "New" tag next to Plugins in the navigation bar is in every page header. Remove it from all pages once the category is established.
 ## Announcement banner
 The "Plugins start here" banner is the `.toast` section on `index.html` and `plugins.html`. Edit its text there, or delete the section to remove it. It plays one slide-in animation on load and respects reduced-motion settings.

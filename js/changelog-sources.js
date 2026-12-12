@@ -14,4 +14,5 @@ window.CHANGELOG_SOURCES = [
 	{ slug: "better-brewings",                  id: "better-brewings",                  badge: "Better Brewings" },
 	{ slug: "better-crafts-old-versions",       id: "better-crafts-old-versions",       badge: "Better Crafts - old versions" },
 	{ slug: "better-furnaces-old-versions",     id: "better-furnaces-old-versions",     badge: "Better Furnaces - old versions" },
+	{ slug: "UjhdYGNg",                       id: "nyxglow",                          badge: "NyxGlow", group: "Plugins", loaders: ["bukkit", "spigot", "paper", "purpur", "folia"] },
 ];

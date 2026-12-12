@@ -24,8 +24,9 @@
 	--radius: 0;
 	--shadow: none;
 	--transition: .1s linear;
-	--font-display: "Pixelify Sans", "Press Start 2P", ui-monospace, "Courier New", monospace;
-	--font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+	--font-display: "Jersey 10", "Pixelify Sans", ui-monospace, "Courier New", monospace;
+	--font-body: "Pixelify Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+	--font-plain: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
 	--font-mono: "IBM Plex Mono", Consolas, ui-monospace, monospace;
 }
 * {
@@ -40,15 +41,10 @@ html {
 body {
 	min-height: 100vh;
 	font-family: var(--font-body);
-	font-size: 1rem;
-	line-height: 1.65;
+	font-size: 1.05rem;
+	line-height: 1.6;
 	color: var(--text);
 	background-color: var(--bg);
-	background-image:
-		linear-gradient(45deg, rgba(255,255,255,.018) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.018) 75%),
-		linear-gradient(45deg, rgba(255,255,255,.018) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.018) 75%);
-	background-size: 16px 16px;
-	background-position: 0 0, 8px 8px;
 	overflow-x: hidden;
 }
 ::selection {
@@ -56,22 +52,28 @@ body {
 	color: #fff;
 }
 h1, h2, h3, h4 {
-	font-family: var(--font-display);
 	font-weight: 600;
 	line-height: 1.15;
 	color: var(--text);
 }
+h1, h2 {
+	font-family: var(--font-display);
+	font-weight: 400;
+}
+h3, h4 {
+	font-family: var(--font-body);
+}
 h1 {
-	font-size: clamp(2.4rem, 5.5vw, 4rem);
+	font-size: clamp(3.2rem, 7vw, 5.2rem);
 }
 h2 {
-	font-size: clamp(1.6rem, 3vw, 2.1rem);
+	font-size: clamp(2.1rem, 3.6vw, 2.7rem);
 }
 h3 {
-	font-size: 1.3rem;
+	font-size: 1.4rem;
 }
 h4 {
-	font-size: 1.1rem;
+	font-size: 1.15rem;
 }
 p {
 	color: var(--text-secondary);
@@ -211,6 +213,16 @@ footer {
 	flex-wrap: wrap;
 	justify-content: space-between;
 	gap: 8px 32px;
+}
+.footer-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 24px;
+	width: 100%;
+}
+.footer-links a {
+	font-weight: 500;
+	color: var(--text);
 }
 footer p {
 	font-size: .85rem;

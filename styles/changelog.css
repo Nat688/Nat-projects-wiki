@@ -69,7 +69,7 @@
 }
 .changelog-entry h3 {
 	margin: 0 0 12px;
-	font-family: var(--font-body);
+	font-family: var(--font-plain);
 	font-size: 1.25rem;
 	font-weight: 600;
 }
