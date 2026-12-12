@@ -9,7 +9,7 @@
 }
 .wiki-header p {
 	max-width: 62ch;
-	font-size: 1.15rem;
+	font-size: 1.529rem;
 }
 .header-buttons {
 	margin-top: 24px;
@@ -65,7 +65,7 @@
 }
 .feature h3 {
 	margin: 0 0 4px;
-	font-size: 1.15rem;
+	font-size: 1.529rem;
 }
 .feature img {
 	width: 150px;
@@ -77,7 +77,7 @@
 .toc-title {
 	margin-bottom: 10px;
 	font-family: var(--font-display);
-	font-size: 1.5rem;
+	font-size: 1.995rem;
 	color: var(--text);
 }
 .toc ul {
@@ -88,7 +88,7 @@
 	display: block;
 	margin-left: -2px;
 	padding: 5px 14px;
-	font-size: .92rem;
+	font-size: 1.224rem;
 	color: var(--text-secondary);
 	border-left: 2px solid transparent;
 }
@@ -115,7 +115,7 @@
 	cursor: pointer;
 	list-style: none;
 	font-family: var(--font-body);
-	font-size: 1.1rem;
+	font-size: 1.463rem;
 	font-weight: 600;
 	color: var(--text);
 	background: var(--panel-hi);
@@ -300,7 +300,7 @@
 }
 .install-col h3 {
 	margin: 0 0 12px;
-	font-size: 1.15rem;
+	font-size: 1.529rem;
 }
 .install-col ol {
 	padding-left: 22px;

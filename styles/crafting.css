@@ -14,7 +14,7 @@
 	border: 2px solid var(--outline);
 	background: var(--panel-lo);
 	color: var(--text);
-	font-size: .95rem;
+	font-size: 1.264rem;
 }
 .bc-toolbar input[type="search"]:focus {
 	outline: none;
@@ -31,7 +31,7 @@
 	background: var(--panel-hi);
 	color: var(--text-secondary);
 	cursor: pointer;
-	font-size: .85rem;
+	font-size: 1.131rem;
 	transition: background var(--transition), color var(--transition), border-color var(--transition);
 }
 .bc-toolbar-buttons button:hover {
@@ -41,7 +41,7 @@
 }
 .bc-count {
 	margin-left: 10px;
-	font-size: .75rem;
+	font-size: 0.998rem;
 	font-weight: 600;
 	color: var(--text-secondary);
 	background: var(--panel-hi);
@@ -55,7 +55,7 @@
 	float: right;
 }
 .bc-group-actions button {
-	font-size: .7rem;
+	font-size: 0.931rem;
 	padding: 5px 10px;
 	border-radius: 0;
 	border: 2px solid var(--outline);
@@ -142,7 +142,7 @@ bc-craft::after {
 	top: 50%;
 	transform: translateY(-50%);
 	color: var(--text-secondary);
-	font-size: 1.3rem;
+	font-size: 1.729rem;
 }
 bc-result {
 	position: relative;
@@ -172,7 +172,7 @@ bc-result[count]::after {
 	right: -6px;
 	background: rgba(0,0,0,.75);
 	color: #fff;
-	font-size: .65rem;
+	font-size: 0.865rem;
 	font-weight: 700;
 	padding: 1px 5px;
 	border-radius: 0;
@@ -185,7 +185,7 @@ bc-result[count]::after {
 	text-align: center;
 	color: var(--text-secondary);
 	padding: 30px;
-	font-size: .95rem;
+	font-size: 1.264rem;
 }
 @media (max-width: 700px) {
 	.bc-recipe-list {

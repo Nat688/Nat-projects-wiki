@@ -19,7 +19,7 @@ Then open `http://localhost:8000`.
 - All text is in English.
 - No comments and no blank lines in any delivered file (HTML, CSS, JS, JSON, Markdown).
 - Indent with tabs.
-- Titles use Jersey 10 and all other text uses Pixelify Sans. Version names (changelog entries and the info box) use IBM Plex Sans so they are not pixel text. All fonts are loaded from Google Fonts in each page head. Without internet the pages fall back to system fonts.
+- All text uses VT323. Version names (changelog entries and the info box) use IBM Plex Sans so they are not pixel text. All fonts are loaded from Google Fonts in each page head. Without internet the pages fall back to system fonts.
 - The navigation bar only holds Datapacks, Plugins and In development. Changelog, Server and Report issues are in the footer.
 ## Add a new datapack
 1. Copy the closest existing page in `datapacks/` and rename it. Use `coals-to-gunpowder.html` or `better-furnaces.html` for smelting recipes, `better-crafts.html` for crafting and `better-brewings.html` for brewing. Use `speed-paths.html` for a page without recipes.
