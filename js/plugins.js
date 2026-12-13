@@ -15,7 +15,7 @@
 		const versionBadge = plugin.version ? `<span class="badge" data-live="version">${escapeHtml(plugin.version)}</span>` : "";
 		const soon = plugin.status && plugin.status.toLowerCase() !== "release" ? `<span class="badge soon">${escapeHtml(plugin.status)}</span>` : "";
 		return `<article class="card" data-project="${escapeHtml(plugin.id)}">
-			<img src="${escapeHtml(image)}"${imageClass} alt="${escapeHtml(plugin.name)}">
+			<img src="${escapeHtml(image)}"${imageClass} loading="lazy" decoding="async" alt="${escapeHtml(plugin.name)}">
 			<div class="card-content">
 				<h3>${escapeHtml(plugin.name)}${soon}</h3>
 				<p>${escapeHtml(plugin.description || "")}</p>

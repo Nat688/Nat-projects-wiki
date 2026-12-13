@@ -5,6 +5,11 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<meta name="description" content="Gain a configurable Speed effect while walking on Dirt Paths and the blocks of your choice, making roads faster and more rewarding to build.">
 		<title>Speed Paths | Nat's Projects</title>
+		<meta name="theme-color" content="#1a1b1e">
+		<meta property="og:site_name" content="Nat's Projects">
+		<meta property="og:type" content="website">
+		<meta property="og:title" content="Speed Paths | Nat's Projects">
+		<meta property="og:description" content="Gain a configurable Speed effect while walking on Dirt Paths and the blocks of your choice, making roads faster and more rewarding to build.">
 		<link rel="icon" type="image/png" href="../images/speed-paths.png">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +43,7 @@
 				</div>
 				<div class="info-item">
 					<strong>Version</strong>
-					<span data-live="mc-range">1.21.9 - 26.3</span>
+					<span data-live="mc-range">1.21.9 - 26.4.1</span>
 				</div>
 				<div class="info-item">
 					<strong>Status</strong>
@@ -49,16 +54,10 @@
 				<section id="about" class="wiki-section">
 					<h2>About</h2>
 					<p>
-						Speed Paths is a datapack that grants players a configurable Speed effect whenever they walk on Dirt Path blocks,
-						making roads a valuable part of survival gameplay.</p>
-					<p>
-						Whether you're connecting villages, your base or important locations,
-						Speed Paths rewards players for building proper road networks by making travel significantly faster.
-						Prefer gravel roads, sandstone streets or concrete highways? You can choose exactly which blocks give the boost.
+						Speed Paths gives players a configurable Speed effect while they walk on Dirt Path blocks, making roads a valuable part of survival gameplay.
 					</p>
 					<p>
-						Everything is fully configurable through built-in commands, a chat menu and a dialog window,
-						allowing you to choose the Speed level and the blocks that best fit your world without editing any files.
+						Prefer gravel roads, sandstone streets or concrete highways? You choose which blocks give the boost. Everything is set in game through commands and a dialog window, without editing any file.
 					</p>
 				</section>
 				<section id="features" class="wiki-section">
@@ -77,20 +76,20 @@
 					</div>
 					<div class="feature">
 						<div class="feature-content">
-							<h3>Chat Menu and Dialog</h3>
-							<p>Configure the blocks from a clickable chat menu or from a dialog window with checkboxes that show the current state.</p>
+							<h3>Dialog Menu</h3>
+							<p>Open the menu with /function speed_paths:_menu to pick your Speed level and the blocks from one dialog window.</p>
 						</div>
 					</div>
 					<div class="feature">
 						<div class="feature-content">
-							<h3>Mount Support</h3>
-							<p>Riding a horse or any other mount? The mount receives the Speed boost while it runs over a fast block.</p>
+							<h3>Mounts and Creatures</h3>
+							<p>The boost also applies to the mount you ride and to other creatures standing on a fast block.</p>
 						</div>
 					</div>
 					<div class="feature">
 						<div class="feature-content">
-							<h3>Fully Configurable</h3>
-							<p>Choose any Speed level from I to V directly in-game. New players start at Speed II.</p>
+							<h3>Five Speed Levels</h3>
+							<p>Choose Speed I (slow) to Speed V (ultra) in game. New players start at Speed II.</p>
 						</div>
 					</div>
 					<div class="feature">
@@ -170,20 +169,14 @@
 					<summary>Screenshots</summary>
 					<div class="showcase-list">
 						<div class="showcase-item">
-							<img src="../images/speed-paths/menu_speed.png" alt="Speed Paths">
-							<h4>Menu Speed Paths</h4>
-							<p>/function speed_paths:menu_speed_path</p>
+							<img src="../images/speed-paths/menu_speed.png" loading="lazy" decoding="async" alt="Speed Paths">
+							<h4>Menu</h4>
+							<p>/function speed_paths:_menu</p>
 						</div>
 						<div class="showcase-item">
-							<img src="../images/speed-paths/help_speed.png" alt="Speed Paths">
-							<h4>Help Speed Paths</h4>
-							<p>/function speed_paths:_help</p>
+							<img src="../images/speed-paths/help_speed.png" loading="lazy" decoding="async" alt="Speed Paths">
+							<h4>Help</h4>
 							<p>/function speed_paths:help</p>
-						</div>
-						<div class="showcase-item">
-							<img src="../images/speed-paths/book_speed.png" alt="Speed Paths">
-							<h4>Book Speed Paths</h4>
-							<p>/function speed_paths:give_book</p>
 						</div>
 					</div>
 					</details>
@@ -191,121 +184,68 @@
 				<section id="commands" class="wiki-section">
 					<h2>Commands</h2>
 					<details class="recipe-group">
-						<summary>Speed Settings</summary>
+						<summary>General</summary>
 						<div class="command-list">
 							<div class="command-item">
 								<code class="copy-command">/function speed_paths:set_1</code>
-								<p>Sets the movement bonus to <b>Speed I</b>.</p>
+								<p>Sets your Speed level to <b>Speed I</b> (Slow).</p>
 							</div>
 							<div class="command-item">
 								<code class="copy-command">/function speed_paths:set_2</code>
-								<p>Sets the movement bonus to <b>Speed II</b>.</p>
+								<p>Sets your Speed level to <b>Speed II</b> (Normal).</p>
 							</div>
 							<div class="command-item">
 								<code class="copy-command">/function speed_paths:set_3</code>
-								<p>Sets the movement bonus to <b>Speed III</b>.</p>
+								<p>Sets your Speed level to <b>Speed III</b> (Fast).</p>
 							</div>
 							<div class="command-item">
 								<code class="copy-command">/function speed_paths:set_4</code>
-								<p>Sets the movement bonus to <b>Speed IV</b>.</p>
+								<p>Sets your Speed level to <b>Speed IV</b> (Very fast).</p>
 							</div>
 							<div class="command-item">
 								<code class="copy-command">/function speed_paths:set_5</code>
-								<p>Sets the movement bonus to <b>Speed V</b>.</p>
-							</div>
-						</div>
-					</details>
-					<details class="recipe-group">
-						<summary>Block Settings</summary>
-						<div class="command-list">
-							<div class="command-item">
-								<code class="copy-command">/function speed_paths:menu_blocks</code>
-								<p>Opens the block selection menu in the chat.</p>
-							</div>
-							<div class="command-item">
-								<code class="copy-command">/function speed_paths:dialog_blocks</code>
-								<p>Opens the block selection menu as a dialog window.</p>
-							</div>
-							<div class="command-item">
-								<code class="copy-command">/function speed_paths:blocks/toggle_path</code>
-								<p>Turns <b>Path</b> on or off.</p>
-							</div>
-							<div class="command-item">
-								<code class="copy-command">/function speed_paths:blocks/toggle_gravel</code>
-								<p>Turns <b>Gravel</b> on or off.</p>
-							</div>
-							<div class="command-item">
-								<code class="copy-command">/function speed_paths:blocks/toggle_sand</code>
-								<p>Turns <b>Sand + Sandstone</b> on or off.</p>
-							</div>
-							<div class="command-item">
-								<code class="copy-command">/function speed_paths:blocks/toggle_stairs</code>
-								<p>Turns <b>Stairs (all)</b> on or off.</p>
-							</div>
-							<div class="command-item">
-								<code class="copy-command">/function speed_paths:blocks/toggle_mud</code>
-								<p>Turns <b>Packed Mud</b> on or off.</p>
-							</div>
-							<div class="command-item">
-								<code class="copy-command">/function speed_paths:blocks/toggle_slabs</code>
-								<p>Turns <b>Slabs (all)</b> on or off.</p>
-							</div>
-							<div class="command-item">
-								<code class="copy-command">/function speed_paths:blocks/toggle_planks</code>
-								<p>Turns <b>Planks</b> on or off.</p>
-							</div>
-							<div class="command-item">
-								<code class="copy-command">/function speed_paths:blocks/toggle_stone</code>
-								<p>Turns <b>Stone</b> on or off.</p>
-							</div>
-							<div class="command-item">
-								<code class="copy-command">/function speed_paths:blocks/toggle_concrete</code>
-								<p>Turns <b>Concrete</b> on or off.</p>
-							</div>
-							<div class="command-item">
-								<code class="copy-command">/function speed_paths:blocks/toggle_terracotta</code>
-								<p>Turns <b>Terracotta</b> on or off.</p>
-							</div>
-							<div class="command-item">
-								<code class="copy-command">/function speed_paths:blocks/all_on</code>
-								<p>Enables every block option.</p>
-							</div>
-							<div class="command-item">
-								<code class="copy-command">/function speed_paths:blocks/all_off</code>
-								<p>Disables every block option.</p>
-							</div>
-							<div class="command-item">
-								<code class="copy-command">/function speed_paths:blocks/reset</code>
-								<p>Restores the default blocks (only <b>Path</b> enabled).</p>
-							</div>
-						</div>
-					</details>
-					<details class="recipe-group">
-						<summary>Admin</summary>
-						<div class="command-list">
-							<div class="command-item">
-								<code class="copy-command">/function speed_paths:help</code>
-								<p>Displays every available command.</p>
-							</div>
-							<div class="command-item">
-								<code class="copy-command">/function speed_paths:menu_speed_path</code>
-								<p>Opens the configuration menu.</p>
-							</div>
-							<div class="command-item">
-								<code class="copy-command">/function speed_paths:give_book</code>
-								<p>Gives the Speed Paths configuration book.</p>
+								<p>Sets your Speed level to <b>Speed V</b> (Ultra).</p>
 							</div>
 							<div class="command-item">
 								<code class="copy-command">/function speed_paths:enable</code>
-								<p>Enables the datapack and opens the configuration menu.</p>
+								<p>Sets your Speed level to <b>Speed II</b>, the default.</p>
 							</div>
 							<div class="command-item">
 								<code class="copy-command">/function speed_paths:disable</code>
-								<p>Disables the Speed Paths effect.</p>
+								<p>Turns the effect off for you.</p>
 							</div>
 							<div class="command-item">
-								<code class="copy-command">/function speed_paths:unset</code>
-								<p>Resets the current speed level.</p>
+								<code class="copy-command">/function speed_paths:current</code>
+								<p>Shows your current Speed level in the action bar.</p>
+							</div>
+							<div class="command-item">
+								<code class="copy-command">/function speed_paths:_menu</code>
+								<p>Opens the dialog window to pick your Speed level and the blocks.</p>
+							</div>
+							<div class="command-item">
+								<code class="copy-command">/function speed_paths:help</code>
+								<p>Lists every command in the chat.</p>
+							</div>
+						</div>
+					</details>
+					<details class="recipe-group">
+						<summary>Blocks</summary>
+						<div class="command-list">
+							<div class="command-item">
+								<code class="copy-command">/function speed_paths:blocks/enable {block:"&lt;name&gt;"}</code>
+								<p>Turns a block option on for everyone. Names: path, gravel, sand, stairs, mud, slabs, planks, stone, concrete, terracotta.</p>
+							</div>
+							<div class="command-item">
+								<code class="copy-command">/function speed_paths:blocks/disable {block:"&lt;name&gt;"}</code>
+								<p>Turns a block option off for everyone.</p>
+							</div>
+							<div class="command-item">
+								<code class="copy-command">/function speed_paths:blocks/all_on</code>
+								<p>Turns every block option on.</p>
+							</div>
+							<div class="command-item">
+								<code class="copy-command">/function speed_paths:blocks/all_off</code>
+								<p>Turns every block option off.</p>
 							</div>
 						</div>
 					</details>
@@ -318,19 +258,11 @@
 							<th>Status</th>
 						</tr>
 						<tr>
-							<td>1.16.x - 1.21.1</td>
+							<td>1.16.x - 1.21.8</td>
 							<td class="no">Unsupported</td>
 						</tr>
 						<tr>
-							<td>1.21.2 - 1.21.8</td>
-							<td class="warn">Last supported version 3.2.0</td>
-						</tr>
-						<tr>
-							<td>1.21.9 - 26.3</td>
-							<td class="ok">Supported</td>
-						</tr>
-						<tr>
-							<td>26.4 snapshots</td>
+							<td>1.21.9 - 26.4.1</td>
 							<td class="ok">Supported</td>
 						</tr>
 					</table>
@@ -366,7 +298,7 @@
 					</details>
 					<details class="faq">
 						<summary>Which blocks give speed?</summary>
-						<p>Only Dirt Paths by default. You can enable Gravel, Sand and Sandstone, Stairs, Packed Mud, Slabs, Planks, Stone, Concrete and Terracotta from the block menu (<b>/function speed_paths:menu_blocks</b> or <b>/function speed_paths:dialog_blocks</b>).</p>
+						<p>Only Dirt Paths by default. An operator can enable Gravel, Sand and Sandstone, Stairs, Packed Mud, Slabs, Planks, Stone, Concrete and Terracotta from the dialog (<b>/function speed_paths:_menu</b>) or with <b>/function speed_paths:blocks/enable</b>.</p>
 					</details>
 					<details class="faq">
 						<summary>Is the block selection different for each player?</summary>
@@ -388,6 +320,13 @@
 						<summary>Can I disable it?</summary>
 						<p>Yes. Simply use the disable command or reset the speed level whenever you want.</p>
 					</details>
+				</section>
+				<section id="related" class="wiki-section">
+					<h2>Related projects</h2>
+					<ul class="wiki-list">
+						<li><a href="lava-source.html">Lava Source</a>: Create renewable lava sources that generate over time, a vanilla-friendly way to automate lava.</li>
+						<li><a href="villagers-tasks.html">Villagers Tasks</a>: Gives each villager profession a unique task so villages feel more alive and useful.</li>
+					</ul>
 				</section>
 			</div>
 		</main>

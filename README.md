@@ -12,7 +12,7 @@ Then open `http://localhost:8000`.
 - `datapacks/`: one page per datapack
 - `plugins/template.html`: starting point for every plugin page
 - `styles/`: `base` (tokens, type, buttons), `theme` (panels), `navbar`, `cards`, `wiki`, `changelog`, `plugins`, `home`, `responsive`, `animations`, plus `smelting`, `crafting`, `brewing` for recipe grids
-- `js/`: `wiki.js` (copy-to-clipboard, "On this page" menu), `plugins.js` + `plugins-data.js` (plugin cards), `changelog*.js` (changelog), `smelting.js`, `crafting.js`, `brewing.js` (expand and collapse buttons)
+- `js/`: `home.js` (project search on the home page), `wiki.js` (copy-to-clipboard, "On this page" menu), `plugins.js` + `plugins-data.js` (plugin cards), `changelog*.js` (changelog), `smelting.js`, `crafting.js`, `brewing.js` (expand and collapse buttons)
 - `images/`: project images, `images/item/` holds the item icons used in recipes
 ## House rules
 - All text is in English.
@@ -20,6 +20,8 @@ Then open `http://localhost:8000`.
 - Indent with tabs.
 - All text uses Rubik, with IBM Plex Mono for code. Fonts are loaded from Google Fonts in each page head. Without internet the pages fall back to system fonts.
 - The navigation bar only holds Datapacks, Plugins and In development. Changelog, Server and Report issues are in the footer.
+## Related projects and comparison
+Every datapack page ends with a Related projects section. The lists are written by hand in the `<section id="related">` of each page. The four Heal packs also share a "Which one should I use?" table: update it on all four pages when one of them changes.
 ## Add a new datapack
 1. Copy the closest existing page in `datapacks/` and rename it. Use `coals-to-gunpowder.html` or `better-furnaces.html` for smelting recipes, `better-crafts.html` for crafting and `better-brewings.html` for brewing. Use `speed-paths.html` for a page without recipes.
 2. Replace the title, favicon, description, info box, sections and images.

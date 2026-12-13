@@ -11,6 +11,9 @@
 	border-color: var(--bevel-hi) var(--bevel-lo) var(--bevel-lo) var(--bevel-hi);
 	box-shadow: 0 0 0 2px var(--outline);
 }
+.card[hidden] {
+	display: none;
+}
 .card:hover {
 	outline: 3px solid var(--grass-hi);
 	outline-offset: 2px;

@@ -5,6 +5,11 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<meta name="description" content="Renewable lava sources that generate infinitely, enabling automation and sustainable fuel systems.">
 		<title>Lava Source | Nat's Projects</title>
+		<meta name="theme-color" content="#1a1b1e">
+		<meta property="og:site_name" content="Nat's Projects">
+		<meta property="og:type" content="website">
+		<meta property="og:title" content="Lava Source | Nat's Projects">
+		<meta property="og:description" content="Renewable lava sources that generate infinitely, enabling automation and sustainable fuel systems.">
 		<link rel="icon" type="image/png" href="../images/lava-source.png">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +43,7 @@
 				</div>
 				<div class="info-item">
 					<strong>Version</strong>
-					<span data-live="mc-range">1.21.9 - 26.3</span>
+					<span data-live="mc-range">1.21.9 - 26.4.1</span>
 				</div>
 				<div class="info-item">
 					<strong>Status</strong>
@@ -49,16 +54,10 @@
 				<section id="about" class="wiki-section">
 					<h2>About</h2>
 					<p>
-						Lava Source is a datapack that makes lava a renewable resource by allowing lava sources to generate infinitely,
-						similar to how water sources work in Minecraft.
+						Lava Source makes lava renewable. Like water, two lava sources with an empty block between them create a new lava source, so you can build lava farms that never run out.
 					</p>
 					<p>
-						By creating specific lava source configurations, players can build sustainable lava farms and produce an unlimited supply of lava over time,
-						opening new possibilities for automation and large-scale survival projects.
-					</p>
-					<p>
-						Designed to feel natural within vanilla Minecraft,
-						Lava Source expands existing fluid mechanics while keeping the gameplay balanced and familiar for both survival and technical players.
+						The check runs every tick around every player, within 5 blocks horizontally and 2 blocks above or below. A new source can replace air, water, fire, snow, cobwebs, vines and small plants such as grass, ferns and dead bushes.
 					</p>
 				</section>
 				<section id="features" class="wiki-section">
@@ -66,19 +65,25 @@
 					<div class="feature">
 						<div class="feature-content">
 							<h3>Renewable Lava</h3>
-							<p>Generate infinite lava sources over time, turning lava into a renewable resource for survival worlds.</p>
+							<p>Two lava sources with a gap between them fill the gap with a new source, and diagonal sources fill the blocks next to them, so lava regenerates over time.</p>
 						</div>
 					</div>
 					<div class="feature">
 						<div class="feature-content">
 							<h3>Lava Automation</h3>
-							<p>Create sustainable lava farms to power furnaces, fuel machines or support large-scale building projects.</p>
+							<p>Build sustainable lava farms to power furnaces, fuel machines or support large building projects.</p>
 						</div>
 					</div>
 					<div class="feature">
 						<div class="feature-content">
 							<h3>Simple Setup</h3>
-							<p>Easy to understand and use, with no commands or complicated configuration required.</p>
+							<p>Nothing to configure. The effect starts as soon as the datapack is loaded.</p>
+						</div>
+					</div>
+					<div class="feature">
+						<div class="feature-content">
+							<h3>Can Be Turned Off</h3>
+							<p>Operators can switch the effect on or off at any time with a function.</p>
 						</div>
 					</div>
 				</section>
@@ -97,7 +102,16 @@
 					</details>
 					<details class="recipe-group">
 						<summary>Admin</summary>
-						<div class="command-list">No commands for admins.</div>
+						<div class="command-list">
+							<div class="command-item">
+								<code class="copy-command">/function lava_source:enable</code>
+								<p>Turns the effect on. This is the default.</p>
+							</div>
+							<div class="command-item">
+								<code class="copy-command">/function lava_source:disable</code>
+								<p>Turns the effect off and removes the invisible marker entities it uses.</p>
+							</div>
+						</div>
 					</details>
 				</section>
 				<section id="compatibility" class="wiki-section">
@@ -112,11 +126,7 @@
 							<td class="no">Unsupported</td>
 						</tr>
 						<tr>
-							<td>1.21.9 - 26.3</td>
-							<td class="ok">Supported</td>
-						</tr>
-						<tr>
-							<td>26.4 snapshots</td>
+							<td>1.21.9 - 26.4.1</td>
 							<td class="ok">Supported</td>
 						</tr>
 					</table>
@@ -162,6 +172,21 @@
 						<summary>Does it require a resource pack?</summary>
 						<p>No. The datapack works without any resource pack.</p>
 					</details>
+					<details class="faq">
+						<summary>Does it spawn entities?</summary>
+						<p>Yes. It uses invisible marker armor stands tagged lava_source_marker to track lava sources. They are removed automatically when the lava is gone or when you disable the effect.</p>
+					</details>
+					<details class="faq">
+						<summary>Can I turn it off?</summary>
+						<p>Yes. An operator can run /function lava_source:disable and /function lava_source:enable at any time.</p>
+					</details>
+				</section>
+				<section id="related" class="wiki-section">
+					<h2>Related projects</h2>
+					<ul class="wiki-list">
+						<li><a href="speed-paths.html">Speed Paths</a>: Walk faster on dirt paths with a configurable Speed effect, so roads are worth building.</li>
+						<li><a href="better-furnaces.html">Better Furnaces</a>: Adds new smelting recipes: raw blocks, rotten flesh into leather, magma cream into slime balls and more.</li>
+					</ul>
 				</section>
 			</div>
 		</main>

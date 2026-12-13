@@ -6,3 +6,24 @@
 	font-size: 1.2rem;
 	max-width: 52ch;
 }
+.search {
+	margin-top: 28px;
+}
+.search input {
+	width: min(420px, 100%);
+	padding: 12px 16px;
+	font: inherit;
+	color: var(--text);
+	background: var(--panel-lo);
+	border: 2px solid;
+	border-color: var(--bevel-lo) var(--bevel-hi) var(--bevel-hi) var(--bevel-lo);
+}
+.search input:focus {
+	border-color: var(--grass-hi);
+}
+.search-empty {
+	margin-top: 48px;
+}
+.searching .plugin-empty {
+	display: none;
+}

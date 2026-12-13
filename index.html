@@ -5,6 +5,11 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<meta name="description" content="Minecraft datapacks and mods built to feel like vanilla, with plugins coming next.">
 		<title>Nat's Projects</title>
+		<meta name="theme-color" content="#1a1b1e">
+		<meta property="og:site_name" content="Nat's Projects">
+		<meta property="og:type" content="website">
+		<meta property="og:title" content="Nat's Projects">
+		<meta property="og:description" content="Minecraft datapacks and mods built to feel like vanilla, with plugins coming next.">
 		<link rel="icon" type="image/jpg" href="images/nat.jpg">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,12 +36,17 @@
 			<section class="hero">
 				<h1>Nat's Projects</h1>
 				<p>Minecraft datapacks, mods and plugins built to feel like vanilla.</p>
+				<div class="search">
+					<label class="sr-only" for="project-search">Search projects</label>
+					<input id="project-search" type="search" placeholder="Search projects" autocomplete="off">
+				</div>
 			</section>
+			<p id="search-empty" class="search-empty" hidden>No project matches your search.</p>
 			<section id="datapacks" class="section">
 				<h2 class="section-title">Datapacks / Mods <span class="count" data-count-of="#datapacks .card">12 projects</span></h2>
 				<div class="cards">
 					<article class="card" data-project="better-furnaces">
-						<img src="images/better-furnaces.png" alt="Better Furnaces">
+						<img src="images/better-furnaces.png" loading="lazy" decoding="async" alt="Better Furnaces">
 						<div class="card-content">
 							<h3>Better Furnaces</h3>
 							<p>Adds new smelting recipes: raw blocks, rotten flesh into leather, magma cream into slime balls and more.</p>
@@ -45,16 +55,16 @@
 						</div>
 					</article>
 					<article class="card" data-project="better-crafts">
-						<img src="images/better-crafts.png" alt="Better Crafts">
+						<img src="images/better-crafts.png" loading="lazy" decoding="async" alt="Better Crafts">
 						<div class="card-content">
-							<h3>Better Crafts <span class="badge soon">Beta</span></h3>
+							<h3>Better Crafts</h3>
 							<p>Adds 480+ crafting recipes in themed groups that you can enable or disable one by one.</p>
 							<div class="badges"><span class="badge">Datapack</span><span class="badge">Mod</span><span class="badge" data-live="mc-min">1.21.11+</span></div>
 							<a class="card-button" href="datapacks/better-crafts.html">View project</a>
 						</div>
 					</article>
 					<article class="card" data-project="better-brewings">
-						<img src="images/better-brewings.png" alt="Better Brewings">
+						<img src="images/better-brewings.png" loading="lazy" decoding="async" alt="Better Brewings">
 						<div class="card-content">
 							<h3>Better Brewings</h3>
 							<p>Adds 15 new potions that vanilla brewing cannot make, brewed on a regular Brewing Stand.</p>
@@ -63,7 +73,7 @@
 						</div>
 					</article>
 					<article class="card" data-project="coals-to-gunpowder">
-						<img src="images/coals-to-gunpowder.png" alt="Coals to Gunpowder">
+						<img src="images/coals-to-gunpowder.png" loading="lazy" decoding="async" alt="Coals to Gunpowder">
 						<div class="card-content">
 							<h3>Coals to Gunpowder</h3>
 							<p>Turn coal or charcoal into gunpowder in a furnace or blast furnace, as a vanilla-friendly alternative to farming Creepers.</p>
@@ -72,7 +82,7 @@
 						</div>
 					</article>
 					<article class="card" data-project="recycling">
-						<img src="images/recycling.png" alt="Recycling">
+						<img src="images/recycling.png" loading="lazy" decoding="async" alt="Recycling">
 						<div class="card-content">
 							<h3>Recycling</h3>
 							<p>Recycle old tools, armor and equipment back into valuable materials using furnaces and blast furnaces.</p>
@@ -81,7 +91,7 @@
 						</div>
 					</article>
 					<article class="card" data-project="villagers-tasks">
-						<img src="images/villagers-tasks.png" alt="Villagers Tasks">
+						<img src="images/villagers-tasks.png" loading="lazy" decoding="async" alt="Villagers Tasks">
 						<div class="card-content">
 							<h3>Villagers Tasks</h3>
 							<p>Gives each villager profession a unique task so villages feel more alive and useful.</p>
@@ -90,7 +100,7 @@
 						</div>
 					</article>
 					<article class="card" data-project="villager-heal-golem">
-						<img src="images/villager-heal-golem.png" alt="Villager Heal Golem">
+						<img src="images/villager-heal-golem.png" loading="lazy" decoding="async" alt="Villager Heal Golem">
 						<div class="card-content">
 							<h3>Villager Heal Golem</h3>
 							<p>Villagers take care of Iron Golems, keeping them strong and ready to defend the village.</p>
@@ -99,7 +109,7 @@
 						</div>
 					</article>
 					<article class="card" data-project="armorer-heal-golem">
-						<img src="images/armorer-heal-golem.png" alt="Armorer Heal Golem">
+						<img src="images/armorer-heal-golem.png" loading="lazy" decoding="async" alt="Armorer Heal Golem">
 						<div class="card-content">
 							<h3>Armorer Heal Golem</h3>
 							<p>Armorer villagers take care of Iron Golems, keeping them strong and ready to defend the village.</p>
@@ -108,7 +118,7 @@
 						</div>
 					</article>
 					<article class="card" data-project="villager-heal-villager">
-						<img src="images/villager-heal-villager.png" alt="Villager Heal Villager">
+						<img src="images/villager-heal-villager.png" loading="lazy" decoding="async" alt="Villager Heal Villager">
 						<div class="card-content">
 							<h3>Villager Heal Villager</h3>
 							<p>Villagers heal other Villagers, keeping them alive and ready to trade.</p>
@@ -117,7 +127,7 @@
 						</div>
 					</article>
 					<article class="card" data-project="cleric-heal-villager">
-						<img src="images/cleric-heal-villager.png" alt="Cleric Heal Villager">
+						<img src="images/cleric-heal-villager.png" loading="lazy" decoding="async" alt="Cleric Heal Villager">
 						<div class="card-content">
 							<h3>Cleric Heal Villager</h3>
 							<p>Cleric villagers heal other Villagers, keeping them alive and ready to trade.</p>
@@ -126,7 +136,7 @@
 						</div>
 					</article>
 					<article class="card" data-project="speed-paths">
-						<img src="images/speed-paths.png" alt="Speed Paths">
+						<img src="images/speed-paths.png" loading="lazy" decoding="async" alt="Speed Paths">
 						<div class="card-content">
 							<h3>Speed Paths</h3>
 							<p>Walk faster on dirt paths with a configurable Speed effect, so roads are worth building.</p>
@@ -135,7 +145,7 @@
 						</div>
 					</article>
 					<article class="card" data-project="lava-source">
-						<img src="images/lava-source.png" alt="Lava Source">
+						<img src="images/lava-source.png" loading="lazy" decoding="async" alt="Lava Source">
 						<div class="card-content">
 							<h3>Lava Source</h3>
 							<p>Create renewable lava sources that generate over time, a vanilla-friendly way to automate lava.</p>
@@ -157,7 +167,7 @@
 				<h2 class="section-title">In development</h2>
 				<div class="cards">
 					<article class="card disabled">
-						<img src="images/cookie-clicker.png" alt="Cookie Clicker">
+						<img src="images/cookie-clicker.png" loading="lazy" decoding="async" alt="Cookie Clicker">
 							<div class="card-content">
 							<h3>Cookie Clicker <span class="badge soon">Beta</span></h3>
 							<p>Click to earn cookies, buy upgrades, unlock automation and build your own cookie empire.</p>
@@ -183,5 +193,6 @@
 		<script src="js/plugins.js"></script>
 		<script src="js/changelog-sources.js"></script>
 		<script src="js/live-info.js"></script>
+		<script src="js/home.js"></script>
 	</body>
 </html>

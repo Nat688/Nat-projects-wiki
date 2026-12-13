@@ -113,6 +113,14 @@ main {
 	width: min(1120px, 92%);
 	margin: 0 auto;
 }
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
 .section {
 	margin: 72px 0;
 }
