@@ -24,7 +24,7 @@ Then open `http://localhost:8000`.
 The Menu section of Speed Paths, Better Crafts and Villagers Tasks is an interactive copy of the in-game dialog.
 - `js/dialogs-data.js` holds the buttons, labels, default states and messages of each dialog, taken from the `ui/show.mcfunction` of the pack.
 - `js/dialog.js` draws the dialog and handles the clicks, `styles/dialog.css` styles it.
-- A page needs `<div class="mc-dialog" data-dialog="<key>"></div>`, the two scripts, `styles/dialog.css` and the Pixelify Sans font link.
+- A page needs `<div class="mc-dialog" data-dialog="<key>"></div>`, the two scripts and `styles/dialog.css`. The dialog uses the font of the site (`--mc-font` in `styles/dialog.css`).
 - Each action is `{"l": label parts, "s": state changes, "m": message}`. A label part is `{"t": text, "c": color}`, `{"v": state key}` for a value or `{"t": text, "st": state key}` for a green or red dot.
 - When a pack changes its dialog, update the matching block in `js/dialogs-data.js`.
 ## Related projects and comparison

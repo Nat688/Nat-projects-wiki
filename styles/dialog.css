@@ -1,5 +1,5 @@
 .mc-dialog {
-	--mc-font: "Pixelify Sans", "Press Start 2P", ui-monospace, monospace;
+	--mc-font: var(--font-body);
 	margin: 24px 0;
 }
 .mc-screen {
@@ -51,8 +51,8 @@
 	min-height: 34px;
 	padding: 4px 6px;
 	font-family: var(--mc-font);
-	font-size: .95rem;
-	line-height: 1.1;
+	font-size: .9rem;
+	line-height: 1.15;
 	color: #fff;
 	text-shadow: 2px 2px 0 #3f3f3f;
 	background: #6d6d6d;
