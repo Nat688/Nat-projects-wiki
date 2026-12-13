@@ -13,7 +13,7 @@
 		<link rel="icon" type="image/png" href="../images/speed-paths.png">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Rubik:wght@400;500;600;700&display=swap">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Pixelify+Sans:wght@400;600&family=Rubik:wght@400;500;600;700&display=swap">
 		<link rel="stylesheet" href="../styles/base.css">
 		<link rel="stylesheet" href="../styles/theme.css">
 		<link rel="stylesheet" href="../styles/navbar.css">
@@ -21,6 +21,7 @@
 		<link rel="stylesheet" href="../styles/animations.css">
 		<link rel="stylesheet" href="../styles/responsive.css">
 		<link rel="stylesheet" href="../styles/wiki.css">
+		<link rel="stylesheet" href="../styles/dialog.css">
 	</head>
 	<body>
 		<header class="navbar">
@@ -168,18 +169,18 @@
 					<details class="recipe-group" open>
 					<summary>Screenshots</summary>
 					<div class="showcase-list">
-						<div class="showcase-item">
-							<img src="../images/speed-paths/menu_speed.png" loading="lazy" decoding="async" alt="Speed Paths">
-							<h4>Menu</h4>
-							<p>/function speed_paths:_menu</p>
-						</div>
-						<div class="showcase-item">
+												<div class="showcase-item">
 							<img src="../images/speed-paths/help_speed.png" loading="lazy" decoding="async" alt="Speed Paths">
 							<h4>Help</h4>
 							<p>/function speed_paths:help</p>
 						</div>
 					</div>
 					</details>
+				</section>
+				<section id="menu" class="wiki-section">
+					<h2>Menu</h2>
+					<p>Open it in game with <code class="copy-command">/function speed_paths:_menu</code>. This example is a copy of the real dialog: click the buttons to try it. Nothing is saved.</p>
+					<div class="mc-dialog" data-dialog="speed_paths"></div>
 				</section>
 				<section id="commands" class="wiki-section">
 					<h2>Commands</h2>
@@ -342,6 +343,8 @@
 			</div>
 		</footer>
 		<script src="../js/wiki.js"></script>
+		<script src="../js/dialogs-data.js"></script>
+		<script src="../js/dialog.js"></script>
 		<script src="../js/changelog-sources.js"></script>
 		<script src="../js/live-info.js"></script>
 	</body>

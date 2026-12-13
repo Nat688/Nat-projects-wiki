@@ -13,7 +13,7 @@
 		<link rel="icon" type="image/png" href="../images/villagers-tasks.png">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Rubik:wght@400;500;600;700&display=swap">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Pixelify+Sans:wght@400;600&family=Rubik:wght@400;500;600;700&display=swap">
 		<link rel="stylesheet" href="../styles/base.css">
 		<link rel="stylesheet" href="../styles/theme.css">
 		<link rel="stylesheet" href="../styles/navbar.css">
@@ -21,6 +21,7 @@
 		<link rel="stylesheet" href="../styles/animations.css">
 		<link rel="stylesheet" href="../styles/responsive.css">
 		<link rel="stylesheet" href="../styles/wiki.css">
+		<link rel="stylesheet" href="../styles/dialog.css">
 	</head>
 	<body>
 		<header class="navbar">
@@ -209,37 +210,32 @@
 						</div>
 					</div>
 				</section>
-				<section id="settings" class="wiki-section">
-					<h2>Settings menu</h2>
-					<p>
-						Every profession can be enabled or disabled from an in-game menu. Settings apply to the whole world for every player and are saved with it. All professions are enabled by default.
-					</p>
-					<p>
-						<b>How to open it:</b> press <b>G</b> (the Quick Actions key), or press <b>Esc</b> and use the <b>Villagers Tasks</b> button on the pause screen. If other packs also add an entry, a list that includes Villagers Tasks is shown instead.
-					</p>
-					<p>
-						<b>How it works:</b> each villager has a button that cycles through <b>Keep</b> (unchanged, the default), <b>On</b> and <b>Off</b>. Press <b>Apply</b> to save. Because Keep never changes anything, you do not need to know the current settings. <b>Show status</b> lists the disabled professions in the chat.
-					</p>
-					<p>
-						<b>Who can apply changes:</b> operators only. In singleplayer this means cheats must be enabled. Minecraft may ask you to confirm the command when you press Apply. On a multiplayer server, reconnect after installing or updating the datapack so the menu appears.
-					</p>
+				<section id="menu" class="wiki-section">
+					<h2>Menu</h2>
+					<p>Every profession can be enabled or disabled from this menu. Settings apply to the whole world for every player and are saved with it. All professions are enabled by default, and only operators can change them.</p>
+					<p>Open it in game with <code class="copy-command">/function villagers_tasks:_menu</code>. The example below is a copy of the real dialog: click the buttons to try it. Nothing is saved.</p>
+					<div class="mc-dialog" data-dialog="villagers_tasks"></div>
 				</section>
 				<section id="commands" class="wiki-section">
 					<h2>Commands</h2>
 					<details class="recipe-group">
 						<summary>General</summary>
-						<div class="command-list">No commands for users. Open the settings menu with <b>G</b> or from the pause screen (see Settings menu).</div>
+						<div class="command-list">No commands for users.</div>
 					</details>
 					<details class="recipe-group">
 						<summary>Admin</summary>
 						<div class="command-list">
 							<div class="command-item">
-								<code class="copy-command">/function villagers_tasks:menu/status</code>
-								<p>Lists the disabled professions in the chat.</p>
+								<code class="copy-command">/function villagers_tasks:_menu</code>
+								<p>Opens the dialog menu to enable or disable each profession.</p>
 							</div>
 							<div class="command-item">
-								<code class="copy-command">/function villagers_tasks:menu/apply</code>
-								<p>Sets professions directly, for example from a command block or a script. Use 1 for on, 0 for off and 2 for unchanged. All 12 keys are required: butcher, cleric, farmer, mason, fisherman, shepherd, nitwit, weaponsmith, toolsmith, librarian, cartographer, leatherworker.</p>
+								<code class="copy-command">/function villagers_tasks:enable</code>
+								<p>Enables the task of every profession.</p>
+							</div>
+							<div class="command-item">
+								<code class="copy-command">/function villagers_tasks:disable</code>
+								<p>Disables the task of every profession.</p>
 							</div>
 							<div class="command-item">
 								<code class="copy-command">/function villagers_tasks:uninstall</code>
@@ -350,6 +346,8 @@
 			</div>
 		</footer>
 		<script src="../js/wiki.js"></script>
+		<script src="../js/dialogs-data.js"></script>
+		<script src="../js/dialog.js"></script>
 		<script src="../js/changelog-sources.js"></script>
 		<script src="../js/live-info.js"></script>
 	</body>

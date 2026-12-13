@@ -13,7 +13,7 @@
 		<link rel="icon" type="image/png" href="../images/better-crafts.png">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Rubik:wght@400;500;600;700&display=swap">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Pixelify+Sans:wght@400;600&family=Rubik:wght@400;500;600;700&display=swap">
 		<link rel="stylesheet" href="../styles/base.css">
 		<link rel="stylesheet" href="../styles/theme.css">
 		<link rel="stylesheet" href="../styles/navbar.css">
@@ -21,6 +21,7 @@
 		<link rel="stylesheet" href="../styles/animations.css">
 		<link rel="stylesheet" href="../styles/responsive.css">
 		<link rel="stylesheet" href="../styles/wiki.css">
+		<link rel="stylesheet" href="../styles/dialog.css">
 		<link rel="stylesheet" href="../styles/crafting.css">
 	</head>
 	<body>
@@ -4114,6 +4115,11 @@
 					</details>
 					</div>
 				</section>
+				<section id="menu" class="wiki-section">
+					<h2>Menu</h2>
+					<p>Open it in game with <code class="copy-command">/function better_crafts:_menu</code>. This example is a copy of the real dialog: click the buttons to try it. Nothing is saved.</p>
+					<div class="mc-dialog" data-dialog="better_crafts"></div>
+				</section>
 				<section id="commands" class="wiki-section">
 					<h2>Commands</h2>
 					<details class="recipe-group">
@@ -4128,8 +4134,8 @@
 								<p>Displays every command available in Better Crafts.</p>
 							</div>
 							<div class="command-item">
-								<code class="copy-command">/function better_crafts:menu</code>
-								<p>Allows you to enable and disable groups one by one via a chat message.</p>
+								<code class="copy-command">/function better_crafts:_menu</code>
+								<p>Opens the dialog menu to enable or disable each group of recipes.</p>
 							</div>
 							<div class="command-item">
 								<code class="copy-command">/function better_crafts:enable/all</code>
@@ -4224,6 +4230,8 @@
 			</div>
 		</footer>
 		<script src="../js/wiki.js"></script>
+		<script src="../js/dialogs-data.js"></script>
+		<script src="../js/dialog.js"></script>
 		<script src="../js/crafting.js"></script>
 		<script src="../js/changelog-sources.js"></script>
 		<script src="../js/live-info.js"></script>

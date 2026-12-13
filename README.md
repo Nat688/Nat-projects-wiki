@@ -20,6 +20,13 @@ Then open `http://localhost:8000`.
 - Indent with tabs.
 - All text uses Rubik, with IBM Plex Mono for code. Fonts are loaded from Google Fonts in each page head. Without internet the pages fall back to system fonts.
 - The navigation bar only holds Datapacks, Plugins and In development. Changelog, Server and Report issues are in the footer.
+## Dialog menus
+The Menu section of Speed Paths, Better Crafts and Villagers Tasks is an interactive copy of the in-game dialog.
+- `js/dialogs-data.js` holds the buttons, labels, default states and messages of each dialog, taken from the `ui/show.mcfunction` of the pack.
+- `js/dialog.js` draws the dialog and handles the clicks, `styles/dialog.css` styles it.
+- A page needs `<div class="mc-dialog" data-dialog="<key>"></div>`, the two scripts, `styles/dialog.css` and the Pixelify Sans font link.
+- Each action is `{"l": label parts, "s": state changes, "m": message}`. A label part is `{"t": text, "c": color}`, `{"v": state key}` for a value or `{"t": text, "st": state key}` for a green or red dot.
+- When a pack changes its dialog, update the matching block in `js/dialogs-data.js`.
 ## Related projects and comparison
 Every datapack page ends with a Related projects section. The lists are written by hand in the `<section id="related">` of each page. The four Heal packs also share a "Which one should I use?" table: update it on all four pages when one of them changes.
 ## Add a new datapack
@@ -43,7 +50,7 @@ window.PLUGINS = [
 ];
 ```
 4. The card appears in the Plugins section of `index.html`. The empty message hides itself as soon as the list has one entry.
-5. `id` must match the page file name. `image`, `platform`, `version` and `status` are optional. A status other than `Release` shows an orange badge. Without `image`, a command block icon is used. An `image` inside `images/item/` is drawn as a pixel icon.
+5. `id` must match the page file name. `image`, `platform`, `version` (text shown on the card, for example the Minecraft versions) and `status` are optional. A status other than `Release` shows an orange badge. Without `image`, a command block icon is used. An `image` inside `images/item/` is drawn as a pixel icon.
 6. Optional: the "New" tag next to Plugins in the navigation bar is in every page header. Remove it from all pages once the category is established.
 ## Automatic info
 Versions and status update by themselves from Modrinth, no edit needed when you publish a new version.
@@ -53,11 +60,11 @@ Versions and status update by themselves from Modrinth, no edit needed when you 
 - Elements are marked with `data-project="<id>"` (a card or the `<main>` of a page) and children carry `data-live`:
 - `data-live="mc-range"`: supported Minecraft versions as `1.21.9 - 26.3` (info box of datapack pages)
 - `data-live="mc-min"`: first supported Minecraft version as `1.21.9+` (home page cards)
-- `data-live="version"`: latest version number, for example `1.3.2` (plugins)
+- `data-live="version"`: latest version number, for example `1.3.2` (info box of plugin pages)
 - `data-live="status"`: `Release`, `Beta` or `Alpha` from the latest version type
 - A card also gets or loses its orange status badge by itself when the latest version type changes.
 - The number next to "Datapacks" on the home page is counted from the cards (`data-count-of`).
-- Plugin cards from `js/plugins-data.js` are marked automatically. For a plugin page copy the markup of `plugins/nyxglow.html`: `data-project` on `<main>` and `data-live` on the Version and Status values.
+- Plugin cards from `js/plugins-data.js` are marked automatically for the project and status. Their `version` field is plain text shown on the card, for example `1.21.x+`. For a plugin page copy the markup of `plugins/nyxglow.html`: `data-project` on `<main>` and `data-live` on the Version and Status values.
 - To keep a value fixed, remove its `data-live` attribute.
 - Add `<script src="../js/changelog-sources.js"></script>` then `<script src="../js/live-info.js"></script>` at the end of every new page that uses it. `plugins/template.html` and the datapack pages already include the right attributes and scripts.
 ## Changelog

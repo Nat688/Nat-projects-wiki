@@ -12,7 +12,7 @@
 		const image = plugin.image || DEFAULT_IMAGE;
 		const imageClass = !plugin.image || plugin.image.indexOf("images/item/") === 0 ? " class=\"pixel\"" : "";
 		const badges = ["Plugin"].concat(plugin.platform ? [plugin.platform] : []);
-		const versionBadge = plugin.version ? `<span class="badge" data-live="version">${escapeHtml(plugin.version)}</span>` : "";
+		const versionBadge = plugin.version ? `<span class="badge">${escapeHtml(plugin.version)}</span>` : "";
 		const soon = plugin.status && plugin.status.toLowerCase() !== "release" ? `<span class="badge soon">${escapeHtml(plugin.status)}</span>` : "";
 		return `<article class="card" data-project="${escapeHtml(plugin.id)}">
 			<img src="${escapeHtml(image)}"${imageClass} loading="lazy" decoding="async" alt="${escapeHtml(plugin.name)}">
