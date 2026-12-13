@@ -39,7 +39,7 @@
 				</div>
 				<div class="info-item">
 					<strong>Version</strong>
-					<span data-live="mc-range">1.21.11 - 26.3</span>
+					<span data-live="mc-range">1.21.11 - 26.4.1</span>
 				</div>
 				<div class="info-item">
 					<strong>Status</strong>
@@ -50,24 +50,30 @@
 				<section id="about" class="wiki-section">
 					<h2>About</h2>
 					<p>
-						Better Furnaces is a datapack that introduces upgradeable furnaces to Minecraft,
-						allowing you to improve their smelting speed while preserving the vanilla gameplay experience.
+						Better Furnaces adds new recipes to the Furnace, Blast Furnace and Smoker. Raw metal blocks can be smelted into metal blocks, stone blocks can be blasted into their smooth or cracked versions, and several items with little use can be turned into something useful.
 					</p>
 					<p>
-						Instead of replacing the existing furnace system, Better Furnaces expands it with multiple upgrade tiers,
-						offering a natural progression as you advance through your world.
-					</p>
-					<p>
-						Whether you're processing large quantities of ores or simply looking for a faster and more rewarding survival experience,
-						Better Furnaces provides a balanced solution that fits seamlessly into vanilla Minecraft.
+						It only adds recipes. No vanilla recipe is replaced and there are no new blocks, so every furnace works exactly as before.
 					</p>
 				</section>
 				<section id="features" class="wiki-section">
 					<h2>Features</h2>
 					<div class="feature">
 						<div class="feature-content">
-							<h3>Custom Recipes</h3>
-							<p>Adds new crafting recipes for blocks, items and useful resources.</p>
+							<h3>Furnace Recipes</h3>
+							<p>Smelt raw metal blocks, arrows, bamboo blocks, rotten flesh, saplings and magma cream.</p>
+						</div>
+					</div>
+					<div class="feature">
+						<div class="feature-content">
+							<h3>Blast Furnace Recipes</h3>
+							<p>Blast stone, cobblestone, sand, sandstone, clay, quartz and more into their refined versions, and recycle arrows and nautilus armor.</p>
+						</div>
+					</div>
+					<div class="feature">
+						<div class="feature-content">
+							<h3>Smoker Recipes</h3>
+							<p>Cook chorus fruit, resin clumps and rotten flesh in the Smoker.</p>
 						</div>
 					</div>
 					<div class="feature">
@@ -86,8 +92,8 @@
 						</div>
 					</div>
 					<div id="bf-recipes-root">
-					<details class="recipe-group" data-group="arrows">
-						<summary>Arrows <span class="bf-count">1 recipe</span></summary>
+					<details class="recipe-group" data-group="furnace">
+						<summary>Furnace <span class="bf-count">8 recipes</span></summary>
 						<div class="bf-recipe-list">
 							<bf-recipe>
 								<bf-smelt>
@@ -98,11 +104,6 @@
 									<img src="../images/item/g-m/iron_nugget.png">
 								</bf-result>
 							</bf-recipe>
-						</div>
-					</details>
-					<details class="recipe-group" data-group="bamboo_blocks">
-						<summary>Bamboo Blocks <span class="bf-count">1 recipe</span></summary>
-						<div class="bf-recipe-list">
 							<bf-recipe>
 								<bf-smelt>
 									<img src="../images/item/tags/bamboo_blocks.gif">
@@ -112,11 +113,6 @@
 									<img src="../images/item/a-f/charcoal.png">
 								</bf-result>
 							</bf-recipe>
-						</div>
-					</details>
-					<details class="recipe-group" data-group="raw_blocks">
-						<summary>Raw Blocks <span class="bf-count">3 recipes</span></summary>
-						<div class="bf-recipe-list">
 							<bf-recipe>
 								<bf-smelt>
 									<img src="../images/item/n-t/raw_copper_block.png">
@@ -124,6 +120,15 @@
 								</bf-smelt>
 								<bf-result>
 									<img src="../images/item/a-f/copper_block.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/n-t/raw_gold_block.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/g-m/gold_block.png">
 								</bf-result>
 							</bf-recipe>
 							<bf-recipe>
@@ -137,20 +142,6 @@
 							</bf-recipe>
 							<bf-recipe>
 								<bf-smelt>
-									<img src="../images/item/n-t/raw_gold_block.png">
-									<img>
-								</bf-smelt>
-								<bf-result>
-									<img src="../images/item/g-m/gold_block.png">
-								</bf-result>
-							</bf-recipe>
-						</div>
-					</details>
-					<details class="recipe-group" data-group="magma_cream">
-						<summary>Magma Cream <span class="bf-count">1 recipe</span></summary>
-						<div class="bf-recipe-list">
-							<bf-recipe>
-								<bf-smelt>
 									<img src="../images/item/g-m/magma_cream.png">
 									<img>
 								</bf-smelt>
@@ -158,11 +149,6 @@
 									<img src="../images/item/n-t/slime_ball.png">
 								</bf-result>
 							</bf-recipe>
-						</div>
-					</details>
-					<details class="recipe-group" data-group="rotten_flesh">
-						<summary>Rotten Flesh <span class="bf-count">1 recipe</span></summary>
-						<div class="bf-recipe-list">
 							<bf-recipe>
 								<bf-smelt>
 									<img src="../images/item/n-t/rotten_flesh.png">
@@ -172,11 +158,6 @@
 									<img src="../images/item/g-m/leather.png">
 								</bf-result>
 							</bf-recipe>
-						</div>
-					</details>
-					<details class="recipe-group" data-group="saplings">
-						<summary>Saplings <span class="bf-count">1 recipe</span></summary>
-						<div class="bf-recipe-list">
 							<bf-recipe>
 								<bf-smelt>
 									<img src="../images/item/tags/saplings.gif">
@@ -184,6 +165,232 @@
 								</bf-smelt>
 								<bf-result>
 									<img src="../images/item/a-f/dead_bush.png">
+								</bf-result>
+							</bf-recipe>
+						</div>
+					</details>
+					<details class="recipe-group" data-group="blast_furnace">
+						<summary>Blast Furnace <span class="bf-count">21 recipes</span></summary>
+						<div class="bf-recipe-list">
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/tags/arrows.gif">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/g-m/iron_nugget.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/a-f/basalt.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/n-t/smooth_basalt.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/a-f/clay_ball.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/a-f/brick.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/a-f/clay.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/n-t/terracotta.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/a-f/cobbled_deepslate.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/a-f/deepslate.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/a-f/cobblestone.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/n-t/stone.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/n-t/raw_copper_block.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/a-f/copper_block.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/a-f/deepslate_bricks.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/a-f/cracked_deepslate_bricks.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/a-f/deepslate_tiles.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/a-f/cracked_deepslate_tiles.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/n-t/nether_bricks.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/a-f/cracked_nether_bricks.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/n-t/polished_blackstone_bricks.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/a-f/cracked_polished_blackstone_bricks.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/n-t/stone_bricks.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/a-f/cracked_stone_bricks.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/n-t/raw_gold_block.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/g-m/gold_block.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/n-t/raw_iron_block.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/g-m/iron_block.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/tags/nautilus_armors.gif">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/n-t/nautilus_shell.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/n-t/netherrack.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/n-t/nether_brick.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/n-t/quartz_block.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/n-t/smooth_quartz.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/n-t/red_sandstone.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/n-t/smooth_red_sandstone.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/tags/sands.gif">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/g-m/glass.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/n-t/sandstone.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/n-t/smooth_sandstone.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/n-t/stone.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/n-t/smooth_stone.png">
+								</bf-result>
+							</bf-recipe>
+						</div>
+					</details>
+					<details class="recipe-group" data-group="smoker">
+						<summary>Smoker <span class="bf-count">3 recipes</span></summary>
+						<div class="bf-recipe-list">
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/a-f/chorus_fruit.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/n-t/popped_chorus_fruit.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/n-t/resin_clump.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/n-t/resin_brick.png">
+								</bf-result>
+							</bf-recipe>
+							<bf-recipe>
+								<bf-smelt>
+									<img src="../images/item/n-t/rotten_flesh.png">
+									<img>
+								</bf-smelt>
+								<bf-result>
+									<img src="../images/item/g-m/leather.png">
 								</bf-result>
 							</bf-recipe>
 						</div>
@@ -213,11 +420,7 @@
 							<td class="ok">Supported with the Better Furnaces - old versions mod</td>
 						</tr>
 						<tr>
-							<td>1.21.11 - 26.3</td>
-							<td class="ok">Supported</td>
-						</tr>
-						<tr>
-							<td>26.4 snapshots</td>
+							<td>1.21.11 - 26.4.1</td>
 							<td class="ok">Supported</td>
 						</tr>
 					</table>
@@ -260,11 +463,11 @@
 		</main>
 		<footer>
 			<div class="footer-inner">
-			<nav class="footer-links" aria-label="Footer">
-				<a href="../changelog.html">Changelog</a>
-				<a href="https://realisticnode.com/nat68" target="_blank" rel="noopener">Server</a>
-				<a href="https://github.com/Nat688/Nat-Projects/issues" target="_blank" rel="noopener">Report issues</a>
-			</nav>
+				<nav class="footer-links" aria-label="Footer">
+					<a href="../changelog.html">Changelog</a>
+					<a href="https://realisticnode.com/nat68" target="_blank" rel="noopener">Server</a>
+					<a href="https://github.com/Nat688/Nat-Projects/issues" target="_blank" rel="noopener">Report issues</a>
+				</nav>
 				<p>© 2026 Nat's Projects</p>
 				<p>Not an official Minecraft website. Not approved by or associated with Mojang or Microsoft.</p>
 			</div>
