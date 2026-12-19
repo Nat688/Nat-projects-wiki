@@ -1,6 +1,22 @@
 (() => {
 	"use strict";
 	const API_BASE = "https://api.modrinth.com/v2/project/";
+	const CACHE_PREFIX = "changelog-cache:";
+	const CACHE_HOURS = 6;
+	function readCache(slug) {
+		try {
+			const cached = JSON.parse(localStorage.getItem(CACHE_PREFIX + slug));
+			return cached && Array.isArray(cached.versions) ? cached : null;
+		} catch (e) {
+			return null;
+		}
+	}
+	function writeCache(slug, versions) {
+		try {
+			const slim = versions.map(v => ({ version_number: v.version_number, version_type: v.version_type, date_published: v.date_published, changelog: v.changelog, loaders: v.loaders }));
+			localStorage.setItem(CACHE_PREFIX + slug, JSON.stringify({ time: Date.now(), versions: slim }));
+		} catch (e) {}
+	}
 	function escapeHtml(str) {
 		return String(str)
 			.replace(/&/g, "&amp;")
@@ -134,19 +150,26 @@
 				${big ? `<span class="tag-new">Big update</span>` : ""}
 			</div>
 			<h3>v${escapeHtml(displayVersion(version.version_number))}</h3>
-			${changelogText ? renderChangelog(changelogText) : ""}
+			${changelogText ? `<div class="changelog-body">${renderChangelog(changelogText)}</div>` : ""}
 		`;
 		return article;
 	}
 	async function syncSource(list, source) {
 		let versions;
-		try {
-			const res = await fetch(`${API_BASE}${encodeURIComponent(source.slug)}/version`, { cache: "no-store" });
-			if (!res.ok) throw new Error(`HTTP ${res.status}`);
-			versions = await res.json();
-		} catch (err) {
-			console.warn(`[changelog-auto-sync] failed for "${source.slug}":`, err);
-			return 0;
+		const cached = readCache(source.slug);
+		if (cached && Date.now() - cached.time < CACHE_HOURS * 3600000) {
+			versions = cached.versions;
+		} else {
+			try {
+				const res = await fetch(`${API_BASE}${encodeURIComponent(source.slug)}/version`, { cache: "no-store" });
+				if (!res.ok) throw new Error(`HTTP ${res.status}`);
+				versions = await res.json();
+				if (Array.isArray(versions)) writeCache(source.slug, versions);
+			} catch (err) {
+				console.warn(`[changelog-auto-sync] failed for "${source.slug}":`, err);
+				if (!cached) return -1;
+				versions = cached.versions;
+			}
 		}
 		if (!Array.isArray(versions) || versions.length === 0) return 0;
 		const wanted = (source.loaders || ["datapack"]).map(l => String(l).toLowerCase());
@@ -167,12 +190,17 @@
 	async function run() {
 		const list = document.getElementById("changelog-list");
 		const sources = window.CHANGELOG_SOURCES || [];
-		if (!list || sources.length === 0) return;
-		const results = await Promise.all(sources.map(source => syncSource(list, source)));
-		const totalAdded = results.reduce((a, b) => a + b, 0);
-		if (totalAdded > 0 && window.ChangelogUI) {
-			window.ChangelogUI.refresh();
+		if (!list) return;
+		if (sources.length === 0) {
+			if (window.ChangelogUI) window.ChangelogUI.setStatus("loaded");
+			return;
 		}
+		const results = await Promise.all(sources.map(source => syncSource(list, source)));
+		const totalAdded = results.filter(r => r > 0).reduce((a, b) => a + b, 0);
+		const failed = results.filter(r => r < 0).length;
+		if (!window.ChangelogUI) return;
+		if (totalAdded > 0) window.ChangelogUI.refresh();
+		window.ChangelogUI.setStatus(failed === sources.length && totalAdded === 0 ? "failed" : "loaded");
 	}
 	if (document.readyState === "loading") {
 		document.addEventListener("DOMContentLoaded", run);

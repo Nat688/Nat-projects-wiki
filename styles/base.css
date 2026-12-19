@@ -33,6 +33,28 @@
 	margin: 0;
 	padding: 0;
 	box-sizing: border-box;
+	scrollbar-width: thin;
+	scrollbar-color: #50535b #18191c;
+}
+:root {
+	color-scheme: dark;
+}
+::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+::-webkit-scrollbar-track {
+	background: #18191c;
+}
+::-webkit-scrollbar-thumb {
+	background: #50535b;
+	border: 3px solid #18191c;
+}
+::-webkit-scrollbar-thumb:hover {
+	background: #6b6f79;
+}
+::-webkit-scrollbar-corner {
+	background: #18191c;
 }
 html {
 	scroll-behavior: smooth;
@@ -94,7 +116,7 @@ a:hover {
 	text-underline-offset: 3px;
 }
 :focus-visible {
-	outline: 3px solid var(--gold);
+	outline: 2px solid var(--grass-hi);
 	outline-offset: 2px;
 }
 img {

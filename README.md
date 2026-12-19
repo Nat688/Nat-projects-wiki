@@ -12,14 +12,14 @@ Then open `http://localhost:8000`.
 - `datapacks/`: one page per datapack
 - `plugins/template.html`: starting point for every plugin page
 - `styles/`: `base` (tokens, type, buttons), `theme` (panels), `navbar`, `cards`, `wiki`, `changelog`, `plugins`, `home`, `responsive`, `animations`, plus `smelting`, `crafting`, `brewing` for recipe grids
-- `js/`: `home.js` (project search on the home page), `wiki.js` (copy-to-clipboard, "On this page" menu), `plugins.js` + `plugins-data.js` (plugin cards), `changelog*.js` (changelog), `smelting.js`, `crafting.js`, `brewing.js` (expand and collapse buttons)
+- `js/`: `home.js` (project search on the home page), `wiki.js` (copy-to-clipboard, "On this page" menu), `plugins.js` + `plugins-data.js` (plugin cards), `changelog*.js` (changelog), `select.js` (custom dropdown of the changelog filter), `smelting.js`, `crafting.js`, `brewing.js` (expand and collapse buttons)
 - `images/`: project images, `images/item/` holds the item icons used in recipes
 ## House rules
 - All text is in English.
 - No comments and no blank lines in any delivered file (HTML, CSS, JS, JSON, Markdown).
 - Indent with tabs.
 - All text uses Rubik, with IBM Plex Mono for code. Fonts are loaded from Google Fonts in each page head. Without internet the pages fall back to system fonts.
-- The navigation bar only holds Datapacks, Plugins and In development. Changelog, Server and Report issues are in the footer.
+- The navigation bar holds Datapacks / Mods, Plugins, In development and Changelog. Server and Report issues are in the footer.
 ## Dialog menus
 The Menu section of Speed Paths, Better Crafts and Villagers Tasks is an interactive copy of the in-game dialog.
 - `js/dialogs-data.js` holds the buttons, labels, default states and messages of each dialog, taken from the `ui/show.mcfunction` of the pack.

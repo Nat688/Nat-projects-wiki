@@ -30,6 +30,7 @@
 				<a href="index.html#datapacks">Datapacks / Mods</a>
 				<a href="index.html#plugins">Plugins<span class="tag-new">New</span></a>
 				<a href="index.html#in-development">In development</a>
+				<a href="changelog.html" aria-current="page">Changelog</a>
 			</nav>
 		</header>
 		<main class="wiki-page">
@@ -41,7 +42,7 @@
 				<section class="wiki-section">
 					<div class="changelog-toolbar">
 						<p class="changelog-count" id="changelog-count"></p>
-						<select id="changelog-filter">
+						<select id="changelog-filter" data-custom-select data-label="Filter updates">
 							<option value="all">All updates</option>
 							<option value="big">Big updates</option>
 							<optgroup label="Status">
@@ -66,14 +67,13 @@
 					</div>
 					<div id="changelog-list">
 					</div>
-					<p class="changelog-empty" id="changelog-empty" hidden>No updates for this filter yet.</p>
+					<p class="changelog-empty" id="changelog-empty" role="status">Loading updates...</p>
 				</section>
 			</div>
 		</main>
 		<footer>
 			<div class="footer-inner">
 				<nav class="footer-links" aria-label="Footer">
-					<a href="changelog.html">Changelog</a>
 					<a href="https://realisticnode.com/nat68" target="_blank" rel="noopener">Server</a>
 					<a href="https://github.com/Nat688/Nat-Projects/issues" target="_blank" rel="noopener">Report issues</a>
 				</nav>
@@ -82,6 +82,7 @@
 			</div>
 		</footer>
 		<script src="js/wiki.js"></script>
+		<script src="js/select.js"></script>
 		<script src="js/changelog.js"></script>
 		<script src="js/changelog-sources.js"></script>
 		<script src="js/changelog-big.js"></script>
