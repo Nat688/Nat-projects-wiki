@@ -78,6 +78,12 @@
 					</div>
 					<div class="feature">
 						<div class="feature-content">
+							<h3>Macaw's Add-On</h3>
+							<p>Blocks from Macaw's Paths and Pavings, Bridges and Stairs can give speed too, when those mods are installed.</p>
+						</div>
+					</div>
+					<div class="feature">
+						<div class="feature-content">
 							<h3>Dialog Menu</h3>
 							<p>Open the menu with /function speed_paths:_menu to pick your Speed level and the blocks from one dialog window.</p>
 						</div>
@@ -165,6 +171,41 @@
 						</tr>
 					</table>
 				</section>
+				<section id="addon" class="wiki-section">
+					<h2>Macaw's Add-On</h2>
+					<p>
+						Speed Paths can also give speed on blocks from Macaw's mods. These options are off by default, and each one only works if the matching mod is installed.
+					</p>
+					<table class="wiki-table">
+						<tr>
+							<th>Option</th>
+							<th>Mod</th>
+							<th>Blocks</th>
+							<th>Default</th>
+						</tr>
+						<tr>
+							<td>mcw_paths</td>
+							<td>Macaw's Paths and Pavings</td>
+							<td>Its paths, pavings, engraved blocks, slab paths and path stairs</td>
+							<td class="no">Off</td>
+						</tr>
+						<tr>
+							<td>mcw_bridges</td>
+							<td>Macaw's Bridges</td>
+							<td>Bridges, bridge piers and bridge stairs (149 blocks)</td>
+							<td class="no">Off</td>
+						</tr>
+						<tr>
+							<td>mcw_stairs</td>
+							<td>Macaw's Stairs</td>
+							<td>Balconies, bulk, compact, loft and skyline stairs, platforms and other stair types (203 blocks)</td>
+							<td class="no">Off</td>
+						</tr>
+					</table>
+					<p>
+						Enable all and Disable all in the Blocks part do not change these options. Use the Macaw's Add-On buttons of the menu or the commands below. The add-on part of the menu only appears when one of the three mods is detected.
+					</p>
+				</section>
 				<section id="showcase" class="wiki-section">
 					<h2>Showcase</h2>
 					<details class="recipe-group" open>
@@ -180,7 +221,7 @@
 				</section>
 				<section id="menu" class="wiki-section">
 					<h2>Menu</h2>
-					<p>Open it in game with <code class="copy-command">/function speed_paths:_menu</code>. This example is a copy of the real dialog: click the buttons to try it. Nothing is saved.</p>
+					<p>Open it in game with <code class="copy-command">/function speed_paths:_menu</code>. This example is a copy of the real dialog: click the buttons to try it. Nothing is saved. Tick the box to show the Macaw's add-on part, which only appears in game when one of the mods is installed.</p>
 					<div class="mc-dialog" data-dialog="speed_paths"></div>
 				</section>
 				<section id="commands" class="wiki-section">
@@ -235,7 +276,7 @@
 						<div class="command-list">
 							<div class="command-item">
 								<code class="copy-command">/function speed_paths:blocks/enable {block:"&lt;name&gt;"}</code>
-								<p>Turns a block option on for everyone. Names: path, gravel, sand, stairs, mud, slabs, planks, stone, concrete, terracotta.</p>
+								<p>Turns a block option on for everyone. Names: path, gravel, sand, stairs, mud, slabs, planks, stone, concrete, terracotta, and for Macaw's mods mcw_paths, mcw_bridges, mcw_stairs.</p>
 							</div>
 							<div class="command-item">
 								<code class="copy-command">/function speed_paths:blocks/disable {block:"&lt;name&gt;"}</code>
@@ -243,11 +284,19 @@
 							</div>
 							<div class="command-item">
 								<code class="copy-command">/function speed_paths:blocks/all_on</code>
-								<p>Turns every block option on.</p>
+								<p>Turns every normal block option on. Macaw's options are not changed.</p>
 							</div>
 							<div class="command-item">
 								<code class="copy-command">/function speed_paths:blocks/all_off</code>
-								<p>Turns every block option off.</p>
+								<p>Turns every normal block option off. Macaw's options are not changed.</p>
+							</div>
+							<div class="command-item">
+								<code class="copy-command">/function speed_paths:blocks/addon_on</code>
+								<p>Turns the three Macaw's options on.</p>
+							</div>
+							<div class="command-item">
+								<code class="copy-command">/function speed_paths:blocks/addon_off</code>
+								<p>Turns the three Macaw's options off.</p>
 							</div>
 						</div>
 					</details>
@@ -321,6 +370,10 @@
 					<details class="faq">
 						<summary>Can I disable it?</summary>
 						<p>Yes. Simply use the disable command or reset the speed level whenever you want.</p>
+					</details>
+					<details class="faq">
+						<summary>Do I need Macaw's mods?</summary>
+						<p>No. The add-on is optional and off by default. Its options only do something if the matching Macaw's mod is installed on the server.</p>
 					</details>
 				</section>
 				<section id="related" class="wiki-section">

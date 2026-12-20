@@ -16,6 +16,7 @@
 		const data = window.MC_DIALOGS && window.MC_DIALOGS[root.dataset.dialog];
 		if (!data) return;
 		let state = Object.assign({}, data.state);
+		let addon = false;
 		let timer = 0;
 		root.classList.add("mc-dialog-ready");
 		root.setAttribute("role", "group");
@@ -29,7 +30,10 @@
 		title.textContent = data.title;
 		const body = document.createElement("p");
 		body.className = "mc-body";
-		body.textContent = data.body;
+		function updateBody() {
+			body.textContent = data.body + (addon && data.note ? " " + data.note : "");
+		}
+		updateBody();
 		const grid = document.createElement("div");
 		grid.className = "mc-grid";
 		grid.style.setProperty("--columns", data.columns);
@@ -49,7 +53,21 @@
 		reset.type = "button";
 		reset.className = "mc-reset";
 		reset.textContent = "Reset example";
-		root.append(screen, reset);
+		let toggle = null;
+		let box = null;
+		if (data.toggle) {
+			toggle = document.createElement("label");
+			toggle.className = "mc-toggle";
+			box = document.createElement("input");
+			box.type = "checkbox";
+			toggle.append(box, document.createTextNode(data.toggle));
+			box.addEventListener("change", () => {
+				addon = box.checked;
+				updateBody();
+				render();
+			});
+		}
+		root.append(...(toggle ? [toggle] : []), screen, reset);
 		function labelNodes(parts) {
 			return parts.map(part => {
 				if (part.v) return span(String(state[part.v]), part.c);
@@ -63,6 +81,7 @@
 			const top = grid.scrollTop;
 			grid.textContent = "";
 			data.actions.forEach((action, index) => {
+				if (action.g && !addon) return;
 				const button = document.createElement("button");
 				button.type = "button";
 				button.className = "mc-btn";
@@ -122,6 +141,9 @@
 		screen.appendChild(reopen);
 		reset.addEventListener("click", () => {
 			state = Object.assign({}, data.state);
+			addon = false;
+			if (box) box.checked = false;
+			updateBody();
 			chat.textContent = "";
 			actionbar.classList.remove("visible");
 			panel.classList.remove("closed");

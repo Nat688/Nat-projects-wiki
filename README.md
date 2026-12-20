@@ -26,6 +26,7 @@ The Menu section of Speed Paths, Better Crafts and Villagers Tasks is an interac
 - `js/dialog.js` draws the dialog and handles the clicks, `styles/dialog.css` styles it.
 - A page needs `<div class="mc-dialog" data-dialog="<key>"></div>`, the two scripts and `styles/dialog.css`. The dialog uses the font of the site (`--mc-font` in `styles/dialog.css`).
 - Each action is `{"l": label parts, "s": state changes, "m": message}`. A label part is `{"t": text, "c": color}`, `{"v": state key}` for a value or `{"t": text, "st": state key}` for a green or red dot.
+- A dialog with an add-on part has `"toggle"` (the checkbox label) and, for Speed Paths, `"note"` (text added to the body). Actions of the add-on part have `"g": 1` and only show when the box is ticked.
 - When a pack changes its dialog, update the matching block in `js/dialogs-data.js`.
 ## Related projects and comparison
 Every datapack page ends with a Related projects section. The lists are written by hand in the `<section id="related">` of each page. The four Heal packs also share a "Which one should I use?" table: update it on all four pages when one of them changes.
@@ -33,7 +34,7 @@ Every datapack page ends with a Related projects section. The lists are written 
 1. Copy the closest existing page in `datapacks/` and rename it. Use `coals-to-gunpowder.html` or `better-furnaces.html` for smelting recipes, `better-crafts.html` for crafting and `better-brewings.html` for brewing. Use `speed-paths.html` for a page without recipes.
 2. Replace the title, favicon, description, info box, sections and images.
 3. Add a card in the Datapacks / Mods section of `index.html`. The project count updates by itself.
-4. Add the project to `js/changelog-sources.js` and to `js/changelog-big.js` (see Changelog).
+4. Add the project to `js/changelog-sources.js` with its Modrinth slug, otherwise its changelog and live info stay empty, and to `js/changelog-big.js` (see Changelog).
 ## Recipe markup
 - Smelting: `<bf-recipe><bf-smelt><img src="input.png"><img></bf-smelt><bf-result><img src="output.png"></bf-result></bf-recipe>`
 - Crafting: `<bc-recipe><bc-craft>` with 9 `<img>` cells, then `<bc-result>`

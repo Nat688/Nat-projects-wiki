@@ -211,10 +211,68 @@
 						</div>
 					</div>
 				</section>
+				<section id="addon" class="wiki-section">
+					<h2>More Villagers add-on</h2>
+					<p>
+						When the More Villagers mod is installed, Villagers Tasks adds a task for each of its 10 Re-Employed professions. The datapack detects the mod by itself, nothing to install or enable.
+					</p>
+					<table class="wiki-table">
+						<tr>
+							<th>Profession</th>
+							<th>Task</th>
+						</tr>
+						<tr>
+							<td>Florist</td>
+							<td>Every 10 seconds, grows crops within 5 blocks (wheat, carrots, potatoes, beetroots, pumpkin and melon stems, sweet berry bushes) and collects honeycomb from full beehives and bee nests within 6 blocks.</td>
+						</tr>
+						<tr>
+							<td>Forester</td>
+							<td>Every 20 seconds, chops the logs of a random 5x5 area within 8 blocks of its workstation and drops them, up to 64 logs per wood type. The woodworker profession does the same.</td>
+						</tr>
+						<tr>
+							<td>Oceanographer</td>
+							<td>Every 15 seconds, harvests fully grown kelp and seagrass in a random 9x9 area of water around it and drops up to 32 of each.</td>
+						</tr>
+						<tr>
+							<td>Iceman</td>
+							<td>Every 30 seconds, drops 3 ice.</td>
+						</tr>
+						<tr>
+							<td>Netherologist</td>
+							<td>Every 10 seconds, harvests mature nether wart within 6 blocks, dropping 3 per plant, then replants nether wart on empty soul sand nearby.</td>
+						</tr>
+						<tr>
+							<td>Enderologist</td>
+							<td>Every 10 seconds, harvests grown chorus flowers within 6 blocks, dropping 2 chorus fruit per flower, and plants new chorus flowers on end stone nearby.</td>
+						</tr>
+						<tr>
+							<td>Miner</td>
+							<td>Every 30 seconds, drops 1 or 2 ores: coal, raw copper, raw iron, raw gold, redstone, lapis lazuli, and rarely emerald and diamond.</td>
+						</tr>
+						<tr>
+							<td>Engineer</td>
+							<td>Every 20 seconds, flips levers and presses stone buttons within 3 blocks. Levers alternate on and off, buttons are released on the next cycle.</td>
+						</tr>
+						<tr>
+							<td>Explorer</td>
+							<td>Every 30 seconds, checks the calendar. If 3 or more days have passed since its last map, it drops an exploration map to a woodland mansion, ocean monument, trial chambers or buried treasure.</td>
+						</tr>
+						<tr>
+							<td>Hunter</td>
+							<td>Kills every creature within 4 blocks, 4 times per second. Players, villagers, iron golems, armor stands and mannequins are spared, animals and pets are not, so keep them away.</td>
+						</tr>
+					</table>
+					<p>
+						Like the vanilla professions, these tasks only run during the day and while the villager is awake. Each one can be turned on or off in the menu, and Enable all and Disable all also cover them.
+					</p>
+					<p>
+						Enable or disable all of them at once with <code class="copy-command">/function villagers_tasks:enable_mv</code> and <code class="copy-command">/function villagers_tasks:disable_mv</code>.
+					</p>
+				</section>
 				<section id="menu" class="wiki-section">
 					<h2>Menu</h2>
 					<p>Every profession can be enabled or disabled from this menu. Settings apply to the whole world for every player and are saved with it. All professions are enabled by default, and only operators can change them.</p>
-					<p>Open it in game with <code class="copy-command">/function villagers_tasks:_menu</code>. The example below is a copy of the real dialog: click the buttons to try it. Nothing is saved.</p>
+					<p>Open it in game with <code class="copy-command">/function villagers_tasks:_menu</code>. The example below is a copy of the real dialog: click the buttons to try it. Nothing is saved. Tick the box to show the More Villagers part, which only appears in game when the mod is installed.</p>
 					<div class="mc-dialog" data-dialog="villagers_tasks"></div>
 				</section>
 				<section id="commands" class="wiki-section">
@@ -232,11 +290,19 @@
 							</div>
 							<div class="command-item">
 								<code class="copy-command">/function villagers_tasks:enable</code>
-								<p>Enables the task of every profession.</p>
+								<p>Enables the task of every profession, More Villagers professions included.</p>
 							</div>
 							<div class="command-item">
 								<code class="copy-command">/function villagers_tasks:disable</code>
-								<p>Disables the task of every profession.</p>
+								<p>Disables the task of every profession, More Villagers professions included.</p>
+							</div>
+							<div class="command-item">
+								<code class="copy-command">/function villagers_tasks:enable_mv</code>
+								<p>Enables only the More Villagers professions.</p>
+							</div>
+							<div class="command-item">
+								<code class="copy-command">/function villagers_tasks:disable_mv</code>
+								<p>Disables only the More Villagers professions.</p>
 							</div>
 							<div class="command-item">
 								<code class="copy-command">/function villagers_tasks:uninstall</code>
@@ -322,6 +388,14 @@
 					<details class="faq">
 						<summary>Are baby animals affected?</summary>
 						<p>The Butcher ignores them completely (they are neither counted nor culled). The Farmer only breeds adults, but baby animals still count toward its population cap.</p>
+					</details>
+					<details class="faq">
+						<summary>Do I need the More Villagers mod?</summary>
+						<p>No. Without it the datapack works exactly as before. The ten extra professions only exist, and only get tasks, when the mod is installed.</p>
+					</details>
+					<details class="faq">
+						<summary>Will the Hunter kill my animals?</summary>
+						<p>Yes. The Hunter attacks every living creature within 4 blocks except players, villagers, iron golems, armor stands and mannequins, so keep pets and farm animals away from it or disable the Hunter in the menu.</p>
 					</details>
 				</section>
 				<section id="related" class="wiki-section">
