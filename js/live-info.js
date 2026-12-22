@@ -3,6 +3,7 @@
 	const API = "https://api.modrinth.com/v2/project/";
 	const CACHE_HOURS = 6;
 	const sources = Array.isArray(window.CHANGELOG_SOURCES) ? window.CHANGELOG_SOURCES : [];
+	const overrides = window.LIVE_OVERRIDES || {};
 	function slugOf(id) {
 		const source = sources.find(item => item.id === id);
 		return source ? source.slug : null;
@@ -56,6 +57,31 @@
 		}
 		return data;
 	}
+	async function loadProject(slug) {
+		const key = "live-project:" + slug;
+		try {
+			const cached = JSON.parse(localStorage.getItem(key));
+			if (cached && Date.now() - cached.time < CACHE_HOURS * 3600000) return cached.data;
+		} catch (error) {
+			localStorage.removeItem(key);
+		}
+		const response = await fetch(API + encodeURIComponent(slug));
+		if (!response.ok) throw new Error("HTTP " + response.status);
+		const project = await response.json();
+		const data = { downloads: project.downloads, followers: project.followers, updated: project.updated };
+		try {
+			localStorage.setItem(key, JSON.stringify({ time: Date.now(), data }));
+		} catch (error) {
+			return data;
+		}
+		return data;
+	}
+	function showStats(element, info) {
+		const parts = [];
+		if (typeof info.downloads === "number") parts.push(new Intl.NumberFormat("en").format(info.downloads) + " downloads");
+		if (info.updated) parts.push("Updated " + new Date(info.updated).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }));
+		element.textContent = parts.join(" \u00b7 ");
+	}
 	function apply(root, info) {
 		root.querySelectorAll("[data-live]").forEach(element => {
 			const kind = element.dataset.live;
@@ -90,6 +116,17 @@
 	async function run() {
 		updateCounts();
 		const roots = Array.from(document.querySelectorAll("[data-project]"));
+		roots.forEach(root => {
+			const slug = slugOf(root.dataset.project);
+			if (!slug) return;
+			const button = root.querySelector("[data-modrinth]");
+			if (button) {
+				button.href = "https://modrinth.com/project/" + encodeURIComponent(slug);
+				button.hidden = false;
+			}
+			const stats = root.querySelector("[data-stats]");
+			if (stats) loadProject(slug).then(info => showStats(stats, info)).catch(() => {});
+		});
 		const slugs = new Map();
 		roots.forEach(root => {
 			const slug = slugOf(root.dataset.project);
@@ -97,7 +134,8 @@
 		});
 		for (const root of roots) {
 			const slug = slugOf(root.dataset.project);
-			const info = slug ? await slugs.get(slug) : null;
+			const loaded = slug ? await slugs.get(slug) : null;
+			const info = loaded ? Object.assign({}, loaded, overrides[root.dataset.project] || {}) : null;
 			if (info) apply(root, info);
 		}
 	}

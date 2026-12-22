@@ -1,0 +1,153 @@
+.ng-layout {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 24px;
+	margin: 20px 0;
+}
+.ng-chest {
+	flex: none;
+	padding: 10px 12px 14px;
+	background: #c6c6c6;
+	border: 2px solid;
+	border-color: #fff #555 #555 #fff;
+	box-shadow: 0 0 0 2px #000;
+}
+.ng-title {
+	padding: 2px 4px 8px;
+	font-weight: 500;
+	color: #404040;
+}
+.ng-grid {
+	display: grid;
+	grid-template-columns: repeat(9, 44px);
+	gap: 0;
+	border: 2px solid;
+	border-color: #373737 #fff #fff #373737;
+}
+.ng-slot {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	background: #8b8b8b;
+	border: 1px solid;
+	border-color: #373737 #fff #fff #373737;
+	cursor: pointer;
+}
+.ng-slot img {
+	width: 32px;
+	height: 32px;
+	image-rendering: pixelated;
+	pointer-events: none;
+}
+.ng-slot.filler {
+	cursor: default;
+}
+.ng-slot:not(.filler):hover,
+.ng-slot:focus-visible {
+	background: #a9a9c9;
+	outline: 2px solid #fff;
+	outline-offset: -3px;
+}
+.ng-slot.selected::after {
+	content: "";
+	position: absolute;
+	inset: 3px;
+	background: linear-gradient(135deg, rgba(160, 90, 255, .0) 30%, rgba(160, 90, 255, .45) 50%, rgba(160, 90, 255, 0) 70%);
+	pointer-events: none;
+}
+.ng-slot.active {
+	box-shadow: inset 0 0 0 2px #55ff55;
+}
+.ng-side {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 14px;
+	flex: 1;
+	min-width: 220px;
+}
+.ng-preview {
+	--glow: #5a5d66;
+	display: grid;
+	place-items: center;
+	width: 160px;
+	height: 160px;
+	background: #0e0f11;
+	border: 2px solid var(--outline);
+}
+.ng-preview svg {
+	width: 120px;
+	height: 120px;
+	overflow: visible;
+}
+.ng-preview path {
+	fill: #17181c;
+	stroke: var(--glow);
+	stroke-width: 6;
+	stroke-linejoin: miter;
+	transition: stroke .2s linear;
+}
+.ng-preview.on svg {
+	filter: drop-shadow(0 0 7px var(--glow)) drop-shadow(0 0 14px var(--glow));
+}
+.ng-current {
+	font-weight: 500;
+	color: var(--text-secondary);
+}
+.ng-current span {
+	font-weight: 600;
+}
+.ng-chat {
+	align-self: stretch;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-height: 28px;
+	padding: 6px 10px;
+	font-size: .92rem;
+	background: rgba(0, 0, 0, .5);
+	border: 2px solid var(--outline);
+}
+.ng-chat:empty {
+	visibility: hidden;
+}
+.ng-tooltip {
+	position: fixed;
+	z-index: 3000;
+	max-width: 320px;
+	padding: 6px 10px;
+	font-size: .9rem;
+	line-height: 1.3;
+	color: #fff;
+	background: rgba(16, 0, 16, .96);
+	border: 2px solid #2b0a62;
+	pointer-events: none;
+}
+.ng-tooltip[hidden] {
+	display: none;
+}
+.ng-tip-name {
+	font-weight: 600;
+}
+@media (max-width: 700px) {
+	.ng-grid {
+		grid-template-columns: repeat(9, 1fr);
+	}
+	.ng-chest {
+		width: 100%;
+		padding: 8px;
+	}
+	.ng-slot {
+		width: auto;
+		aspect-ratio: 1;
+		height: auto;
+	}
+	.ng-slot img {
+		width: 78%;
+		height: auto;
+	}
+}

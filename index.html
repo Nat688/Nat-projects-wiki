@@ -10,6 +10,10 @@
 		<meta property="og:type" content="website">
 		<meta property="og:title" content="Nat's Projects">
 		<meta property="og:description" content="Minecraft datapacks and mods built to feel like vanilla, with plugins coming next.">
+		<meta property="og:url" content="https://nat688.github.io/Nat-projects-wiki/">
+		<meta property="og:image" content="https://nat688.github.io/Nat-projects-wiki/images/nat.jpg">
+		<meta name="twitter:card" content="summary">
+		<link rel="canonical" href="https://nat688.github.io/Nat-projects-wiki/">
 		<link rel="icon" type="image/jpg" href="images/nat.jpg">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,15 +25,14 @@
 		<link rel="stylesheet" href="styles/animations.css">
 		<link rel="stylesheet" href="styles/responsive.css">
 		<link rel="stylesheet" href="styles/home.css">
+		<link rel="stylesheet" href="styles/select.css">
 		<link rel="stylesheet" href="styles/plugins.css">
 	</head>
 	<body>
 		<header class="navbar">
 			<a class="logo" href="index.html"><img src="images/nat.jpg" alt="">Nat's Projects</a>
 			<nav aria-label="Main">
-				<a href="index.html#datapacks">Datapacks / Mods</a>
-				<a href="index.html#plugins">Plugins<span class="tag-new">New</span></a>
-				<a href="index.html#in-development">In development</a>
+				<a href="index.html" aria-current="page">Home</a>
 				<a href="changelog.html">Changelog</a>
 			</nav>
 		</header>
@@ -37,16 +40,40 @@
 			<section class="hero">
 				<h1>Nat's Projects</h1>
 				<p>Minecraft datapacks, mods and plugins built to feel like vanilla.</p>
-				<div class="search">
-					<label class="sr-only" for="project-search">Search projects</label>
-					<input id="project-search" type="search" placeholder="Search projects" autocomplete="off">
+				<div class="filters" id="filters">
+					<div class="search">
+						<label class="sr-only" for="project-search">Search projects</label>
+						<input id="project-search" type="search" placeholder="Search projects" autocomplete="off">
+					</div>
+					<div class="chips" role="group" aria-label="Category">
+						<button type="button" class="chip active" data-kind="all" aria-pressed="true">All</button>
+						<button type="button" class="chip" data-kind="datapack" aria-pressed="false">Datapacks / Mods</button>
+						<button type="button" class="chip" data-kind="plugin" aria-pressed="false">Plugins</button>
+						<button type="button" class="chip" data-kind="dev" aria-pressed="false">In development</button>
+					</div>
+					<select id="version-filter" data-custom-select data-label="Minecraft version">
+						<option value="">Any Minecraft version</option>
+						<option value="1.16">1.16.x</option>
+						<option value="1.17">1.17.x</option>
+						<option value="1.18">1.18.x</option>
+						<option value="1.19">1.19.x</option>
+						<option value="1.20">1.20.x</option>
+						<option value="1.21">1.21 - 1.21.8</option>
+						<option value="1.21.9">1.21.9 - 1.21.10</option>
+						<option value="1.21.11">1.21.11</option>
+						<option value="26.1">26.1</option>
+						<option value="26.2">26.2</option>
+						<option value="26.3">26.3</option>
+						<option value="26.4">26.4</option>
+					</select>
 				</div>
+				<p class="hero-links">New here? <a href="getting-started.html">Getting started</a> or check the <a href="compatibility.html">compatibility</a> table.</p>
 			</section>
 			<p id="search-empty" class="search-empty" hidden>No project matches your search.</p>
 			<section id="datapacks" class="section">
-				<h2 class="section-title">Datapacks / Mods <span class="count" data-count-of="#datapacks .card">12 projects</span></h2>
+				<h2 class="section-title">Datapacks / Mods <span class="count" data-count-of="#datapacks .card">13 projects</span></h2>
 				<div class="cards">
-					<article class="card" data-project="better-furnaces">
+					<article class="card" data-project="better-furnaces" data-kind="datapack" data-min="1.21.11">
 						<img src="images/better-furnaces.png" loading="lazy" decoding="async" alt="Better Furnaces">
 						<div class="card-content">
 							<h3>Better Furnaces</h3>
@@ -55,7 +82,7 @@
 							<a class="card-button" href="datapacks/better-furnaces.html">View project</a>
 						</div>
 					</article>
-					<article class="card" data-project="better-crafts">
+					<article class="card" data-project="better-crafts" data-kind="datapack" data-min="1.21.11">
 						<img src="images/better-crafts.png" loading="lazy" decoding="async" alt="Better Crafts">
 						<div class="card-content">
 							<h3>Better Crafts</h3>
@@ -64,7 +91,7 @@
 							<a class="card-button" href="datapacks/better-crafts.html">View project</a>
 						</div>
 					</article>
-					<article class="card" data-project="better-brewings">
+					<article class="card" data-project="better-brewings" data-kind="datapack" data-min="26.3">
 						<img src="images/better-brewings.png" loading="lazy" decoding="async" alt="Better Brewings">
 						<div class="card-content">
 							<h3>Better Brewings</h3>
@@ -73,7 +100,7 @@
 							<a class="card-button" href="datapacks/better-brewings.html">View project</a>
 						</div>
 					</article>
-					<article class="card" data-project="coals-to-gunpowder">
+					<article class="card" data-project="coals-to-gunpowder" data-kind="datapack" data-min="1.16">
 						<img src="images/coals-to-gunpowder.png" loading="lazy" decoding="async" alt="Coals to Gunpowder">
 						<div class="card-content">
 							<h3>Coals to Gunpowder</h3>
@@ -82,7 +109,7 @@
 							<a class="card-button" href="datapacks/coals-to-gunpowder.html">View project</a>
 						</div>
 					</article>
-					<article class="card" data-project="recycling">
+					<article class="card" data-project="recycling" data-kind="datapack" data-min="1.16">
 						<img src="images/recycling.png" loading="lazy" decoding="async" alt="Recycling">
 						<div class="card-content">
 							<h3>Recycling</h3>
@@ -91,7 +118,7 @@
 							<a class="card-button" href="datapacks/recycling.html">View project</a>
 						</div>
 					</article>
-					<article class="card" data-project="villagers-tasks">
+					<article class="card" data-project="villagers-tasks" data-kind="datapack" data-min="1.21.9">
 						<img src="images/villagers-tasks.png" loading="lazy" decoding="async" alt="Villagers Tasks">
 						<div class="card-content">
 							<h3>Villagers Tasks</h3>
@@ -100,7 +127,7 @@
 							<a class="card-button" href="datapacks/villagers-tasks.html">View project</a>
 						</div>
 					</article>
-					<article class="card" data-project="villager-heal-golem">
+					<article class="card" data-project="villager-heal-golem" data-kind="datapack" data-min="1.20">
 						<img src="images/villager-heal-golem.png" loading="lazy" decoding="async" alt="Villager Heal Golem">
 						<div class="card-content">
 							<h3>Villager Heal Golem</h3>
@@ -109,7 +136,7 @@
 							<a class="card-button" href="datapacks/villager-heal-golem.html">View project</a>
 						</div>
 					</article>
-					<article class="card" data-project="armorer-heal-golem">
+					<article class="card" data-project="armorer-heal-golem" data-kind="datapack" data-min="1.20">
 						<img src="images/armorer-heal-golem.png" loading="lazy" decoding="async" alt="Armorer Heal Golem">
 						<div class="card-content">
 							<h3>Armorer Heal Golem</h3>
@@ -118,7 +145,7 @@
 							<a class="card-button" href="datapacks/armorer-heal-golem.html">View project</a>
 						</div>
 					</article>
-					<article class="card" data-project="villager-heal-villager">
+					<article class="card" data-project="villager-heal-villager" data-kind="datapack" data-min="1.20">
 						<img src="images/villager-heal-villager.png" loading="lazy" decoding="async" alt="Villager Heal Villager">
 						<div class="card-content">
 							<h3>Villager Heal Villager</h3>
@@ -127,7 +154,7 @@
 							<a class="card-button" href="datapacks/villager-heal-villager.html">View project</a>
 						</div>
 					</article>
-					<article class="card" data-project="cleric-heal-villager">
+					<article class="card" data-project="cleric-heal-villager" data-kind="datapack" data-min="1.20">
 						<img src="images/cleric-heal-villager.png" loading="lazy" decoding="async" alt="Cleric Heal Villager">
 						<div class="card-content">
 							<h3>Cleric Heal Villager</h3>
@@ -136,7 +163,7 @@
 							<a class="card-button" href="datapacks/cleric-heal-villager.html">View project</a>
 						</div>
 					</article>
-					<article class="card" data-project="speed-paths">
+					<article class="card" data-project="speed-paths" data-kind="datapack" data-min="1.21.9">
 						<img src="images/speed-paths.png" loading="lazy" decoding="async" alt="Speed Paths">
 						<div class="card-content">
 							<h3>Speed Paths</h3>
@@ -145,7 +172,7 @@
 							<a class="card-button" href="datapacks/speed-paths.html">View project</a>
 						</div>
 					</article>
-					<article class="card" data-project="lava-source">
+					<article class="card" data-project="lava-source" data-kind="datapack" data-min="1.21.9">
 						<img src="images/lava-source.png" loading="lazy" decoding="async" alt="Lava Source">
 						<div class="card-content">
 							<h3>Lava Source</h3>
@@ -154,12 +181,12 @@
 							<a class="card-button" href="datapacks/lava-source.html">View project</a>
 						</div>
 					</article>
-					<article class="card" data-project="discover-new-versions">
+					<article class="card" data-project="discover-new-versions" data-kind="datapack" data-min="26.1">
 						<img src="images/discover-new-versions.png" loading="lazy" decoding="async" alt="Discover New Versions">
 						<div class="card-content">
 							<h3>Discover New Versions</h3>
 							<p>Adds advancements for everything new in Minecraft 26.1, 26.2, 26.3 and 26.4, so you know what to go and discover after each update.</p>
-							<div class="badges"><span class="badge">Datapack</span><span class="badge">Mod</span><span class="badge" data-live="mc-min">26.1+</span></div>
+							<div class="badges"><span class="badge">Datapack</span><span class="badge">Mod</span><span class="badge">26.1+</span></div>
 							<a class="card-button" href="datapacks/discover-new-versions.html">View project</a>
 						</div>
 					</article>
@@ -176,14 +203,14 @@
 			<section id="in-development" class="section">
 				<h2 class="section-title">In development</h2>
 				<div class="cards">
-					<article class="card disabled">
+					<article class="card disabled" data-project="cookie-clicker" data-kind="dev" data-min="1.21.9">
 						<img src="images/cookie-clicker.png" loading="lazy" decoding="async" alt="Cookie Clicker">
-							<div class="card-content">
+						<div class="card-content">
 							<h3>Cookie Clicker <span class="badge soon">Beta</span></h3>
 							<p>Click to earn cookies, buy upgrades, unlock automation and build your own cookie empire.</p>
 							<div class="badges"><span class="badge">Datapack</span><span class="badge">Mod</span><span class="badge">1.21.9+</span></div>
 							<span class="card-button disabled" aria-disabled="true">Page not ready</span>
-							</div>
+						</div>
 					</article>
 				</div>
 			</section>
@@ -191,6 +218,8 @@
 		<footer>
 			<div class="footer-inner">
 				<nav class="footer-links" aria-label="Footer">
+					<a href="getting-started.html">Getting started</a>
+					<a href="compatibility.html">Compatibility</a>
 					<a href="https://realisticnode.com/nat68" target="_blank" rel="noopener">Server</a>
 					<a href="https://github.com/Nat688/Nat-Projects/issues" target="_blank" rel="noopener">Report issues</a>
 				</nav>
@@ -201,7 +230,9 @@
 		<script src="js/plugins-data.js"></script>
 		<script src="js/plugins.js"></script>
 		<script src="js/changelog-sources.js"></script>
+		<script src="js/live-overrides.js"></script>
 		<script src="js/live-info.js"></script>
+		<script src="js/select.js"></script>
 		<script src="js/home.js"></script>
 	</body>
 </html>

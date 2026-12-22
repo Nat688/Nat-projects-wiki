@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nat688.github.io/Nat-projects-wiki/sitemap.xml

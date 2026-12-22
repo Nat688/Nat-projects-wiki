@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="How to install a datapack, a mod or a plugin from Nat's Projects.">
+		<title>Getting started | Nat's Projects</title>
+		<meta name="theme-color" content="#1a1b1e">
+		<meta property="og:site_name" content="Nat's Projects">
+		<meta property="og:type" content="website">
+		<meta property="og:title" content="Getting started | Nat's Projects">
+		<meta property="og:description" content="How to install a datapack, a mod or a plugin from Nat's Projects.">
+		<meta property="og:url" content="https://nat688.github.io/Nat-projects-wiki/getting-started.html">
+		<meta property="og:image" content="https://nat688.github.io/Nat-projects-wiki/images/nat.jpg">
+		<meta name="twitter:card" content="summary">
+		<link rel="canonical" href="https://nat688.github.io/Nat-projects-wiki/getting-started.html">
+		<link rel="icon" type="image/jpg" href="images/nat.jpg">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Rubik:wght@400;500;600;700&display=swap">
+		<link rel="stylesheet" href="styles/base.css">
+		<link rel="stylesheet" href="styles/theme.css">
+		<link rel="stylesheet" href="styles/navbar.css">
+		<link rel="stylesheet" href="styles/cards.css">
+		<link rel="stylesheet" href="styles/animations.css">
+		<link rel="stylesheet" href="styles/responsive.css">
+		<link rel="stylesheet" href="styles/wiki.css">
+	</head>
+	<body>
+		<header class="navbar">
+			<a class="logo" href="index.html"><img src="images/nat.jpg" alt="">Nat's Projects</a>
+			<nav aria-label="Main">
+				<a href="index.html">Home</a>
+				<a href="changelog.html">Changelog</a>
+			</nav>
+		</header>
+		<main class="wiki-page">
+			<section class="wiki-header">
+				<h1>Getting started</h1>
+				<p>How to install a datapack, a mod or a plugin, and what to do when something does not work.</p>
+			</section>
+			<div class="wiki-content">
+				<section id="datapacks" class="wiki-section">
+					<h2>Install a datapack</h2>
+					<p>A datapack is a .zip file. Do not unzip it.</p>
+					<ol class="wiki-list">
+						<li>Download the datapack.</li>
+						<li>Singleplayer: when you create a world, open <b>More</b>, then <b>Data Packs</b> and <b>Open Pack Folder</b>, and drop the zip in it. For an existing world, select it, choose <b>Edit</b> then <b>Open World Folder</b> and use its <b>datapacks</b> folder.</li>
+						<li>Server: put the zip in the <b>datapacks</b> folder of your world folder.</li>
+						<li>Run <code class="copy-command">/reload</code> or restart the world.</li>
+						<li>Check it with <code class="copy-command">/datapack list</code>. The datapack must appear as enabled.</li>
+					</ol>
+				</section>
+				<section id="mods" class="wiki-section">
+					<h2>Install a mod</h2>
+					<p>Some projects also exist as a mod. The mod does the same thing as the datapack.</p>
+					<ol class="wiki-list">
+						<li>Download the mod.</li>
+						<li>Place it inside the <b>mods</b> folder of your instance.</li>
+						<li>Restart your game.</li>
+						<li>Use a version of the mod made for your Minecraft version, see the <a href="compatibility.html">compatibility</a> table.</li>
+					</ol>
+				</section>
+				<section id="plugins" class="wiki-section">
+					<h2>Install a plugin</h2>
+					<ol class="wiki-list">
+						<li>Download the plugin.</li>
+						<li>Place the <b>.jar</b> file inside the <b>plugins</b> folder of your server.</li>
+						<li>Restart the server. Avoid <b>/reload</b> for plugins.</li>
+						<li>Edit the files of the plugin in <b>plugins</b> and reload its config with its own command when it has one.</li>
+					</ol>
+				</section>
+				<section id="troubleshooting" class="wiki-section">
+					<h2>Troubleshooting</h2>
+					<details class="faq">
+						<summary>The datapack does not show in the list.</summary>
+						<p>Open the zip and check that <b>pack.mcmeta</b> is at the root, not inside another folder. A zip inside a zip does not work.</p>
+					</details>
+					<details class="faq">
+						<summary>It is listed but not enabled.</summary>
+						<p>Run <b>/datapack list available</b>, then <b>/datapack enable "file/NameOfTheFile.zip"</b> with the exact file name.</p>
+					</details>
+					<details class="faq">
+						<summary>Minecraft says the datapack is for another version.</summary>
+						<p>Use the release made for your Minecraft version. The <a href="compatibility.html">compatibility</a> page lists the versions of every project.</p>
+					</details>
+					<details class="faq">
+						<summary>A command does not work.</summary>
+						<p>Datapack commands are functions, written like <b>/function namespace:name</b>. They need operator permissions, the project page lists every command.</p>
+					</details>
+				</section>
+			</div>
+		</main>
+		<footer>
+			<div class="footer-inner">
+				<nav class="footer-links" aria-label="Footer">
+					<a href="getting-started.html">Getting started</a>
+					<a href="compatibility.html">Compatibility</a>
+					<a href="https://realisticnode.com/nat68" target="_blank" rel="noopener">Server</a>
+					<a href="https://github.com/Nat688/Nat-Projects/issues" target="_blank" rel="noopener">Report issues</a>
+				</nav>
+				<p>© 2026 Nat's Projects</p>
+				<p>Not an official Minecraft website. Not approved by or associated with Mojang or Microsoft.</p>
+			</div>
+		</footer>
+		<script src="js/wiki.js"></script>
+	</body>
+</html>
