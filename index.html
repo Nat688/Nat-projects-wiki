@@ -45,27 +45,37 @@
 						<label class="sr-only" for="project-search">Search projects</label>
 						<input id="project-search" type="search" placeholder="Search projects" autocomplete="off">
 					</div>
-					<div class="chips" role="group" aria-label="Category">
-						<button type="button" class="chip active" data-kind="all" aria-pressed="true">All</button>
-						<button type="button" class="chip" data-kind="datapack" aria-pressed="false">Datapacks / Mods</button>
-						<button type="button" class="chip" data-kind="plugin" aria-pressed="false">Plugins</button>
-						<button type="button" class="chip" data-kind="dev" aria-pressed="false">In development</button>
+					<button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">Filters<span class="filter-count" id="filter-count" hidden></span></button>
+					<div class="filter-panel" id="filter-panel" hidden>
+						<div class="filter-group">
+							<span class="filter-label">Category</span>
+							<div class="chips" role="group" aria-label="Category">
+								<button type="button" class="chip active" data-kind="all" aria-pressed="true">All</button>
+								<button type="button" class="chip" data-kind="datapack" aria-pressed="false">Datapacks / Mods</button>
+								<button type="button" class="chip" data-kind="plugin" aria-pressed="false">Plugins</button>
+								<button type="button" class="chip" data-kind="dev" aria-pressed="false">In development</button>
+							</div>
+						</div>
+						<div class="filter-group">
+							<span class="filter-label">Minecraft version</span>
+							<select id="version-filter" data-custom-select data-label="Minecraft version">
+								<option value="">Any Minecraft version</option>
+								<option value="1.16">1.16.x</option>
+								<option value="1.17">1.17.x</option>
+								<option value="1.18">1.18.x</option>
+								<option value="1.19">1.19.x</option>
+								<option value="1.20">1.20.x</option>
+								<option value="1.21">1.21 - 1.21.8</option>
+								<option value="1.21.9">1.21.9 - 1.21.10</option>
+								<option value="1.21.11">1.21.11</option>
+								<option value="26.1">26.1</option>
+								<option value="26.2">26.2</option>
+								<option value="26.3">26.3</option>
+								<option value="26.4">26.4</option>
+							</select>
+						</div>
+						<button type="button" class="filter-clear" id="filter-clear">Clear filters</button>
 					</div>
-					<select id="version-filter" data-custom-select data-label="Minecraft version">
-						<option value="">Any Minecraft version</option>
-						<option value="1.16">1.16.x</option>
-						<option value="1.17">1.17.x</option>
-						<option value="1.18">1.18.x</option>
-						<option value="1.19">1.19.x</option>
-						<option value="1.20">1.20.x</option>
-						<option value="1.21">1.21 - 1.21.8</option>
-						<option value="1.21.9">1.21.9 - 1.21.10</option>
-						<option value="1.21.11">1.21.11</option>
-						<option value="26.1">26.1</option>
-						<option value="26.2">26.2</option>
-						<option value="26.3">26.3</option>
-						<option value="26.4">26.4</option>
-					</select>
 				</div>
 				<p class="hero-links">New here? <a href="getting-started.html">Getting started</a> or check the <a href="compatibility.html">compatibility</a> table.</p>
 			</section>

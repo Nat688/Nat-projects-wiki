@@ -54,8 +54,8 @@ def regen_index():
         assert n == 1, section
     count = sum(1 for p in PROJECTS if p["kind"] == "datapack")
     text = re.sub(r'(data-count-of="#datapacks \.card">)[^<]*', lambda m: m.group(1) + "%d projects" % count, text)
-    options = '<option value="">Any Minecraft version</option>\n' + "\n".join(T * 6 + '<option value="%s">%s</option>' % (v["value"], v["label"]) for v in DATA["versions"])
-    text, n = re.subn(r'(<select id="version-filter"[^>]*>\n\t\t\t\t\t\t)(.*?)(\n\t\t\t\t\t</select>)', lambda m: m.group(1) + options.replace(T * 6, T * 6, 1) + m.group(3), text, count=1, flags=re.S)
+    options = T * 8 + '<option value="">Any Minecraft version</option>\n' + "\n".join(T * 8 + '<option value="%s">%s</option>' % (v["value"], v["label"]) for v in DATA["versions"])
+    text, n = re.subn(r'(<select id="version-filter"[^>]*>\n)(.*?)(\n\t\t\t\t\t\t\t</select>)', lambda m: m.group(1) + options + m.group(3), text, count=1, flags=re.S)
     assert n == 1, "version select"
     wr("index.html", text)
 def regen_related(project):

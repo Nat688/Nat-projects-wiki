@@ -5,6 +5,10 @@
 	const select = document.getElementById("version-filter");
 	const empty = document.getElementById("search-empty");
 	const chips = Array.from(document.querySelectorAll(".chip"));
+	const toggle = document.getElementById("filter-toggle");
+	const panel = document.getElementById("filter-panel");
+	const badge = document.getElementById("filter-count");
+	const clear = document.getElementById("filter-clear");
 	if (!main || !input) return;
 	let kind = "all";
 	function parts(version) {
@@ -31,6 +35,11 @@
 		const query = input.value.trim().toLowerCase();
 		const version = select && select.value ? parts(select.value) : null;
 		const active = query !== "" || kind !== "all" || version !== null;
+		const used = (kind !== "all" ? 1 : 0) + (version !== null ? 1 : 0);
+		if (badge) {
+			badge.hidden = used === 0;
+			badge.textContent = used;
+		}
 		let visible = 0;
 		main.classList.toggle("searching", active);
 		main.querySelectorAll(".card").forEach(card => {
@@ -59,6 +68,34 @@
 			filter();
 		});
 	});
+	function setKind(value) {
+		const chip = chips.find(item => item.dataset.kind === value);
+		if (chip) chip.click();
+	}
+	if (toggle && panel) {
+		toggle.addEventListener("click", () => {
+			const open = panel.hidden;
+			panel.hidden = !open;
+			toggle.setAttribute("aria-expanded", String(open));
+		});
+		document.addEventListener("keydown", event => {
+			if (event.key === "Escape" && !panel.hidden) {
+				panel.hidden = true;
+				toggle.setAttribute("aria-expanded", "false");
+				toggle.focus();
+			}
+		});
+	}
+	if (clear) {
+		clear.addEventListener("click", () => {
+			setKind("all");
+			if (select) {
+				select.value = "";
+				select.dispatchEvent(new Event("sync"));
+			}
+			filter();
+		});
+	}
 	input.addEventListener("input", filter);
 	if (select) select.addEventListener("change", filter);
 	const wanted = { "#datapacks": "datapack", "#plugins": "plugin", "#in-development": "dev" }[location.hash];
