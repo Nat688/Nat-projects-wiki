@@ -7,9 +7,9 @@ window.CHANGELOG_BIG_VERSIONS = {
 	"cookie-clicker": ["1.0.0snapshot-45", "1.0.0snapshot-43", "1.0.0snapshot-28", "1.0.0snapshot-23", "1.0.0snapshot-20", "1.0.0snapshot-19", "1.0.0snapshot-18", "1.0.0snapshot-3", "1.0.0snapshot-1"],
 	"lava-source": ["1.8.0", "1.1.0", "1.0.0"],
 	"recycling": ["5.4.0", "5.0.0", "4.0.0", "3.0.0", "2.7.0", "2.5.0", "2.4.0", "2.0.0", "1.7.0", "1.5.0", "1.3.0", "1.0.0", "0.1.0"],
-	"speed-paths": ["4.2.0", "4.0.0", "3.0.0", "2.0.0"],
+	"speed-paths": ["4.3.0", "4.2.0", "4.0.0", "3.0.0", "2.0.0"],
 	"villager-heal-golem": ["1.0.0snapshot-1"],
-	"villagers-tasks": ["3.3.0", "3.0.0", "2.1.0", "2.0.0", "1.0.0snapshot-2", "1.0.0snapshot-1"],
+	"villagers-tasks": ["3.4.0", "3.3.0", "3.0.0", "2.1.0", "2.0.0", "1.0.0snapshot-2", "1.0.0snapshot-1"],
 	"better-crafts-old-versions": ["1.3.0"],
 	"nyxglow": ["1.3.0", "1.2.0", "1.1.0", "1.0.0"],
 };
