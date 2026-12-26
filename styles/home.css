@@ -139,3 +139,7 @@
 	text-underline-offset: 3px;
 	cursor: pointer;
 }
+.cards > .plugin-empty {
+	grid-column: 1 / -1;
+	width: 100%;
+}

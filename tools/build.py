@@ -49,6 +49,8 @@ def regen_index():
     text = rd("index.html")
     for section, kind in (("datapacks", "datapack"), ("in-development", "dev")):
         cards = "\n".join(card(p) for p in PROJECTS if p["kind"] == kind)
+        if not cards:
+            cards = T * 5 + '<div class="plugin-empty panel"><h3>Nothing in development right now</h3></div>'
         pattern = r'(<section id="%s" class="section">.*?<div class="cards">\n)(.*?)(\n\t\t\t\t</div>\n\t\t\t</section>)' % section
         text, n = re.subn(pattern, lambda m: m.group(1) + cards + m.group(3), text, count=1, flags=re.S)
         assert n == 1, section

@@ -178,15 +178,14 @@
 		{
 			"id": "cookie-clicker",
 			"name": "Cookie Clicker",
-			"kind": "dev",
-			"page": "",
+			"kind": "datapack",
+			"page": "datapacks/cookie-clicker.html",
 			"image": "images/cookie-clicker.png",
-			"description": "Click to earn cookies, buy upgrades, unlock automation and build your own cookie empire.",
+			"description": "Click a Magic Cookie to bake, buy 20 buildings that produce for you, spend your cookies in in-game shops and unlock four minigames.",
 			"min": "1.21.9",
-			"max": "",
-			"related": [],
-			"slug": "",
-			"status": "Beta"
+			"max": "26.4.1",
+			"related": ["villagers-tasks", "better-crafts"],
+			"slug": "cookies-clicker"
 		},
 		{
 			"id": "nyxglow",
