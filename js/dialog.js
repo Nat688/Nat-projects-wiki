@@ -31,18 +31,30 @@
 		title.textContent = data.title;
 		const body = document.createElement("p");
 		body.className = "mc-body";
+		const fields = document.createElement("div");
+		fields.className = "mc-fields";
 		function updateBody() {
-			body.textContent = data.body + (addon && data.note ? " " + data.note : "");
+			body.textContent = "";
+			if (Array.isArray(data.body)) data.body.forEach(part => body.appendChild(span(part.t, part.c)));
+			else body.textContent = data.body + (addon && data.note ? " " + data.note : "");
+			fields.textContent = "";
+			(data.inputs || []).forEach(input => {
+				const label = document.createElement("label");
+				const field = document.createElement("input");
+				field.value = input.value;
+				label.append(document.createTextNode(input.label), field);
+				fields.appendChild(label);
+			});
+			close.textContent = data.close;
 		}
-		updateBody();
 		const grid = document.createElement("div");
 		grid.className = "mc-grid";
 		grid.style.setProperty("--columns", data.columns);
 		const close = document.createElement("button");
 		close.type = "button";
 		close.className = "mc-btn mc-close";
-		close.textContent = data.close;
-		panel.append(title, body, grid, close);
+		panel.append(title, body, fields, grid, close);
+		updateBody();
 		const actionbar = document.createElement("div");
 		actionbar.className = "mc-actionbar";
 		actionbar.setAttribute("aria-live", "polite");
@@ -71,6 +83,7 @@
 		root.append(...(toggle ? [toggle] : []), screen, reset);
 		function labelNodes(parts) {
 			return parts.map(part => {
+				if (part.on) return span(state[part.on] === 1 ? "ON" : "OFF", state[part.on] === 1 ? "green" : "red");
 				if (part.v) return span(String(state[part.v]), part.c);
 				const color = part.st ? (state[part.st] === 1 ? "green" : "red") : part.c;
 				const node = span(part.t, color);
@@ -87,7 +100,8 @@
 				button.type = "button";
 				button.className = "mc-btn";
 				button.append(...labelNodes(action.l));
-				button.title = action.l.map(part => part.v ? state[part.v] : part.t).join("");
+				button.title = action.l.map(part => part.on ? (state[part.on] === 1 ? "ON" : "OFF") : part.v ? state[part.v] : part.t).join("");
+				if (action.tip) button.title = action.tip;
 				button.dataset.index = index;
 				grid.appendChild(button);
 			});
@@ -104,6 +118,12 @@
 			grid.style.setProperty("--columns", data.columns);
 			render();
 			grid.scrollTop = 0;
+		}
+		function showBar() {
+			if (!home.bar) return;
+			actionbar.textContent = "";
+			home.bar.forEach(part => actionbar.appendChild(span(part.t, part.c)));
+			actionbar.classList.toggle("visible", state.ab === 1);
 		}
 		function show(message) {
 			if (!message) return;
@@ -129,6 +149,7 @@
 			const index = Number(button.dataset.index);
 			const action = data.actions[index];
 			if (action.s) Object.assign(state, action.s);
+			if (action.flip) state[action.flip] = state[action.flip] === 1 ? 0 : 1;
 			if (action.go) {
 				open(window.MC_DIALOGS[action.go]);
 				const first = grid.querySelector(".mc-btn");
@@ -136,9 +157,14 @@
 			} else {
 				render(index);
 			}
-			show(action.m);
+			show(action.flip && state[action.flip] !== 1 ? action.off : action.m);
+			if (action.flip) showBar();
 		});
 		close.addEventListener("click", () => {
+			if (data.exit) {
+				open(window.MC_DIALOGS[data.exit]);
+				return;
+			}
 			panel.classList.add("closed");
 			reopen.hidden = false;
 			reopen.focus();
@@ -164,8 +190,10 @@
 			panel.classList.remove("closed");
 			reopen.hidden = true;
 			open(home);
+			showBar();
 		});
 		render();
+		showBar();
 	}
 	function init() {
 		document.querySelectorAll(".mc-dialog[data-dialog]").forEach(setup);
