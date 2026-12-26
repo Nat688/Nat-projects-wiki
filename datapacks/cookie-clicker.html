@@ -25,6 +25,7 @@
 		<link rel="stylesheet" href="../styles/animations.css">
 		<link rel="stylesheet" href="../styles/responsive.css">
 		<link rel="stylesheet" href="../styles/wiki.css">
+		<link rel="stylesheet" href="../styles/dialog.css">
 	</head>
 	<body>
 		<header class="navbar">
@@ -113,6 +114,11 @@
 							<p>Follow your cookies, production and buildings, and show or hide the action bar.</p>
 						</div>
 					</div>
+				</section>
+				<section id="menu" class="wiki-section">
+					<h2>Menu</h2>
+					<p>Open it in game with <code class="copy-command">/trigger _cookie_clicker_menu</code>. This example shows the main menu and some of its screens. Nothing is saved.</p>
+					<div class="mc-dialog" data-dialog="cookie_clicker"></div>
 				</section>
 				<section id="buildings" class="wiki-section">
 					<h2>Buildings</h2>
@@ -243,6 +249,8 @@
 			</div>
 		</footer>
 		<script src="../js/wiki.js"></script>
+		<script src="../js/dialogs-data.js"></script>
+		<script src="../js/dialog.js"></script>
 		<script src="../js/changelog-sources.js"></script>
 		<script src="../js/live-overrides.js"></script>
 		<script src="../js/live-info.js"></script>

@@ -13,8 +13,9 @@
 		return element;
 	}
 	function setup(root) {
-		const data = window.MC_DIALOGS && window.MC_DIALOGS[root.dataset.dialog];
+		let data = window.MC_DIALOGS && window.MC_DIALOGS[root.dataset.dialog];
 		if (!data) return;
+		const home = data;
 		let state = Object.assign({}, data.state);
 		let addon = false;
 		let timer = 0;
@@ -96,6 +97,14 @@
 				if (target) target.focus({ preventScroll: true });
 			}
 		}
+		function open(next) {
+			data = next;
+			title.textContent = data.title;
+			updateBody();
+			grid.style.setProperty("--columns", data.columns);
+			render();
+			grid.scrollTop = 0;
+		}
 		function show(message) {
 			if (!message) return;
 			const line = document.createElement("div");
@@ -120,7 +129,13 @@
 			const index = Number(button.dataset.index);
 			const action = data.actions[index];
 			if (action.s) Object.assign(state, action.s);
-			render(index);
+			if (action.go) {
+				open(window.MC_DIALOGS[action.go]);
+				const first = grid.querySelector(".mc-btn");
+				if (first) first.focus({ preventScroll: true });
+			} else {
+				render(index);
+			}
 			show(action.m);
 		});
 		close.addEventListener("click", () => {
@@ -148,7 +163,7 @@
 			actionbar.classList.remove("visible");
 			panel.classList.remove("closed");
 			reopen.hidden = true;
-			render();
+			open(home);
 		});
 		render();
 	}
