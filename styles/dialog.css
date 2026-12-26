@@ -166,3 +166,17 @@
 		gap: 4px;
 	}
 }
+.mc-grid.sized {
+	display: flex;
+	flex-direction: column;
+}
+.mc-grid.sized .mc-row {
+	display: flex;
+	flex-shrink: 0;
+	justify-content: center;
+	gap: 6px;
+}
+.mc-grid.sized .mc-btn {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}

@@ -91,6 +91,31 @@
 				return node;
 			});
 		}
+		function fit() {
+			const buttons = Array.from(grid.children);
+			const sized = buttons.some((button, i) => data.actions[i] && data.actions[i].w);
+			grid.classList.toggle("sized", sized);
+			panel.style.width = "";
+			close.style.width = "";
+			if (!sized) return;
+			const scale = 1.35;
+			let widest = 0;
+			for (let start = 0; start < buttons.length; start += data.columns) {
+				const row = document.createElement("div");
+				row.className = "mc-row";
+				let total = 0;
+				buttons.slice(start, start + data.columns).forEach(button => {
+					const width = data.actions[button.dataset.index].w * scale;
+					button.style.flex = "0 1 " + width + "px";
+					total += width + 6;
+					row.appendChild(button);
+				});
+				widest = Math.max(widest, total);
+				grid.appendChild(row);
+			}
+			panel.style.width = "min(100%, " + Math.max(560, Math.ceil(widest) + 56) + "px)";
+			close.style.width = "min(100%, " + (data.closew || 150) * scale + "px)";
+		}
 		function render(focusIndex) {
 			const top = grid.scrollTop;
 			grid.textContent = "";
@@ -105,6 +130,7 @@
 				button.dataset.index = index;
 				grid.appendChild(button);
 			});
+			fit();
 			grid.scrollTop = top;
 			if (focusIndex !== undefined) {
 				const target = grid.querySelector('[data-index="' + focusIndex + '"]');
