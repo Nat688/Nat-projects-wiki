@@ -9,6 +9,7 @@ window.CHANGELOG_SOURCES = [
 	{ slug: "armorer-heal-golem",               id: "armorer-heal-golem",               badge: "Armorer Heal Golem" },
 	{ slug: "lava-source",                      id: "lava-source",                      badge: "Lava Source" },
 	{ slug: "better_furnaces",                  id: "better-furnaces",                  badge: "Better Furnaces" },
+	{ slug: "discover-new-versions",            id: "discover-new-versions",            badge: "Discover New Versions" },
 	{ slug: "cookies-clicker",                  id: "cookie-clicker",                   badge: "Cookie Clicker" },
 	{ slug: "villagers-tasks",                  id: "villagers-tasks",                  badge: "Villagers Tasks" },
 	{ slug: "better-brewings",                  id: "better-brewings",                  badge: "Better Brewings" },
